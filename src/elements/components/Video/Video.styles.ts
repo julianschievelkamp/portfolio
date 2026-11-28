@@ -20,7 +20,7 @@ export const PlayButton = styled(Button)<{ $isVisible: boolean }>`
     transform: translate(-50%, -50%);
     border-radius: 100px;
     backdrop-filter: blur(8px);
-    background-color: ${colors.playButton};
+    background-color: ${colors.button};
     transition:
         opacity ${transition.default},
         visibility ${transition.default};

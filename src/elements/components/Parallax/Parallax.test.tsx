@@ -86,7 +86,7 @@ describe("Parallax", () => {
         renderParallax();
 
         await userEvent.click(
-            screen.getByRole("button", { name: "Enable 3D tilt" }),
+            screen.getByRole("button", { name: "Enable 3D" }),
         );
 
         expect(requestPermission).toHaveBeenCalled();

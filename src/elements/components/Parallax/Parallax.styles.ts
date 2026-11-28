@@ -10,29 +10,18 @@ export const ParallaxCanvas = styled.canvas<{ $isVisible: boolean }>`
 `;
 
 /* Needs a relative positioned parent */
-export const EnableTiltButton = styled(Button)`
+export const EnableButton = styled(Button)`
     position: absolute;
     left: 50%;
     bottom: 1rem;
     transform: translateX(-50%);
-    min-height: 44px;
-    padding: 0.625rem 1.25rem;
+    padding: 0.5rem 1rem;
     border-radius: 100px;
     backdrop-filter: blur(8px);
-    background-color: ${colors.playButton};
-    color: white;
-    font-family: "Poppins", sans-serif;
-    font-size: 0.875rem;
-    font-weight: bold;
-    white-space: nowrap;
+    background-color: ${colors.button};
     transition:
         opacity ${transition.default},
         visibility ${transition.default};
-
-    &:focus-visible {
-        outline: 2px solid ${colors.highlight};
-        outline-offset: 2px;
-    }
 
     /* Hidden during pinch zoom, like the play button */
     html[${PINCHING_ATTRIBUTE}] &,

@@ -3,6 +3,11 @@ import { css, styled } from "styled-components";
 import { colors, queries, transition } from "styles/variables";
 
 const hoverFocusStyles = css`
+    p {
+        color: ${colors.highlight};
+        transition: color ${transition.fast};
+    }
+
     svg {
         fill: ${colors.highlight};
         transition: fill ${transition.fast};

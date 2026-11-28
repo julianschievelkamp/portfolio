@@ -3,8 +3,9 @@ import { useDelayedDeactivation } from "hooks/useDelayedDeactivation/useDelayedD
 import { useParallax } from "hooks/useParallax/useParallax";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { TRANSITION_DEFAULT } from "styles/variables";
+import Text from "elements/components/Text/Text";
 
-import { EnableTiltButton, ParallaxCanvas } from "./Parallax.styles";
+import { EnableButton, ParallaxCanvas } from "./Parallax.styles";
 
 interface ParallaxProps {
     image: string;
@@ -27,12 +28,11 @@ const Parallax = ({ image, isActive, parallax }: ParallaxProps) => {
             />
 
             {isReady && permission === "required" && (
-                <EnableTiltButton
-                    type="button"
-                    onClick={() => void requestPermission()}
-                >
-                    Enable 3D tilt
-                </EnableTiltButton>
+                <EnableButton onClick={() => void requestPermission()}>
+                    <Text bold color="white" whiteSpace="nowrap">
+                        Enable 3D
+                    </Text>
+                </EnableButton>
             )}
         </>
     );
