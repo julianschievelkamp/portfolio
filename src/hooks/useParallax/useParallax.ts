@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 
 import type { ParallaxData } from "data/portfolioData";
-import { PINCHING_ATTRIBUTE } from "styles/global";
 import {
     createParallaxRenderer,
     type ParallaxLayer,
@@ -144,7 +143,7 @@ export const useParallax = (
             let startTime: number | null = null;
             let zoom = 0;
             // What the image currently does and where the last switch started
-            let mode: "hold" | "follow" | "drift" | null = null;
+            let mode: "follow" | "drift" | null = null;
             let transition = { from: CENTER, time: 0 };
             let lastGoal = CENTER;
 
@@ -174,16 +173,12 @@ export const useParallax = (
             const getGoal = (time: number) => {
                 const now = performance.now();
 
-                // The image holds still while it is being zoomed with two fingers.
-                // Otherwise it follows the mouse (which keeps its position) or the tilt
-                // sensor (which reports continuously), or drifts on its own.
-                const nextMode = document.documentElement.hasAttribute(
-                    PINCHING_ATTRIBUTE,
-                )
-                    ? "hold"
-                    : hasPointer || now - lastInput < IDLE_DELAY
-                      ? "follow"
-                      : "drift";
+                // Follows the mouse (which keeps its position) or the tilt sensor (which
+                // reports continuously, also during pinch zoom), or drifts on its own
+                const nextMode =
+                    hasPointer || now - lastInput < IDLE_DELAY
+                        ? "follow"
+                        : "drift";
 
                 // Every switch glides from the current position instead of jumping
                 if (nextMode !== mode) {
@@ -194,9 +189,9 @@ export const useParallax = (
                 const modeGoal =
                     mode === "follow"
                         ? target
-                        : mode === "drift" && !prefersReducedMotion
-                          ? getIdleDrift(time)
-                          : CENTER;
+                        : prefersReducedMotion
+                          ? CENTER
+                          : getIdleDrift(time);
                 const progress = Math.min(
                     (now - transition.time) / TRANSITION_DURATION,
                     1,
