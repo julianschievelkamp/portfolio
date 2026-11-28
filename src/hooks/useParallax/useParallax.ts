@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { ParallaxData } from "data/portfolioData";
 import {
@@ -22,8 +22,8 @@ const MAX_SIZE_BOOST = 1.5;
 // Duration of the soft transition whenever the image switches between following the
 // input and drifting on its own, e.g. when the mouse leaves or enters the browser window
 const TRANSITION_DURATION = 1000;
-// Duration of the one-time zoom when the effect fades in
-const ZOOM_IN_DURATION = 1000;
+// Duration of the zoom when the effect starts and, reversed, when it ends
+const ZOOM_DURATION = 1000;
 // Sharper rendering on high-density displays, capped for performance
 const MAX_PIXEL_RATIO = 2;
 
@@ -110,19 +110,26 @@ const getIdleDrift = (time: number): Tilt => ({
 
 // Renders the parallax effect into the canvas. Follows the mouse on desktop and the tilt
 // sensor on phones. Callback ref, since everything is set up and cleaned up with the canvas.
-// While inactive (e.g. closed popup) nothing is rendered and the regular image stays visible.
+// Activating zooms the effect in, deactivating (e.g. closing the popup) zooms it out again.
+// Only then does it stop, so the canvas matches the regular image exactly at that moment.
 export const useParallax = (
     image: string,
     parallax: ParallaxData,
     isActive: boolean,
 ) => {
     const [isReady, setIsReady] = useState(false);
+    const isActiveRef = useRef(isActive);
+    const setActiveRef = useRef<((isActive: boolean) => void) | null>(null);
+
+    useEffect(() => {
+        isActiveRef.current = isActive;
+        setActiveRef.current?.(isActive);
+    }, [isActive]);
 
     const canvasRef = useCallback(
         (canvas: HTMLCanvasElement | null) => {
             // jsdom and very old browsers know no WebGL
-            if (!canvas || !isActive) return;
-            if (typeof WebGLRenderingContext === "undefined") return;
+            if (!canvas || typeof WebGLRenderingContext === "undefined") return;
 
             const renderer = createParallaxRenderer(canvas);
             if (!renderer) return;
@@ -134,14 +141,20 @@ export const useParallax = (
                     .matches ?? false;
 
             let isDisposed = false;
+            let isOn = false;
+            let loading: "idle" | "loading" | "loaded" | "failed" = "idle";
             let frame = 0;
             let target = CENTER;
             let current = CENTER;
             let lastInput = -Infinity;
             let hasPointer = false;
             let sizeBoost = 1;
-            let startTime: number | null = null;
+            let unsubscribeTilt: (() => void) | null = null;
+            // Zoom from 0 (matches the regular image) to 1 (full effect)
             let zoom = 0;
+            let zoomFrom = 0;
+            let zoomTo = 0;
+            let zoomStart: number | null = null;
             // What the image currently does and where the last switch started
             let mode: "follow" | "drift" | null = null;
             let transition = { from: CENTER, time: 0 };
@@ -202,29 +215,99 @@ export const useParallax = (
                 return lastGoal;
             };
 
-            // Draws the current state without advancing the animation
+            // Draws the current state without advancing the animation. The movement
+            // grows and shrinks with the zoom, so at zoom 0 the image is not shifted.
             const draw = () => {
                 renderer.render({
-                    ...current,
+                    x: current.x * zoom,
+                    y: current.y * zoom,
                     focus,
                     strength: baseStrength * sizeBoost,
                     zoom,
                 });
             };
 
-            const tick = (time: number) => {
-                const goal = getGoal(time);
-                startTime ??= time;
-                zoom = easeOut(
-                    Math.min((time - startTime) / ZOOM_IN_DURATION, 1),
-                );
+            const zoomTowards = (value: number) => {
+                zoomFrom = zoom;
+                zoomTo = value;
+                zoomStart = null;
+            };
 
+            const stop = () => {
+                cancelAnimationFrame(frame);
+                frame = 0;
+                window.removeEventListener("pointermove", handlePointerMove);
+                window.removeEventListener("pointerout", handlePointerOut);
+                unsubscribeTilt?.();
+                unsubscribeTilt = null;
+            };
+
+            const tick = (time: number) => {
+                zoomStart ??= time;
+                const zoomProgress = Math.min(
+                    (time - zoomStart) / ZOOM_DURATION,
+                    1,
+                );
+                zoom = zoomFrom + (zoomTo - zoomFrom) * easeOut(zoomProgress);
+
+                const goal = getGoal(time);
                 current = {
                     x: current.x + (goal.x - current.x) * SMOOTHING,
                     y: current.y + (goal.y - current.y) * SMOOTHING,
                 };
                 draw();
+
+                // Zoomed out completely: the canvas now matches the image and can hide
+                if (!isOn && zoomProgress >= 1) {
+                    stop();
+                    setIsReady(false);
+                    return;
+                }
+
                 frame = requestAnimationFrame(tick);
+            };
+
+            const run = () => {
+                zoomTowards(1);
+
+                if (!frame) {
+                    window.addEventListener("pointermove", handlePointerMove);
+                    window.addEventListener("pointerout", handlePointerOut);
+                    unsubscribeTilt = subscribeToTilt(handleTilt);
+                    frame = requestAnimationFrame(tick);
+                }
+
+                setIsReady(true);
+            };
+
+            const setActive = (nextIsOn: boolean) => {
+                if (nextIsOn === isOn) return;
+                isOn = nextIsOn;
+
+                if (!isOn) {
+                    if (frame) zoomTowards(0);
+                    return;
+                }
+                if (loading === "loaded") {
+                    run();
+                    return;
+                }
+                if (loading !== "idle") return;
+
+                // Loads only once it is first shown, then keeps the textures
+                loading = "loading";
+                loadLayers(image, parallax)
+                    .then((layers) => {
+                        if (isDisposed) return;
+
+                        renderer.setLayers(layers);
+                        loading = "loaded";
+                        if (isOn) run();
+                    })
+                    .catch(() => {
+                        // The canvas stays hidden and the regular image remains visible
+                        loading = "failed";
+                    });
             };
 
             const resizeObserver = new ResizeObserver(() => {
@@ -243,34 +326,19 @@ export const useParallax = (
             });
 
             resizeObserver.observe(canvas);
-            window.addEventListener("pointermove", handlePointerMove);
-            window.addEventListener("pointerout", handlePointerOut);
-            const unsubscribeTilt = subscribeToTilt(handleTilt);
-
-            loadLayers(image, parallax)
-                .then((layers) => {
-                    if (isDisposed) return;
-
-                    renderer.setLayers(layers);
-                    frame = requestAnimationFrame(tick);
-                    setIsReady(true);
-                })
-                .catch(() => {
-                    // The canvas stays hidden and the regular image remains visible
-                });
+            setActiveRef.current = setActive;
+            setActive(isActiveRef.current);
 
             return () => {
                 isDisposed = true;
-                cancelAnimationFrame(frame);
+                stop();
                 resizeObserver.disconnect();
-                window.removeEventListener("pointermove", handlePointerMove);
-                window.removeEventListener("pointerout", handlePointerOut);
-                unsubscribeTilt();
                 renderer.dispose();
+                setActiveRef.current = null;
                 setIsReady(false);
             };
         },
-        [image, parallax, isActive],
+        [image, parallax],
     );
 
     return { canvasRef, isReady };

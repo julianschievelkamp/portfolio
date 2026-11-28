@@ -62,25 +62,6 @@ describe("Parallax", () => {
         expect(useParallax).toHaveBeenCalledWith("/image.jpg", parallax, true);
     });
 
-    it("keeps running briefly after deactivation, until the popup has faded out", () => {
-        mockState(true, "unsupported");
-        const { rerender } = renderParallax();
-
-        rerender(
-            <Parallax
-                image="/image.jpg"
-                isActive={false}
-                parallax={parallax}
-            />,
-        );
-
-        expect(useParallax).toHaveBeenLastCalledWith(
-            "/image.jpg",
-            parallax,
-            true,
-        );
-    });
-
     it("asks for the tilt permission via a button where it is required", async () => {
         mockState(true, "required");
         renderParallax();

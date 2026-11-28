@@ -42,19 +42,39 @@ class FakeImage {
     }
 }
 
+// Animation frames are collected and only run on request, with a chosen time
+let frames: FrameRequestCallback[] = [];
+
+const runFrame = (time: number) =>
+    act(() => {
+        const queue = frames;
+        frames = [];
+        queue.forEach((callback) => callback(time));
+    });
+
+const lastZoom = () => renderer.render.mock.lastCall?.[0].zoom;
+
 const mount = (
     parallax: ParallaxData,
     isActive = true,
     image = "/image.jpg",
 ) => {
-    const hook = renderHook(() => useParallax(image, parallax, isActive));
+    const hook = renderHook(
+        ({ active }: { active: boolean }) =>
+            useParallax(image, parallax, active),
+        { initialProps: { active: isActive } },
+    );
     const canvas = document.createElement("canvas");
     let detach: (() => void) | void;
     act(() => {
         detach = hook.result.current.canvasRef(canvas);
     });
 
-    return { ...hook, detach: () => act(() => detach?.()) };
+    return {
+        ...hook,
+        detach: () => act(() => detach?.()),
+        setActive: (active: boolean) => hook.rerender({ active }),
+    };
 };
 
 describe("useParallax", () => {
@@ -72,9 +92,10 @@ describe("useParallax", () => {
                 disconnect() {}
             },
         );
+        frames = [];
         vi.stubGlobal(
             "requestAnimationFrame",
-            vi.fn(() => 1),
+            vi.fn((callback: FrameRequestCallback) => frames.push(callback)),
         );
         vi.stubGlobal("cancelAnimationFrame", vi.fn());
         vi.mocked(createParallaxRenderer).mockClear();
@@ -109,11 +130,66 @@ describe("useParallax", () => {
         expect(renderer.setLayers).not.toHaveBeenCalled();
     });
 
-    it("does nothing while inactive", () => {
+    it("loads nothing while inactive", async () => {
         const { result } = mount(single, false);
 
-        expect(createParallaxRenderer).not.toHaveBeenCalled();
+        await act(() => Promise.resolve());
+        expect(renderer.setLayers).not.toHaveBeenCalled();
         expect(result.current.isReady).toBe(false);
+    });
+
+    it("zooms in when it starts", async () => {
+        const { result } = mount(single);
+        await waitFor(() => expect(result.current.isReady).toBe(true));
+
+        runFrame(0);
+        expect(lastZoom()).toBe(0);
+
+        runFrame(500);
+        expect(lastZoom()).toBeGreaterThan(0);
+        expect(lastZoom()).toBeLessThan(1);
+
+        runFrame(1000);
+        expect(lastZoom()).toBe(1);
+    });
+
+    it("zooms out when deactivated and only then hides, unshifted", async () => {
+        const { result, setActive } = mount(single);
+        await waitFor(() => expect(result.current.isReady).toBe(true));
+        runFrame(0);
+        runFrame(1000);
+
+        setActive(false);
+        runFrame(1100);
+        runFrame(1600);
+        expect(lastZoom()).toBeGreaterThan(0);
+        expect(lastZoom()).toBeLessThan(1);
+        expect(result.current.isReady).toBe(true);
+
+        runFrame(2100);
+        const { x, y, zoom } = renderer.render.mock.lastCall?.[0] ?? {};
+        expect(zoom).toBe(0);
+        // Unshifted, so it matches the regular image underneath
+        expect(Math.abs(x)).toBe(0);
+        expect(Math.abs(y)).toBe(0);
+        expect(result.current.isReady).toBe(false);
+        expect(frames).toHaveLength(0);
+    });
+
+    it("starts again without reloading when reactivated", async () => {
+        const { result, setActive } = mount(single);
+        await waitFor(() => expect(result.current.isReady).toBe(true));
+        runFrame(0);
+        setActive(false);
+        runFrame(0);
+        runFrame(1000);
+        expect(result.current.isReady).toBe(false);
+
+        setActive(true);
+
+        expect(result.current.isReady).toBe(true);
+        expect(frames).toHaveLength(1);
+        expect(renderer.setLayers).toHaveBeenCalledTimes(1);
     });
 
     it("redraws right away after a resize, so the cleared canvas never shows", async () => {
