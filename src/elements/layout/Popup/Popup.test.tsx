@@ -5,7 +5,7 @@ import { useStore } from "hooks/useStore";
 
 import Popup from "./Popup";
 
-vi.mock("hooks/usePopupControls", () => ({ usePopupControls: vi.fn() }));
+vi.mock("hooks/useActiveItemSwap", () => ({ useActiveItemSwap: vi.fn() }));
 vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
 vi.mock(
     "data/portfolioData",

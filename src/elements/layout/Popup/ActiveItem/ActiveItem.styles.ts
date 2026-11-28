@@ -84,6 +84,8 @@ export const Artwork = styled.div`
     video,
     canvas {
         object-fit: cover;
+        width: 100%;
+        height: 100%;
         min-width: 10rem;
         min-height: 10rem;
         max-height: calc(100dvh - var(--border-total) - var(--space-total));
@@ -98,7 +100,5 @@ export const Artwork = styled.div`
     canvas {
         position: absolute;
         inset: 0;
-        width: 100%;
-        height: 100%;
     }
 `;

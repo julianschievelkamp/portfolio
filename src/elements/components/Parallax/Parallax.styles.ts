@@ -13,8 +13,8 @@ export const ParallaxCanvas = styled.canvas<{ $isVisible: boolean }>`
 export const EnableButton = styled(Button)`
     position: absolute;
     left: 50%;
-    bottom: 1rem;
-    transform: translateX(-50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
     padding: 0.5rem 1rem;
     border-radius: 100px;
     backdrop-filter: blur(8px);

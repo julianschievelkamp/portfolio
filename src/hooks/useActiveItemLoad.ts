@@ -5,7 +5,7 @@ import { useNeighborPreload } from "hooks/useNeighborPreload";
 import { usePreloadedItem } from "hooks/usePreloadedItem";
 import { useStore } from "hooks/useStore";
 
-export const useActiveItem = () => {
+export const useActiveItemLoad = () => {
     const popupOpen = useStore((state) => state.popupOpen);
     const activeIndex = useStore((state) => state.activeIndex);
 

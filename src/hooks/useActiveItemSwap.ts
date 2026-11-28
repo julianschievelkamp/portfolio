@@ -16,7 +16,7 @@ const showRelative = (offset: number) => {
     setActiveIndex(activeIndex + offset);
 };
 
-export const usePopupControls = (
+export const useActiveItemSwap = (
     popupRef: RefObject<HTMLDialogElement | null>,
 ) => {
     const isLandscapeLgMax = useMediaQuery(queries.landscapeLgMax);

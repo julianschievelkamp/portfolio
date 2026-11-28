@@ -1,17 +1,21 @@
 import Parallax from "elements/components/Parallax/Parallax";
 import Image from "elements/components/Image/Image";
 import Video from "elements/components/Video/Video";
-import { useActiveItem } from "hooks/useActiveItem";
+import { useActiveItemLoad } from "hooks/useActiveItemLoad";
 import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
 
 import { Artwork, ItemFigure, StyledActiveItem } from "./ActiveItem.styles";
 import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
+import Controls from "./Controls/Controls";
+import { useActiveItemControls } from "hooks/useActiveItemControls";
 
 const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
-    const { isItemRevealed, loadedItem, setLoadedImage } = useActiveItem();
+
+    const { isItemRevealed, loadedItem, setLoadedImage } = useActiveItemLoad();
+    const { mode, setMode } = useActiveItemControls();
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 
@@ -25,14 +29,12 @@ const ActiveItem = () => {
                 <Artwork ref={pinchZoomRef}>
                     <Image
                         alt={loadedItem.alt}
-                        height="100%"
                         src={loadedItem.image}
-                        width="100%"
                         onError={() => setLoadedImage(loadedItem.image)}
                         onLoad={() => setLoadedImage(loadedItem.image)}
                     />
 
-                    {loadedItem.parallax && !loadedItem.video && (
+                    {loadedItem.parallax && (
                         <Parallax
                             key={loadedItem.image}
                             parallax={loadedItem.parallax}
@@ -50,6 +52,8 @@ const ActiveItem = () => {
                             src={loadedItem.video}
                         />
                     )}
+
+                    <Controls mode={mode} setMode={setMode} />
                 </Artwork>
 
                 <Caption loadedItem={loadedItem} />
