@@ -15,7 +15,7 @@ const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
 
     const { isItemRevealed, loadedItem, setLoadedImage } = useActiveItemLoad();
-    const { mode, setMode } = useActiveItemControls();
+    const { currentMode, setCurrentMode } = useActiveItemControls();
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 
@@ -39,7 +39,7 @@ const ActiveItem = () => {
                             key={loadedItem.image}
                             parallax={loadedItem.parallax}
                             image={loadedItem.image}
-                            isActive={popupOpen}
+                            isActive={popupOpen && currentMode === "3D"}
                         />
                     )}
 
@@ -53,7 +53,11 @@ const ActiveItem = () => {
                         />
                     )}
 
-                    <Controls mode={mode} setMode={setMode} />
+                    <Controls
+                        loadedItem={loadedItem}
+                        currentMode={currentMode}
+                        setCurrentMode={setCurrentMode}
+                    />
                 </Artwork>
 
                 <Caption loadedItem={loadedItem} />
