@@ -1,64 +1,80 @@
-// Artworks (1200px height)
-import ACuriousThing from "assets/img/a_curious_thing.jpg";
-import Andromeda from "assets/img/andromeda.jpg";
-import Apophenia from "assets/img/apophenia.jpg";
-import Aura from "assets/img/aura.jpg";
-import Bianca from "assets/img/bianca.jpg";
-import Consciousness from "assets/img/consciousness.jpg";
-import Coriolis from "assets/img/coriolis.jpg";
-import DadaYaga from "assets/img/dada_yaga.jpg";
-import Daniela from "assets/img/daniela.jpg";
-import DNA1 from "assets/img/dna_1.jpg";
-import DNA2 from "assets/img/dna_2.jpg";
-import Doppler from "assets/img/doppler.jpg";
-import Epilogue from "assets/img/epilogue.jpg";
-import Kiyoshi from "assets/img/kiyoshi.jpg";
-import Maya1 from "assets/img/maya_1.jpg";
-import Maya2 from "assets/img/maya_2.jpg";
-import Mimikry from "assets/img/mimikry.jpg";
-import TranscendingEgo from "assets/img/transcending_ego.jpg";
-import Versus1 from "assets/img/versus_1.jpg";
-import Versus2 from "assets/img/versus_2.jpg";
-import Viscosity from "assets/img/viscosity.jpg";
-import XVII from "assets/img/xvii.jpg";
+import ACuriousThing from "assets/artworks/a_curious_thing/a_curious_thing.jpg";
+import ACuriousThingThumbnail from "assets/artworks/a_curious_thing/a_curious_thing_thumbnail.jpg";
 
-// Thumbnails (600px height)
-import ACuriousThingThumbnail from "assets/img/thumbnails/a_curious_thing.jpg";
-import AndromedaThumbnail from "assets/img/thumbnails/andromeda.jpg";
-import ApopheniaThumbnail from "assets/img/thumbnails/apophenia.jpg";
-import AuraThumbnail from "assets/img/thumbnails/aura.jpg";
-import BiancaThumbnail from "assets/img/thumbnails/bianca.jpg";
-import ConsciousnessThumbnail from "assets/img/thumbnails/consciousness.jpg";
-import CoriolisThumbnail from "assets/img/thumbnails/coriolis.jpg";
-import DadaYagaThumbnail from "assets/img/thumbnails/dada_yaga.jpg";
-import DanielaThumbnail from "assets/img/thumbnails/daniela.jpg";
-import DNA1Thumbnail from "assets/img/thumbnails/dna_1.jpg";
-import DNA2Thumbnail from "assets/img/thumbnails/dna_2.jpg";
-import DopplerThumbnail from "assets/img/thumbnails/doppler.jpg";
-import EpilogueThumbnail from "assets/img/thumbnails/epilogue.jpg";
-import KiyoshiThumbnail from "assets/img/thumbnails/kiyoshi.jpg";
-import Maya1Thumbnail from "assets/img/thumbnails/maya_1.jpg";
-import Maya2Thumbnail from "assets/img/thumbnails/maya_2.jpg";
-import MimikryThumbnail from "assets/img/thumbnails/mimikry.jpg";
-import TranscendingEgoThumbnail from "assets/img/thumbnails/transcending_ego.jpg";
-import Versus1Thumbnail from "assets/img/thumbnails/versus_1.jpg";
-import Versus2Thumbnail from "assets/img/thumbnails/versus_2.jpg";
-import ViscosityThumbnail from "assets/img/thumbnails/viscosity.jpg";
-import XVIIThumbnail from "assets/img/thumbnails/xvii.jpg";
+import Andromeda from "assets/artworks/andromeda/andromeda.jpg";
+import AndromedaThumbnail from "assets/artworks/andromeda/andromeda_thumbnail.jpg";
+import AndromedaVideo from "assets/artworks/andromeda/andromeda.mp4";
+import AndromedaAudio from "assets/artworks/andromeda/andromeda.ogg";
 
-// Videos (1080px height)
-import AndromedaVideo from "assets/videos/andromeda.mp4";
-import AndromedaAudio from "assets/videos/andromeda.ogg";
-import AuraVideo from "assets/videos/aura.mp4";
-import AuraAudio from "assets/videos/aura.ogg";
-import ConsciousnessVideo from "assets/videos/consciousness.mp4";
-import ConsciousnessAudio from "assets/videos/consciousness.ogg";
-import DopplerVideo from "assets/videos/doppler.mp4";
-import DopplerAudio from "assets/videos/doppler.ogg";
-import VersusVideo from "assets/videos/versus.mp4";
-import VersusAudio from "assets/videos/versus.ogg";
-import ViscosityVideo from "assets/videos/viscosity.mp4";
-import ViscosityAudio from "assets/videos/viscosity.ogg";
+import Apophenia from "assets/artworks/apophenia/apophenia.jpg";
+import ApopheniaThumbnail from "assets/artworks/apophenia/apophenia_thumbnail.jpg";
+
+import Aura from "assets/artworks/aura/aura.jpg";
+import AuraThumbnail from "assets/artworks/aura/aura_thumbnail.jpg";
+import AuraVideo from "assets/artworks/aura/aura.mp4";
+import AuraAudio from "assets/artworks/aura/aura.ogg";
+
+import Bianca from "assets/artworks/bianca/bianca.jpg";
+import BiancaThumbnail from "assets/artworks/bianca/bianca_thumbnail.jpg";
+
+import Consciousness from "assets/artworks/consciousness/consciousness.jpg";
+import ConsciousnessThumbnail from "assets/artworks/consciousness/consciousness_thumbnail.jpg";
+import ConsciousnessVideo from "assets/artworks/consciousness/consciousness.mp4";
+import ConsciousnessAudio from "assets/artworks/consciousness/consciousness.ogg";
+
+import Coriolis from "assets/artworks/coriolis/coriolis.jpg";
+import CoriolisThumbnail from "assets/artworks/coriolis/coriolis_thumbnail.jpg";
+
+import DadaYaga from "assets/artworks/dada_yaga/dada_yaga.jpg";
+import DadaYagaThumbnail from "assets/artworks/dada_yaga/dada_yaga_thumbnail.jpg";
+
+import Daniela from "assets/artworks/daniela/daniela.jpg";
+import DanielaThumbnail from "assets/artworks/daniela/daniela_thumbnail.jpg";
+
+import DNA1 from "assets/artworks/dna_1/dna_1.jpg";
+import DNA1Thumbnail from "assets/artworks/dna_1/dna_1_thumbnail.jpg";
+
+import DNA2 from "assets/artworks/dna_2/dna_2.jpg";
+import DNA2Thumbnail from "assets/artworks/dna_2/dna_2_thumbnail.jpg";
+
+import Doppler from "assets/artworks/doppler/doppler.jpg";
+import DopplerThumbnail from "assets/artworks/doppler/doppler_thumbnail.jpg";
+import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
+import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
+
+import Epilogue from "assets/artworks/epilogue/epilogue.jpg";
+import EpilogueThumbnail from "assets/artworks/epilogue/epilogue_thumbnail.jpg";
+
+import Kiyoshi from "assets/artworks/kiyoshi/kiyoshi.jpg";
+import KiyoshiThumbnail from "assets/artworks/kiyoshi/kiyoshi_thumbnail.jpg";
+
+import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
+import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
+
+import Maya2 from "assets/artworks/maya_2/maya_2.jpg";
+import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
+
+import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
+import MimikryThumbnail from "assets/artworks/mimikry/mimikry_thumbnail.jpg";
+
+import TranscendingEgo from "assets/artworks/transcending_ego/transcending_ego.jpg";
+import TranscendingEgoThumbnail from "assets/artworks/transcending_ego/transcending_ego_thumbnail.jpg";
+
+import Versus1 from "assets/artworks/versus_1/versus_1.jpg";
+import Versus1Thumbnail from "assets/artworks/versus_1/versus_1_thumbnail.jpg";
+import Versus1Video from "assets/artworks/versus_1/versus_1.mp4";
+import Versus1Audio from "assets/artworks/versus_1/versus_1.ogg";
+
+import Versus2 from "assets/artworks/versus_2/versus_2.jpg";
+import Versus2Thumbnail from "assets/artworks/versus_2/versus_2_thumbnail.jpg";
+
+import Viscosity from "assets/artworks/viscosity/viscosity.jpg";
+import ViscosityThumbnail from "assets/artworks/viscosity/viscosity_thumbnail.jpg";
+import ViscosityVideo from "assets/artworks/viscosity/viscosity.mp4";
+import ViscosityAudio from "assets/artworks/viscosity/viscosity.ogg";
+
+import XVII from "assets/artworks/xvii/xvii.jpg";
+import XVIIThumbnail from "assets/artworks/xvii/xvii_thumbnail.jpg";
 
 export type PortfolioItem = {
     alt: string;
@@ -97,12 +113,12 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Woman in a silver outfit on a rock in the dunes, reaching toward a bright blue sky.",
         aspectRatio: "1/1",
-        audio: VersusAudio,
+        audio: Versus1Audio,
         image: Versus1,
         imageSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
         title: "VERSUS I",
         type: "analog photograph",
-        video: VersusVideo,
+        video: Versus1Video,
         year: "2018",
     },
     {
