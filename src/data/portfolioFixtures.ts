@@ -23,6 +23,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Portrait of a person in profile against a plain wall.",
         aspectRatio: "2/3",
+        parallax: { kind: "single", depthMap: "third-depth.png" },
         image: "third.jpg",
         imageSet: "third-300.jpg 300w",
         title: "Third Photo",

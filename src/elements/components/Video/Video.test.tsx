@@ -25,10 +25,8 @@ const renderVideo = (audio?: string, isActive = true) =>
         <Video
             ariaLabel="Showreel"
             audio={audio}
-            height="100%"
             isActive={isActive}
             src="/clip.mp4"
-            width="100%"
         />,
     );
 

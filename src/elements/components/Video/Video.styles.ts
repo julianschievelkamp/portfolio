@@ -5,13 +5,8 @@ import { PINCH_SETTLING_ATTRIBUTE, PINCHING_ATTRIBUTE } from "styles/global";
 import { colors, transition } from "styles/variables";
 
 export const StyledVideo = styled.video<{
-    $height?: string;
     $isVisible: boolean;
-    $width?: string;
 }>`
-    width: ${({ $width }) => $width};
-    height: ${({ $height }) => $height};
-    max-width: 100%;
     cursor: pointer;
     opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
     transition: opacity 1s;

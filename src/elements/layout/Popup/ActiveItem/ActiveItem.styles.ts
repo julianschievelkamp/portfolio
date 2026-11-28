@@ -80,8 +80,9 @@ export const Artwork = styled.div`
         transition: none;
     }
 
-    > img,
-    > video {
+    img,
+    video,
+    canvas {
         object-fit: cover;
         min-width: 10rem;
         min-height: 10rem;
@@ -93,8 +94,11 @@ export const Artwork = styled.div`
         }
     }
 
-    > video {
+    video,
+    canvas {
         position: absolute;
         inset: 0;
+        width: 100%;
+        height: 100%;
     }
 `;

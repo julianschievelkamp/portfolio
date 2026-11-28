@@ -1,3 +1,4 @@
+import Parallax from "elements/components/Parallax/Parallax";
 import Image from "elements/components/Image/Image";
 import Video from "elements/components/Video/Video";
 import { useActiveItem } from "hooks/useActiveItem";
@@ -31,15 +32,22 @@ const ActiveItem = () => {
                         onLoad={() => setLoadedImage(loadedItem.image)}
                     />
 
+                    {loadedItem.parallax && !loadedItem.video && (
+                        <Parallax
+                            key={loadedItem.image}
+                            parallax={loadedItem.parallax}
+                            image={loadedItem.image}
+                            isActive={popupOpen}
+                        />
+                    )}
+
                     {loadedItem.video && (
                         <Video
                             key={loadedItem.video}
                             ariaLabel={loadedItem.title}
                             audio={loadedItem.audio}
-                            height="100%"
                             isActive={popupOpen}
                             src={loadedItem.video}
-                            width="100%"
                         />
                     )}
                 </Artwork>

@@ -100,6 +100,20 @@ describe("ActiveItem", () => {
         expect(getVideo()).toBeInTheDocument();
     });
 
+    it("renders the 3D effect only for items with parallax data", () => {
+        useStore.setState({ activeIndex: 2 });
+        const { container, rerender } = render(<ActiveItem />);
+
+        expect(container.querySelector("canvas")).toBeInTheDocument();
+
+        useStore.setState({ activeIndex: 0 });
+        rerender(<ActiveItem />);
+
+        return waitFor(() =>
+            expect(container.querySelector("canvas")).not.toBeInTheDocument(),
+        );
+    });
+
     it("renders nothing while no item is selected", () => {
         useStore.setState({ activeIndex: -1 });
         const { container } = render(<ActiveItem />);

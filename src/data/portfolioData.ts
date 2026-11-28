@@ -29,6 +29,7 @@ import DadaYaga from "assets/artworks/dada_yaga/dada_yaga.jpg";
 import DadaYagaThumbnail from "assets/artworks/dada_yaga/dada_yaga_thumbnail.jpg";
 
 import Daniela from "assets/artworks/daniela/daniela.jpg";
+import DanielaDepth from "assets/artworks/daniela/daniela_depth.png";
 import DanielaThumbnail from "assets/artworks/daniela/daniela_thumbnail.jpg";
 
 import DNA1 from "assets/artworks/dna_1/dna_1.jpg";
@@ -76,10 +77,33 @@ import ViscosityAudio from "assets/artworks/viscosity/viscosity.ogg";
 import XVII from "assets/artworks/xvii/xvii.jpg";
 import XVIIThumbnail from "assets/artworks/xvii/xvii_thumbnail.jpg";
 
+export type ParallaxSource =
+    | {
+          // Depth map for the regular image of the item
+          kind: "single";
+          depthMap: string;
+      }
+    | {
+          // Background without the subject and the cut-out subject (PNG with transparency)
+          kind: "layers";
+          background: string;
+          backgroundDepthMap: string;
+          foreground: string;
+          foregroundDepthMap: string;
+      };
+
+export type ParallaxData = ParallaxSource & {
+    // Plane that stays still: 0 = background, 1 = foreground (default 0.5)
+    focus?: number;
+    // Amount of movement, roughly 0.01 to 0.06 (default 0.03)
+    strength?: number;
+};
+
 export type PortfolioItem = {
     alt: string;
     aspectRatio: string;
     audio?: string;
+    parallax?: ParallaxData;
     image: string;
     imageSet: string;
     thumbnailMargin?: string;
@@ -287,6 +311,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Black and white portrait of a woman with slicked-back hair, the face covered in dappled light.",
         aspectRatio: "2/3",
+        parallax: {
+            kind: "single",
+            depthMap: DanielaDepth,
+        },
         image: Daniela,
         imageSet: `${DanielaThumbnail} 600w, ${Daniela} 1200w`,
         thumbnailMargin: "-6% 0 0",

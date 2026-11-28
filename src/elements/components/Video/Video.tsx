@@ -8,20 +8,11 @@ import { PlayButton, StyledVideo } from "./Video.styles";
 interface VideoProps {
     ariaLabel: string;
     audio?: string;
-    height?: string;
     isActive: boolean;
     src: string;
-    width?: string;
 }
 
-const Video = ({
-    ariaLabel,
-    audio,
-    height,
-    isActive,
-    src,
-    width,
-}: VideoProps) => {
+const Video = ({ ariaLabel, audio, isActive, src }: VideoProps) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const { hasStarted, isPaused, toggleVideo } = useVideoPlayback(
         videoRef,
@@ -34,13 +25,11 @@ const Video = ({
             <StyledVideo
                 ref={videoRef}
                 aria-label={ariaLabel}
-                $height={height}
                 $isVisible={hasStarted}
                 loop
                 muted
                 playsInline
                 preload="metadata"
-                $width={width}
                 onClick={toggleVideo}
                 onContextMenu={(e) => e.preventDefault()}
             >
