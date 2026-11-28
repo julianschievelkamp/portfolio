@@ -26,6 +26,9 @@ const layers: ParallaxData = {
     foregroundDepthMap: "/front-depth.png",
 };
 
+// Callback of the most recently created ResizeObserver
+let resize = () => {};
+
 // Images "load" immediately, unless their source contains "broken"
 class FakeImage {
     decoding = "";
@@ -62,6 +65,9 @@ describe("useParallax", () => {
         vi.stubGlobal(
             "ResizeObserver",
             class {
+                constructor(callback: () => void) {
+                    resize = callback;
+                }
                 observe() {}
                 disconnect() {}
             },
@@ -108,6 +114,17 @@ describe("useParallax", () => {
 
         expect(createParallaxRenderer).not.toHaveBeenCalled();
         expect(result.current.isReady).toBe(false);
+    });
+
+    it("redraws right away after a resize, so the cleared canvas never shows", async () => {
+        const { result } = mount(single);
+        await waitFor(() => expect(result.current.isReady).toBe(true));
+        renderer.render.mockClear();
+
+        resize();
+
+        expect(renderer.resize).toHaveBeenCalled();
+        expect(renderer.render).toHaveBeenCalledTimes(1);
     });
 
     it("cleans up the renderer when the canvas is removed", async () => {

@@ -6,7 +6,7 @@ import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
 import {
     getStructuredData,
     serializeStructuredData,
-} from "utils/structuredData";
+} from "utils/structuredData/structuredData";
 
 export const Head = () => {
     const { urlPathname } = usePageContext();

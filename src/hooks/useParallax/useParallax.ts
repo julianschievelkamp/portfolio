@@ -142,6 +142,7 @@ export const useParallax = (
             let hasPointer = false;
             let sizeBoost = 1;
             let startTime: number | null = null;
+            let zoom = 0;
             // What the image currently does and where the last switch started
             let mode: "hold" | "follow" | "drift" | null = null;
             let transition = { from: CENTER, time: 0 };
@@ -206,10 +207,20 @@ export const useParallax = (
                 return lastGoal;
             };
 
+            // Draws the current state without advancing the animation
+            const draw = () => {
+                renderer.render({
+                    ...current,
+                    focus,
+                    strength: baseStrength * sizeBoost,
+                    zoom,
+                });
+            };
+
             const tick = (time: number) => {
                 const goal = getGoal(time);
                 startTime ??= time;
-                const zoom = easeOut(
+                zoom = easeOut(
                     Math.min((time - startTime) / ZOOM_IN_DURATION, 1),
                 );
 
@@ -217,12 +228,7 @@ export const useParallax = (
                     x: current.x + (goal.x - current.x) * SMOOTHING,
                     y: current.y + (goal.y - current.y) * SMOOTHING,
                 };
-                renderer.render({
-                    ...current,
-                    focus,
-                    strength: baseStrength * sizeBoost,
-                    zoom,
-                });
+                draw();
                 frame = requestAnimationFrame(tick);
             };
 
@@ -236,6 +242,9 @@ export const useParallax = (
                     canvas.clientHeight * ratio,
                 );
                 sizeBoost = getSizeBoost(canvas.clientHeight);
+                // Changing the canvas size clears it. Resize observers run after the
+                // animation frame, so without drawing right away a black frame would be shown.
+                draw();
             });
 
             resizeObserver.observe(canvas);

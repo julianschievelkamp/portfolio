@@ -1,17 +1,21 @@
 import type { ParallaxData } from "data/portfolioData";
+import { useDelayedDeactivation } from "hooks/useDelayedDeactivation/useDelayedDeactivation";
 import { useParallax } from "hooks/useParallax/useParallax";
 import { useTiltPermission } from "hooks/useTiltPermission";
+import { TRANSITION_DEFAULT } from "styles/variables";
 
 import { EnableTiltButton, ParallaxCanvas } from "./Parallax.styles";
 
 interface ParallaxProps {
-    parallax: ParallaxData;
     image: string;
     isActive: boolean;
+    parallax: ParallaxData;
 }
 
 const Parallax = ({ image, isActive, parallax }: ParallaxProps) => {
-    const { canvasRef, isReady } = useParallax(image, parallax, isActive);
+    // Keeps running while the popup fades out, so the effect does not stop abruptly
+    const isRunning = useDelayedDeactivation(isActive, TRANSITION_DEFAULT);
+    const { canvasRef, isReady } = useParallax(image, parallax, isRunning);
     const { permission, requestPermission } = useTiltPermission();
 
     return (
