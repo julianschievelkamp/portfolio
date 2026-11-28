@@ -95,7 +95,7 @@ describe("Video", () => {
         renderVideo();
         expect(screen.getByTestId("play")).toBeInTheDocument();
 
-        await userEvent.click(getVideo());
+        await userEvent.click(getPlayButton());
         expect(screen.getByTestId("pause")).toBeInTheDocument();
         expect(screen.queryByTestId("play")).not.toBeInTheDocument();
         expect(getPauseButton()).toBeInTheDocument();
@@ -116,7 +116,8 @@ describe("Video", () => {
     it("plays and pauses the video when it is clicked", async () => {
         renderVideo();
 
-        await userEvent.click(getVideo());
+        // Before the first start only the play button is clickable
+        await userEvent.click(getPlayButton());
         expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
         expect(getPauseButton()).not.toBeVisible();
 
@@ -126,7 +127,7 @@ describe("Video", () => {
 
     it("pauses the playing video when it becomes inactive", async () => {
         const { rerender } = renderVideo();
-        await userEvent.click(getVideo());
+        await userEvent.click(getPlayButton());
         expect(HTMLMediaElement.prototype.pause).not.toHaveBeenCalled();
 
         rerender(
@@ -211,7 +212,7 @@ describe("Video", () => {
 
     it("stops the audio when the video is paused", async () => {
         renderVideo("/clip.ogg");
-        await userEvent.click(getVideo());
+        await userEvent.click(getPlayButton());
         audio.stop.mockClear();
 
         await userEvent.click(getVideo());
@@ -221,7 +222,7 @@ describe("Video", () => {
 
     it("stops the audio when the video is paused from outside", async () => {
         renderVideo("/clip.ogg");
-        await userEvent.click(getVideo());
+        await userEvent.click(getPlayButton());
         audio.stop.mockClear();
 
         act(() => getVideo().pause());

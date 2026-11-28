@@ -175,9 +175,12 @@ describe("ActiveItem", () => {
 
     it("shows the video only in 4D mode and pauses it in another mode", async () => {
         render(<ActiveItem />);
+        fireEvent.load(screen.getByAltText(video.alt));
         expect(getVideo()).toHaveStyle({ opacity: "0" });
 
-        await userEvent.click(screen.getByRole("button", { name: "4D" }));
+        await userEvent.click(
+            await screen.findByRole("button", { name: "4D" }),
+        );
         await clickButton(`Play ${video.title}`);
         expect(getVideo()).toHaveStyle({ opacity: "1" });
 
@@ -188,7 +191,10 @@ describe("ActiveItem", () => {
 
     it("pauses the video when the popup is closed", async () => {
         render(<ActiveItem />);
-        await userEvent.click(screen.getByRole("button", { name: "4D" }));
+        fireEvent.load(screen.getByAltText(video.alt));
+        await userEvent.click(
+            await screen.findByRole("button", { name: "4D" }),
+        );
         await clickButton(`Play ${video.title}`);
 
         act(() => useStore.setState({ popupOpen: false }));
