@@ -173,8 +173,22 @@ describe("ActiveItem", () => {
         expect(screen.getByAltText(video.alt)).toBeInTheDocument();
     });
 
+    it("shows the video only in 4D mode and pauses it in another mode", async () => {
+        render(<ActiveItem />);
+        expect(getVideo()).toHaveStyle({ opacity: "0" });
+
+        await userEvent.click(screen.getByRole("button", { name: "4D" }));
+        await clickButton(`Play ${video.title}`);
+        expect(getVideo()).toHaveStyle({ opacity: "1" });
+
+        await userEvent.click(screen.getByRole("button", { name: "2D" }));
+        expect(getVideo()).toHaveStyle({ opacity: "0" });
+        expect(getVideo().paused).toBe(true);
+    });
+
     it("pauses the video when the popup is closed", async () => {
         render(<ActiveItem />);
+        await userEvent.click(screen.getByRole("button", { name: "4D" }));
         await clickButton(`Play ${video.title}`);
 
         act(() => useStore.setState({ popupOpen: false }));

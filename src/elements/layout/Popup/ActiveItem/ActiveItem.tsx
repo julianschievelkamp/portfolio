@@ -48,7 +48,7 @@ const ActiveItem = () => {
                             key={loadedItem.video}
                             ariaLabel={loadedItem.title}
                             audio={loadedItem.audio}
-                            isActive={popupOpen}
+                            isActive={popupOpen && currentMode === "4D"}
                             src={loadedItem.video}
                         />
                     )}

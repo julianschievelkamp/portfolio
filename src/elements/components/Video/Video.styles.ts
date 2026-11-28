@@ -8,12 +8,16 @@ export const StyledVideo = styled.video<{
     $isVisible: boolean;
 }>`
     cursor: pointer;
+    pointer-events: ${({ $isVisible }) => ($isVisible ? "auto" : "none")};
     opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
     transition: opacity 1s;
 `;
 
 /* Needs a relative positioned parent */
-export const PlayButton = styled(Button)<{ $isVisible: boolean }>`
+export const PlayButton = styled(Button)<{
+    $isAvailable: boolean;
+    $isVisible: boolean;
+}>`
     position: absolute;
     left: 50%;
     top: 50%;
@@ -24,7 +28,9 @@ export const PlayButton = styled(Button)<{ $isVisible: boolean }>`
     transition:
         opacity ${transition.default},
         visibility ${transition.default};
-    opacity: ${({ $isVisible }) => ($isVisible ? 1 : 0)};
+    opacity: ${({ $isAvailable, $isVisible }) =>
+        $isAvailable && $isVisible ? 1 : 0};
+    visibility: ${({ $isAvailable }) => ($isAvailable ? "visible" : "hidden")};
 
     &:focus-visible {
         opacity: 1;

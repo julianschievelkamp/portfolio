@@ -25,7 +25,7 @@ const Video = ({ ariaLabel, audio, isActive, src }: VideoProps) => {
             <StyledVideo
                 ref={videoRef}
                 aria-label={ariaLabel}
-                $isVisible={hasStarted}
+                $isVisible={isActive && hasStarted}
                 loop
                 muted
                 playsInline
@@ -39,6 +39,7 @@ const Video = ({ ariaLabel, audio, isActive, src }: VideoProps) => {
 
             <PlayButton
                 aria-label={`${isPaused ? "Play" : "Pause"} ${ariaLabel}`}
+                $isAvailable={isActive}
                 $isVisible={!hasStarted}
                 onClick={toggleVideo}
             >

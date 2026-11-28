@@ -142,6 +142,30 @@ describe("Video", () => {
         expect(getPlayButton()).toBeInTheDocument();
     });
 
+    it("hides the video and the play button while inactive", () => {
+        renderVideo(undefined, false);
+
+        expect(getVideo()).toHaveStyle({ opacity: "0", pointerEvents: "none" });
+        expect(getPlayButton()).not.toBeVisible();
+    });
+
+    it("fades the playing video out when it becomes inactive", async () => {
+        const { rerender } = renderVideo();
+        await userEvent.click(getPlayButton());
+        expect(getVideo()).toHaveStyle({ opacity: "1" });
+
+        rerender(
+            <Video
+                ariaLabel="Showreel"
+                audio={undefined}
+                isActive={false}
+                src="/clip.mp4"
+            />,
+        );
+
+        expect(getVideo()).toHaveStyle({ opacity: "0" });
+    });
+
     it("prevents the context menu on the video", () => {
         renderVideo();
 
