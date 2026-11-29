@@ -4,18 +4,23 @@ import Video from "elements/components/Video/Video";
 import { useArtworkLoad } from "hooks/useArtworkLoad";
 import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
+import { useArtworkModes } from "hooks/useArtworkModes";
 
-import { Artwork, ItemFigure, StyledActiveItem } from "./ActiveItem.styles";
+import {
+    Artwork,
+    BottomWrapper,
+    ItemFigure,
+    StyledActiveItem,
+} from "./ActiveItem.styles";
 import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
 import Controls from "./Controls/Controls";
-import { useArtworkMode } from "hooks/useArtworkMode";
 
 const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
 
     const { isItemRevealed, loadedItem, setLoadedImage } = useArtworkLoad();
-    const { currentMode, setCurrentMode } = useArtworkMode();
+    const { currentMode, setCurrentMode } = useArtworkModes();
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 
@@ -39,7 +44,7 @@ const ActiveItem = () => {
                             key={loadedItem.image}
                             parallax={loadedItem.parallax}
                             image={loadedItem.image}
-                            isActive={popupOpen && currentMode === "3D"}
+                            isActive={popupOpen && currentMode === "depth"}
                         />
                     )}
 
@@ -48,19 +53,20 @@ const ActiveItem = () => {
                             key={loadedItem.video}
                             ariaLabel={loadedItem.title}
                             audio={loadedItem.audio}
-                            isActive={popupOpen && currentMode === "4D"}
+                            isActive={popupOpen && currentMode === "motion"}
                             src={loadedItem.video}
                         />
                     )}
+                </Artwork>
 
+                <BottomWrapper>
+                    <Caption loadedItem={loadedItem} />
                     <Controls
                         loadedItem={loadedItem}
                         currentMode={currentMode}
                         setCurrentMode={setCurrentMode}
                     />
-                </Artwork>
-
-                <Caption loadedItem={loadedItem} />
+                </BottomWrapper>
             </ItemFigure>
         </StyledActiveItem>
     );

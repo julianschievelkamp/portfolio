@@ -22,16 +22,12 @@ export const StyledButton = styled.button`
     padding: 0;
 
     @media ${queries.hover} {
-        &:hover:not(:disabled) {
+        &:hover {
             ${hoverFocusStyles}
         }
     }
 
-    &:focus-visible:not(:disabled) {
+    &:focus-visible {
         ${hoverFocusStyles}
-    }
-
-    &:disabled {
-        opacity: 0.25;
     }
 `;

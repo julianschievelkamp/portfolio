@@ -3,7 +3,7 @@ import Text from "elements/components/Text/Text";
 import { useMediaQuery } from "hooks/useMediaQuery";
 import { colors, queries } from "styles/variables";
 
-import { StyledCaption, Title } from "./Caption.styles";
+import { Title } from "./Caption.styles";
 
 interface CaptionProps {
     loadedItem: PortfolioItem;
@@ -13,7 +13,7 @@ const Caption = ({ loadedItem }: CaptionProps) => {
     const isLandscapeLgMax = useMediaQuery(queries.landscapeLgMax);
 
     return (
-        <StyledCaption>
+        <figcaption>
             <Title
                 textAlign={isLandscapeLgMax ? "left" : "right"}
                 whiteSpace="nowrap"
@@ -27,7 +27,7 @@ const Caption = ({ loadedItem }: CaptionProps) => {
             >
                 {loadedItem.type}
             </Text>
-        </StyledCaption>
+        </figcaption>
     );
 };
 

@@ -31,7 +31,7 @@ const renderControls = (
 
     return render(
         <Controls
-            currentMode="2D"
+            currentMode="still"
             loadedItem={item}
             setCurrentMode={setCurrentMode}
         />,
@@ -44,36 +44,44 @@ describe("Controls", () => {
         setCurrentMode.mockClear();
     });
 
-    it("requests the tilt permission when 3D is selected where it is required", async () => {
+    it("requests the tilt permission when depth is selected where it is required", async () => {
         renderControls(withParallax, "required");
 
-        await userEvent.click(screen.getByRole("button", { name: "3D" }));
+        await userEvent.click(screen.getByRole("button", { name: "depth" }));
 
         expect(requestPermission).toHaveBeenCalledTimes(1);
-        expect(setCurrentMode).toHaveBeenCalledWith("3D");
+        expect(setCurrentMode).toHaveBeenCalledWith("depth");
     });
 
-    it("switches to 3D without a request where no permission is needed", async () => {
+    it("switches to depth without a request where no permission is needed", async () => {
         renderControls(withParallax, "granted");
 
-        await userEvent.click(screen.getByRole("button", { name: "3D" }));
+        await userEvent.click(screen.getByRole("button", { name: "depth" }));
 
         expect(requestPermission).not.toHaveBeenCalled();
-        expect(setCurrentMode).toHaveBeenCalledWith("3D");
+        expect(setCurrentMode).toHaveBeenCalledWith("depth");
     });
 
     it("requests nothing for other modes", async () => {
         renderControls(withParallax, "required");
 
-        await userEvent.click(screen.getByRole("button", { name: "2D" }));
+        await userEvent.click(screen.getByRole("button", { name: "still" }));
 
         expect(requestPermission).not.toHaveBeenCalled();
-        expect(setCurrentMode).toHaveBeenCalledWith("2D");
+        expect(setCurrentMode).toHaveBeenCalledWith("still");
     });
 
-    it("disables 3D for items without parallax data", () => {
+    it("hides depth and motion for items without parallax or video data", () => {
         renderControls(withoutParallax, "required");
 
-        expect(screen.getByRole("button", { name: "3D" })).toBeDisabled();
+        expect(
+            screen.queryByRole("button", { name: "depth" }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole("button", { name: "motion" }),
+        ).not.toBeInTheDocument();
+        expect(
+            screen.getByRole("button", { name: "still" }),
+        ).toBeInTheDocument();
     });
 });

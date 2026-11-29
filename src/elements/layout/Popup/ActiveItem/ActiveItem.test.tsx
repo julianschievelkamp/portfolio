@@ -100,7 +100,7 @@ describe("ActiveItem", () => {
         expect(getVideo()).toBeInTheDocument();
     });
 
-    it("renders the 3D effect only for items with parallax data", () => {
+    it("renders the depth effect only for items with parallax data", () => {
         useStore.setState({ activeIndex: 2 });
         const { container, rerender } = render(<ActiveItem />);
 
@@ -173,18 +173,18 @@ describe("ActiveItem", () => {
         expect(screen.getByAltText(video.alt)).toBeInTheDocument();
     });
 
-    it("shows the video only in 4D mode and pauses it in another mode", async () => {
+    it("shows the video only in motion mode and pauses it in another mode", async () => {
         render(<ActiveItem />);
         fireEvent.load(screen.getByAltText(video.alt));
         expect(getVideo()).toHaveStyle({ opacity: "0" });
 
         await userEvent.click(
-            await screen.findByRole("button", { name: "4D" }),
+            await screen.findByRole("button", { name: "motion" }),
         );
         await clickButton(`Play ${video.title}`);
         expect(getVideo()).toHaveStyle({ opacity: "1" });
 
-        await userEvent.click(screen.getByRole("button", { name: "2D" }));
+        await userEvent.click(screen.getByRole("button", { name: "still" }));
         expect(getVideo()).toHaveStyle({ opacity: "0" });
         expect(getVideo().paused).toBe(true);
     });
@@ -193,7 +193,7 @@ describe("ActiveItem", () => {
         render(<ActiveItem />);
         fireEvent.load(screen.getByAltText(video.alt));
         await userEvent.click(
-            await screen.findByRole("button", { name: "4D" }),
+            await screen.findByRole("button", { name: "motion" }),
         );
         await clickButton(`Play ${video.title}`);
 

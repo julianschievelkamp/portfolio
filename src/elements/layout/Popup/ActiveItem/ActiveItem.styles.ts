@@ -102,3 +102,20 @@ export const Artwork = styled.div`
         inset: 0;
     }
 `;
+
+export const BottomWrapper = styled.div`
+    position: absolute;
+    right: 0;
+    top: 100%;
+    padding-top: 0.25rem;
+    z-index: -1;
+
+    @media ${queries.landscapeLgMax} {
+        top: 100%;
+        left: 100%;
+        right: auto;
+        width: max-content;
+        transform-origin: top left;
+        transform: rotate(-90deg);
+    }
+`;

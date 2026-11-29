@@ -1,8 +1,7 @@
-import Button from "elements/components/Button/Button";
 import Text from "elements/components/Text/Text";
 
-import { StyledControls } from "./Controls.styles";
-import { modes } from "hooks/useArtworkMode";
+import { ControlButton, StyledControls } from "./Controls.styles";
+import { modes } from "hooks/useArtworkModes";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
 import { PortfolioItem } from "data/portfolioData";
@@ -21,9 +20,7 @@ const Controls = ({
     const { permission, requestPermission } = useTiltPermission();
 
     const selectMode = (mode: (typeof modes)[number]) => {
-        // iOS only grants the tilt sensor from a click, so 3D asks for it right here.
-        // If it is denied, 3D still works and drifts on its own.
-        if (mode === "3D" && permission === "required") {
+        if (mode === "depth" && permission === "required") {
             void requestPermission();
         }
 
@@ -34,23 +31,22 @@ const Controls = ({
         <StyledControls>
             {modes.map((mode) => {
                 const isActive = currentMode === mode;
-                const isDisabled =
-                    (mode === "3D" && !loadedItem.parallax) ||
-                    (mode === "4D" && !loadedItem.video);
+                const isHidden =
+                    (mode === "depth" && !loadedItem.parallax) ||
+                    (mode === "motion" && !loadedItem.video);
+
+                if (isHidden) return null;
 
                 return (
-                    <Button
-                        key={mode}
-                        disabled={isDisabled}
-                        onClick={() => selectMode(mode)}
-                    >
+                    <ControlButton key={mode} onClick={() => selectMode(mode)}>
                         <Text
-                            bold
-                            color={isActive ? colors.highlight : "white"}
+                            color={isActive ? "black" : colors.secondary}
+                            underline={isActive}
+                            whiteSpace="nowrap"
                         >
                             {mode}
                         </Text>
-                    </Button>
+                    </ControlButton>
                 );
             })}
         </StyledControls>
