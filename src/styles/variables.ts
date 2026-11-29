@@ -24,7 +24,7 @@ export const queries = {
     hover: "(hover: hover)",
     portrait: "(orientation: portrait)",
     landscape: "(orientation: landscape)",
-    landscapeLgMax:
+    mobileLandscape:
         "screen and (max-width: 991px) and (orientation: landscape)",
 };
 

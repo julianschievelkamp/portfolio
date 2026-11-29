@@ -1,33 +1,23 @@
 import type { PortfolioItem } from "data/portfolioData";
 import Text from "elements/components/Text/Text";
-import { useMediaQuery } from "hooks/useMediaQuery";
-import { colors, queries } from "styles/variables";
+import { colors } from "styles/variables";
 
-import { Title } from "./Caption.styles";
+import { FigCaption, Title } from "./Caption.styles";
 
 interface CaptionProps {
     loadedItem: PortfolioItem;
 }
 
 const Caption = ({ loadedItem }: CaptionProps) => {
-    const isLandscapeLgMax = useMediaQuery(queries.landscapeLgMax);
-
     return (
-        <figcaption>
-            <Title
-                textAlign={isLandscapeLgMax ? "left" : "right"}
-                whiteSpace="nowrap"
-            >
+        <FigCaption>
+            <Title whiteSpace="nowrap">
                 {loadedItem.title}, {loadedItem.year}
             </Title>
-            <Text
-                color={colors.secondary}
-                textAlign={isLandscapeLgMax ? "left" : "right"}
-                whiteSpace="nowrap"
-            >
+            <Text color={colors.secondary} whiteSpace="nowrap">
                 {loadedItem.type}
             </Text>
-        </figcaption>
+        </FigCaption>
     );
 };
 

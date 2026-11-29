@@ -19,7 +19,7 @@ const showRelative = (offset: number) => {
 export const useArtworkSwap = (
     popupRef: RefObject<HTMLDialogElement | null>,
 ) => {
-    const isLandscapeLgMax = useMediaQuery(queries.landscapeLgMax);
+    const isMobileLandscape = useMediaQuery(queries.mobileLandscape);
     const popupOpen = useStore((state) => state.popupOpen);
 
     useEffect(() => {
@@ -31,7 +31,7 @@ export const useArtworkSwap = (
         let touchEnd: number | null = null;
 
         const getPosition = (touch: Touch) =>
-            isLandscapeLgMax ? touch.clientY : touch.clientX;
+            isMobileLandscape ? touch.clientY : touch.clientX;
 
         const onTouchStart = (e: TouchEvent) => {
             touchEnd = null;
@@ -90,5 +90,5 @@ export const useArtworkSwap = (
             document.removeEventListener("touchmove", onTouchMove);
             document.removeEventListener("touchend", onTouchEnd);
         };
-    }, [popupOpen, isLandscapeLgMax, popupRef]);
+    }, [popupOpen, isMobileLandscape, popupRef]);
 };

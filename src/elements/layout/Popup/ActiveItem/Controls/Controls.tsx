@@ -40,6 +40,7 @@ const Controls = ({
                 return (
                     <ControlButton key={mode} onClick={() => selectMode(mode)}>
                         <Text
+                            bold={isActive}
                             color={isActive ? "black" : colors.secondary}
                             underline={isActive}
                             whiteSpace="nowrap"

@@ -8,7 +8,7 @@ export const SliderListItem = styled.li`
     width: 3rem;
     height: 3rem;
 
-    @media ${queries.landscapeLgMax} {
+    @media ${queries.mobileLandscape} {
         margin: 0 0 0.25rem 0;
     }
 `;

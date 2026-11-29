@@ -11,13 +11,14 @@ export const Previous = styled.div`
     height: 100%;
     left: 0;
     transform: translateX(-100%);
+    z-index: -1;
 
     cursor: ${createIconCursor(chevronLeft, {
         color: colors.secondary,
         size: 48,
     })};
 
-    @media ${queries.landscapeLgMax} {
+    @media ${queries.mobileLandscape} {
         display: none;
     }
 `;
@@ -28,13 +29,14 @@ export const Next = styled.div`
     height: 100%;
     right: 0;
     transform: translateX(100%);
+    z-index: -1;
 
     cursor: ${createIconCursor(chevronRight, {
         color: colors.secondary,
         size: 48,
     })};
 
-    @media ${queries.landscapeLgMax} {
+    @media ${queries.mobileLandscape} {
         display: none;
     }
 `;

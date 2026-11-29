@@ -29,7 +29,7 @@ export const SliderContainer = styled.div`
         visibility: hidden;
     }
 
-    @media ${queries.landscapeLgMax} {
+    @media ${queries.mobileLandscape} {
         top: 0;
         left: 1rem;
         bottom: unset;
@@ -52,7 +52,7 @@ export const InnerSliderContainer = styled.ul<{
     list-style: none;
     transition: transform ${transition.default};
 
-    @media ${queries.landscapeLgMax} {
+    @media ${queries.mobileLandscape} {
         flex-direction: column;
         bottom: unset;
         top: calc(50% - 1.5rem);

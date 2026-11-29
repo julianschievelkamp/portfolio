@@ -32,7 +32,7 @@ export const StyledActiveItem = styled.div`
     height: 100%;
     padding: 1rem 1rem var(--space-slider) 1rem;
 
-    @media ${queries.landscapeLgMax} {
+    @media ${queries.mobileLandscape} {
         width: auto;
         padding: 1rem;
     }
@@ -90,7 +90,7 @@ export const Artwork = styled.div`
         min-height: 10rem;
         max-height: calc(100dvh - var(--border-total) - var(--space-total));
 
-        @media ${queries.landscapeLgMax} {
+        @media ${queries.mobileLandscape} {
             max-height: calc(100dvh - var(--border-total) - 2rem);
             max-width: calc(100vw - var(--border-total) - var(--space-total));
         }
@@ -103,19 +103,17 @@ export const Artwork = styled.div`
     }
 `;
 
-export const BottomWrapper = styled.div`
+export const ArtworkLabel = styled.div`
     position: absolute;
     right: 0;
-    top: 100%;
-    padding-top: 0.25rem;
+    top: calc(100% + 0.5rem);
+    transform: translate(100%, -100%);
     z-index: -1;
 
-    @media ${queries.landscapeLgMax} {
-        top: 100%;
-        left: 100%;
-        right: auto;
-        width: max-content;
-        transform-origin: top left;
-        transform: rotate(-90deg);
+    @media ${queries.portrait} {
+        top: calc(100% + 1rem);
+        left: 50%;
+        right: unset;
+        transform: translateX(-50%);
     }
 `;

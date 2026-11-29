@@ -8,16 +8,20 @@ import { useArtworkModes } from "hooks/useArtworkModes";
 
 import {
     Artwork,
-    BottomWrapper,
+    ArtworkLabel,
     ItemFigure,
     StyledActiveItem,
 } from "./ActiveItem.styles";
 import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
 import Controls from "./Controls/Controls";
+import { useMediaQuery } from "hooks/useMediaQuery";
+import { queries } from "styles/variables";
 
 const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
+
+    const isPortrait = useMediaQuery(queries.portrait);
 
     const { isItemRevealed, loadedItem, setLoadedImage } = useArtworkLoad();
     const { currentMode, setCurrentMode } = useArtworkModes();
@@ -29,6 +33,8 @@ const ActiveItem = () => {
     return (
         <StyledActiveItem>
             <ItemFigure $isItemRevealed={isItemRevealed}>
+                {isPortrait && <Caption loadedItem={loadedItem} />}
+
                 <ClickAreas />
 
                 <Artwork ref={pinchZoomRef}>
@@ -59,14 +65,14 @@ const ActiveItem = () => {
                     )}
                 </Artwork>
 
-                <BottomWrapper>
-                    <Caption loadedItem={loadedItem} />
+                <ArtworkLabel>
+                    {!isPortrait && <Caption loadedItem={loadedItem} />}
                     <Controls
                         loadedItem={loadedItem}
                         currentMode={currentMode}
                         setCurrentMode={setCurrentMode}
                     />
-                </BottomWrapper>
+                </ArtworkLabel>
             </ItemFigure>
         </StyledActiveItem>
     );
