@@ -4,17 +4,20 @@ import { PINCHING_ATTRIBUTE } from "styles/global";
 import { queries, transition } from "styles/variables";
 
 const variables = css`
-    --space-slider: 5rem;
-    // considering caption and close area
-    --space-additional: 9rem;
+    // spacing
+    --space-slider: 4rem;
+    --space-additional: 11rem;
+    @media ${queries.md} {
+        --space-slider: 5rem;
+        --space-additional: 7rem;
+    }
     --space-total: calc(var(--space-slider) + var(--space-additional));
 
+    // border
     --border-width: clamp(8px, 1.25vw, 10px);
-
     @media ${queries.landscape} {
         --border-width: clamp(8px, 1.25vh, 10px);
     }
-
     --border-total: calc(var(--border-width) * 2);
 `;
 
