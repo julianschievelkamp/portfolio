@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 
 import { portfolioData } from "data/portfolioData";
-import { useNeighborPreload } from "hooks/useNeighborPreload";
-import { usePreloadedItem } from "hooks/usePreloadedItem";
+import { useArtworkNeighbors } from "hooks/useArtworkNeighbors";
+import { useArtworkPreload } from "hooks/useArtworkPreload";
 import { useStore } from "hooks/useStore";
 
-export const useActiveItemLoad = () => {
+export const useArtworkLoad = () => {
     const popupOpen = useStore((state) => state.popupOpen);
     const activeIndex = useStore((state) => state.activeIndex);
 
     const activeItem = portfolioData[activeIndex];
-    const loadedItem = usePreloadedItem(activeItem);
+    const loadedItem = useArtworkPreload(activeItem);
 
     const [loadedImage, setLoadedImage] = useState<string | null>(null);
     const [isItemRevealed, setIsItemRevealed] = useState(false);
@@ -20,7 +20,7 @@ export const useActiveItemLoad = () => {
     // The selected item is displayed and its image is fully loaded
     const isItemReady = popupOpen && isImageLoaded && loadedItem === activeItem;
 
-    useNeighborPreload(activeIndex, isItemReady);
+    useArtworkNeighbors(activeIndex, isItemReady);
 
     // Reset on closing so the ActiveItem fades in again the next time it opens
     if (!popupOpen && isItemRevealed) {

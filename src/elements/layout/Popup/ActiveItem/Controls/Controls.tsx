@@ -2,7 +2,7 @@ import Button from "elements/components/Button/Button";
 import Text from "elements/components/Text/Text";
 
 import { StyledControls } from "./Controls.styles";
-import { modes } from "hooks/useActiveItemControls";
+import { modes } from "hooks/useArtworkMode";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
 import { PortfolioItem } from "data/portfolioData";

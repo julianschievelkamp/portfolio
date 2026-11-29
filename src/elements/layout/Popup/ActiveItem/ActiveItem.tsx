@@ -1,7 +1,7 @@
 import Parallax from "elements/components/Parallax/Parallax";
 import Image from "elements/components/Image/Image";
 import Video from "elements/components/Video/Video";
-import { useActiveItemLoad } from "hooks/useActiveItemLoad";
+import { useArtworkLoad } from "hooks/useArtworkLoad";
 import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
 
@@ -9,13 +9,13 @@ import { Artwork, ItemFigure, StyledActiveItem } from "./ActiveItem.styles";
 import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
 import Controls from "./Controls/Controls";
-import { useActiveItemControls } from "hooks/useActiveItemControls";
+import { useArtworkMode } from "hooks/useArtworkMode";
 
 const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
 
-    const { isItemRevealed, loadedItem, setLoadedImage } = useActiveItemLoad();
-    const { currentMode, setCurrentMode } = useActiveItemControls();
+    const { isItemRevealed, loadedItem, setLoadedImage } = useArtworkLoad();
+    const { currentMode, setCurrentMode } = useArtworkMode();
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 import Icon from "elements/components/Icon/Icon";
-import { useActiveItemSwap } from "hooks/useActiveItemSwap";
+import { useArtworkSwap } from "hooks/useArtworkSwap";
 import { usePopupOverlay } from "hooks/usePopupOverlay";
 import { useStore } from "hooks/useStore";
 
@@ -28,7 +28,7 @@ const Popup = () => {
     const popupRef = useRef<HTMLDialogElement>(null);
 
     usePopupOverlay(popupRef);
-    useActiveItemSwap(popupRef);
+    useArtworkSwap(popupRef);
 
     return (
         <>

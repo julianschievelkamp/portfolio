@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { PortfolioItem } from "data/portfolioData";
 
 // Returns the most recently fully loaded item; new images are preloaded in advance.
-export const usePreloadedItem = (activeItem?: PortfolioItem) => {
+export const useArtworkPreload = (activeItem?: PortfolioItem) => {
     const [loadedItem, setLoadedItem] = useState(activeItem);
 
     useEffect(() => {

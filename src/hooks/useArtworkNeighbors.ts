@@ -4,7 +4,7 @@ import { portfolioData } from "data/portfolioData";
 
 // Preloads the images of the previous and next item so switching reacts instantly.
 // Only starts once the current item is done, so its loading is not slowed down.
-export const useNeighborPreload = (activeIndex: number, enabled: boolean) => {
+export const useArtworkNeighbors = (activeIndex: number, enabled: boolean) => {
     useEffect(() => {
         if (!enabled || activeIndex < 0) return;
 
