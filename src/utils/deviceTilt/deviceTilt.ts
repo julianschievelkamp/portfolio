@@ -18,7 +18,7 @@ type OrientationEventConstructor = typeof DeviceOrientationEvent & {
 
 // Tilt angle in degrees that corresponds to the full movement. Phones are tilted only
 // slightly in practice, so a small angle already reaches the full movement.
-const MAX_ANGLE = 10;
+const MAX_ANGLE = 5;
 // How quickly the rest position follows the way the device is held (per sensor event).
 // Slow enough that a held tilt keeps its effect for several seconds.
 const BASELINE_DRIFT = 0.003;
