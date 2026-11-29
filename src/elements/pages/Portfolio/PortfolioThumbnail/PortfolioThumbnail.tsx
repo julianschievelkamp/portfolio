@@ -31,10 +31,10 @@ const PortfolioThumbnail = memo(
                 fadeInOnLoad
                 fetchPriority={index === 0 ? "high" : undefined}
                 loading={index < 12 ? "eager" : "lazy"}
-                margin={item.thumbnailMargin}
+                margin={item.image.thumbnailMargin}
                 sizes={thumbnailSize}
-                src={item.image}
-                srcSet={item.imageSet}
+                src={item.image.src}
+                srcSet={item.image.srcSet}
                 width="100%"
             />
 

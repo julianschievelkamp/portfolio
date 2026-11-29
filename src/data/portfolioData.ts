@@ -99,18 +99,25 @@ export type ParallaxData = ParallaxSource & {
     strength?: number;
 };
 
-type VideoData =
-    { audioSrc: string; video: string } | { audioSrc?: never; video?: never };
+export type VideoData = {
+    src: string;
+    audioSrc: string;
+};
 
-export type PortfolioItem = VideoData & {
+export type ImageData = {
+    src: string;
+    srcSet: string;
+    thumbnailMargin?: string;
+};
+
+export type PortfolioItem = {
     alt: string;
     aspectRatio: string;
     parallax?: ParallaxData;
-    image: string;
-    imageSet: string;
-    thumbnailMargin?: string;
+    image: ImageData;
     title: string;
     type: "analog photograph" | "digital photograph" | "digital artwork";
+    video?: VideoData;
     year: string;
 };
 
@@ -118,8 +125,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Person in red-and-white patterned robes and a golden sunburst headdress, holding branches among white blossoms.",
         aspectRatio: "1/1",
-        image: DadaYaga,
-        imageSet: `${DadaYagaThumbnail} 600w, ${DadaYaga} 1200w`,
+        image: {
+            src: DadaYaga,
+            srcSet: `${DadaYagaThumbnail} 600w, ${DadaYaga} 1200w`,
+        },
         title: "DADA YAGA",
         type: "analog photograph",
         year: "2018",
@@ -127,30 +136,34 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Shirtless man with a shaved head, eyes closed, standing in tall grass and blue wildflowers.",
         aspectRatio: "1/1",
-        audioSrc: AndromedaAudio,
-        image: Andromeda,
-        imageSet: `${AndromedaThumbnail} 600w, ${Andromeda} 1200w`,
+        image: {
+            src: Andromeda,
+            srcSet: `${AndromedaThumbnail} 600w, ${Andromeda} 1200w`,
+        },
         title: "ANDROMEDA",
         type: "analog photograph",
-        video: AndromedaVideo,
+        video: { src: AndromedaVideo, audioSrc: AndromedaAudio },
         year: "2018",
     },
     {
         alt: "Woman in a silver outfit on a rock in the dunes, reaching toward a bright blue sky.",
         aspectRatio: "1/1",
-        audioSrc: Versus1Audio,
-        image: Versus1,
-        imageSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
+        image: {
+            src: Versus1,
+            srcSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
+        },
         title: "VERSUS I",
         type: "analog photograph",
-        video: Versus1Video,
+        video: { src: Versus1Video, audioSrc: Versus1Audio },
         year: "2018",
     },
     {
         alt: "Woman in a crumpled silver foil coat leaning backward against a turquoise sky, face hidden.",
         aspectRatio: "1/1",
-        image: Versus2,
-        imageSet: `${Versus2Thumbnail} 600w, ${Versus2} 1200w`,
+        image: {
+            src: Versus2,
+            srcSet: `${Versus2Thumbnail} 600w, ${Versus2} 1200w`,
+        },
         title: "VERSUS II",
         type: "analog photograph",
         year: "2018",
@@ -158,30 +171,34 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "3D render of two chrome humanoid figures face to face, surrounded by floating blue spheres.",
         aspectRatio: "1/1",
-        audioSrc: ViscosityAudio,
-        image: Viscosity,
-        imageSet: `${ViscosityThumbnail} 600w, ${Viscosity} 1200w`,
+        image: {
+            src: Viscosity,
+            srcSet: `${ViscosityThumbnail} 600w, ${Viscosity} 1200w`,
+        },
         title: "VISCOSITY",
         type: "digital artwork",
-        video: ViscosityVideo,
+        video: { src: ViscosityVideo, audioSrc: ViscosityAudio },
         year: "2021",
     },
     {
         alt: "Translucent glass figure with a skull-like face emerging from white smoke.",
         aspectRatio: "1/1",
-        audioSrc: AuraAudio,
-        image: Aura,
-        imageSet: `${AuraThumbnail} 600w, ${Aura} 1200w`,
+        image: {
+            src: Aura,
+            srcSet: `${AuraThumbnail} 600w, ${Aura} 1200w`,
+        },
         title: "AURA",
         type: "analog photograph",
-        video: AuraVideo,
+        video: { src: AuraVideo, audioSrc: AuraAudio },
         year: "2019",
     },
     {
         alt: "Figure in a teddy bear costume walking through sand dunes, a faint rainbow in the sky.",
         aspectRatio: "1/1",
-        image: Mimikry,
-        imageSet: `${MimikryThumbnail} 600w, ${Mimikry} 1200w`,
+        image: {
+            src: Mimikry,
+            srcSet: `${MimikryThumbnail} 600w, ${Mimikry} 1200w`,
+        },
         title: "MIMIKRY",
         type: "analog photograph",
         year: "2018",
@@ -189,8 +206,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Silver-clad figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
         aspectRatio: "1/1",
-        image: ACuriousThing,
-        imageSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
+        image: {
+            src: ACuriousThing,
+            srcSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
+        },
         title: "A CURIOUS THING",
         type: "digital photograph",
         year: "2017",
@@ -198,19 +217,22 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Glowing rainbow-colored holographic figure floating above rocks against a deep blue twilight sky.",
         aspectRatio: "1/1",
-        audioSrc: DopplerAudio,
-        image: Doppler,
-        imageSet: `${DopplerThumbnail} 600w, ${Doppler} 1200w`,
+        image: {
+            src: Doppler,
+            srcSet: `${DopplerThumbnail} 600w, ${Doppler} 1200w`,
+        },
         title: "DOPPLER I",
         type: "digital artwork",
-        video: DopplerVideo,
+        video: { src: DopplerVideo, audioSrc: DopplerAudio },
         year: "2021",
     },
     {
         alt: "Figure from behind in a sculptural camouflage garment with horn shapes, a red apple falling beside them.",
         aspectRatio: "3/4",
-        image: Kiyoshi,
-        imageSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
+        image: {
+            src: Kiyoshi,
+            srcSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
+        },
         title: "KIYOSHI",
         type: "digital artwork",
         year: "2022",
@@ -218,8 +240,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "3D render of an ornate metallic mask with filigree and spikes in warm golden light.",
         aspectRatio: "3/4",
-        image: XVII,
-        imageSet: `${XVIIThumbnail} 600w, ${XVII} 1200w`,
+        image: {
+            src: XVII,
+            srcSet: `${XVIIThumbnail} 600w, ${XVII} 1200w`,
+        },
         title: "XVII",
         type: "digital artwork",
         year: "2022",
@@ -227,8 +251,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Bust whose head is replaced by a bouquet of white roses and pale leaves on a dark olive background.",
         aspectRatio: "7/10",
-        image: TranscendingEgo,
-        imageSet: `${TranscendingEgoThumbnail} 600w, ${TranscendingEgo} 1200w`,
+        image: {
+            src: TranscendingEgo,
+            srcSet: `${TranscendingEgoThumbnail} 600w, ${TranscendingEgo} 1200w`,
+        },
         title: "TRANSCENDING EGO",
         type: "digital photograph",
         year: "2017",
@@ -236,19 +262,22 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Person hidden behind a red oriental carpet, one hand reaching out holding a red mask.",
         aspectRatio: "49/75",
-        audioSrc: ConsciousnessAudio,
-        image: Consciousness,
-        imageSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
+        image: {
+            src: Consciousness,
+            srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
+        },
         title: "CONSCIOUSNESS",
         type: "digital photograph",
-        video: ConsciousnessVideo,
+        video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
         year: "2017",
     },
     {
         alt: "Collage of small square tiles like a stained-glass window, showing fragments of a face.",
         aspectRatio: "7/10",
-        image: Maya1,
-        imageSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
+        image: {
+            src: Maya1,
+            srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
+        },
         title: "MAYA I",
         type: "digital photograph",
         year: "2017",
@@ -256,8 +285,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Abstract collage of marble and terracotta tiles with a single human eye and white rope.",
         aspectRatio: "2/3",
-        image: Maya2,
-        imageSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
+        image: {
+            src: Maya2,
+            srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
+        },
         title: "MAYA II",
         type: "digital photograph",
         year: "2017",
@@ -265,8 +296,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Portrait of a young woman with curly auburn hair and an intense gaze against a dark background.",
         aspectRatio: "83/120",
-        image: Apophenia,
-        imageSet: `${ApopheniaThumbnail} 600w, ${Apophenia} 1200w`,
+        image: {
+            src: Apophenia,
+            srcSet: `${ApopheniaThumbnail} 600w, ${Apophenia} 1200w`,
+        },
         title: "APOPHENIA",
         type: "digital photograph",
         year: "2016",
@@ -274,9 +307,11 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Portrait of a young woman with long light brown hair in a black turtleneck against a dark background.",
         aspectRatio: "137/200",
-        image: Bianca,
-        imageSet: `${BiancaThumbnail} 600w, ${Bianca} 1200w`,
-        thumbnailMargin: "-12% 0 0",
+        image: {
+            src: Bianca,
+            srcSet: `${BiancaThumbnail} 600w, ${Bianca} 1200w`,
+            thumbnailMargin: "-12% 0 0",
+        },
         title: "BIANCA",
         type: "digital photograph",
         year: "2016",
@@ -284,9 +319,11 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Woman in silver trousers and a woven harness top posing among large industrial pipes.",
         aspectRatio: "49/75",
-        image: Coriolis,
-        imageSet: `${CoriolisThumbnail} 600w, ${Coriolis} 1200w`,
-        thumbnailMargin: "-10% 0 0",
+        image: {
+            src: Coriolis,
+            srcSet: `${CoriolisThumbnail} 600w, ${Coriolis} 1200w`,
+            thumbnailMargin: "-10% 0 0",
+        },
         title: "CORIOLIS",
         type: "digital photograph",
         year: "2017",
@@ -294,8 +331,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Shirtless black man with glistening skin, head turned aside and one arm raised, on light grey.",
         aspectRatio: "2/3",
-        image: DNA1,
-        imageSet: `${DNA1Thumbnail} 600w, ${DNA1} 1200w`,
+        image: {
+            src: DNA1,
+            srcSet: `${DNA1Thumbnail} 600w, ${DNA1} 1200w`,
+        },
         title: "DNA (XY) I",
         type: "digital photograph",
         year: "2017",
@@ -303,8 +342,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Close-up of two men with glossy dark skin, one face upside down, a hand resting on a cheek.",
         aspectRatio: "2/3",
-        image: DNA2,
-        imageSet: `${DNA2Thumbnail} 600w, ${DNA2} 1200w`,
+        image: {
+            src: DNA2,
+            srcSet: `${DNA2Thumbnail} 600w, ${DNA2} 1200w`,
+        },
         title: "DNA (XY) II",
         type: "digital photograph",
         year: "2017",
@@ -316,9 +357,11 @@ export const portfolioData: PortfolioItem[] = [
             kind: "single",
             depthMap: DanielaDepth,
         },
-        image: Daniela,
-        imageSet: `${DanielaThumbnail} 600w, ${Daniela} 1200w`,
-        thumbnailMargin: "-6% 0 0",
+        image: {
+            src: Daniela,
+            srcSet: `${DanielaThumbnail} 600w, ${Daniela} 1200w`,
+            thumbnailMargin: "-6% 0 0",
+        },
         title: "DANIELA",
         type: "analog photograph",
         year: "2016",
@@ -326,8 +369,10 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Woman in a white dress at the shore embracing a horned creature covered in dark seaweed.",
         aspectRatio: "1/1",
-        image: Epilogue,
-        imageSet: `${EpilogueThumbnail} 600w, ${Epilogue} 1200w`,
+        image: {
+            src: Epilogue,
+            srcSet: `${EpilogueThumbnail} 600w, ${Epilogue} 1200w`,
+        },
         title: "EPILOGUE",
         type: "analog photograph",
         year: "2018",

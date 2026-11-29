@@ -59,7 +59,7 @@ describe("ActiveItem", () => {
 
         expect(screen.getByAltText(video.alt)).toHaveAttribute(
             "src",
-            video.image,
+            video.image.src,
         );
     });
 
@@ -69,7 +69,7 @@ describe("ActiveItem", () => {
         expect(getVideo()).toBeInTheDocument();
         expect(getVideo().querySelector("source")).toHaveAttribute(
             "src",
-            video.video,
+            video.video?.src,
         );
     });
 
@@ -89,13 +89,13 @@ describe("ActiveItem", () => {
 
         expect(screen.getByAltText(photo.alt)).toHaveAttribute(
             "src",
-            photo.image,
+            photo.image.src,
         );
         expect(getVideo()).not.toBeInTheDocument();
 
         const newImage = await screen.findByAltText(video.alt);
 
-        expect(newImage).toHaveAttribute("src", video.image);
+        expect(newImage).toHaveAttribute("src", video.image.src);
         expect(getVideo()).toBeInTheDocument();
     });
 

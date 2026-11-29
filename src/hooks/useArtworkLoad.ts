@@ -16,7 +16,7 @@ export const useArtworkLoad = () => {
     const [isItemRevealed, setIsItemRevealed] = useState(false);
 
     // The image of the displayed item is fully loaded
-    const isImageLoaded = !!loadedItem && loadedImage === loadedItem.image;
+    const isImageLoaded = !!loadedItem && loadedImage === loadedItem.image.src;
     // The selected item is displayed and its image is fully loaded
     const isItemReady = popupOpen && isImageLoaded && loadedItem === activeItem;
 

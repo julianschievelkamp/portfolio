@@ -30,10 +30,10 @@ const SliderThumbnail = memo(
                     alt=""
                     aspectRatio={item.aspectRatio}
                     loading="lazy"
-                    src={item.image}
-                    srcSet={item.imageSet}
+                    src={item.image.src}
+                    srcSet={item.image.srcSet}
                     sizes={thumbnailSize}
-                    margin={item.thumbnailMargin}
+                    margin={item.image.thumbnailMargin}
                     width="100%"
                     fadeInOnLoad
                 />

@@ -11,7 +11,7 @@ export const useArtworkPreload = (activeItem?: PortfolioItem) => {
 
         let cancelled = false;
         const preloader = new window.Image();
-        preloader.src = activeItem.image;
+        preloader.src = activeItem.image.src;
 
         preloader
             .decode()

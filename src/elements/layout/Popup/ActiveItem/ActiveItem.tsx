@@ -29,29 +29,29 @@ const ActiveItem = () => {
                 <Artwork ref={pinchZoomRef}>
                     <Image
                         alt={loadedItem.alt}
-                        src={loadedItem.image}
-                        onError={() => setLoadedImage(loadedItem.image)}
-                        onLoad={() => setLoadedImage(loadedItem.image)}
+                        src={loadedItem.image.src}
+                        onError={() => setLoadedImage(loadedItem.image.src)}
+                        onLoad={() => setLoadedImage(loadedItem.image.src)}
                     />
 
                     {loadedItem.parallax && (
                         <Parallax
-                            key={loadedItem.image}
+                            key={loadedItem.image.src}
                             parallax={loadedItem.parallax}
-                            image={loadedItem.image}
+                            image={loadedItem.image.src}
                             isActive={popupOpen && currentMode === "depth"}
                         />
                     )}
 
                     {loadedItem.video && (
                         <Video
-                            key={loadedItem.video}
+                            key={loadedItem.video.src}
                             ariaLabel={loadedItem.title}
-                            audioSrc={loadedItem.audioSrc}
+                            audioSrc={loadedItem.video.audioSrc}
                             isActive={popupOpen && currentMode === "motion"}
                             isMuted={isMuted}
                             setIsMuted={setIsMuted}
-                            src={loadedItem.video}
+                            src={loadedItem.video.src}
                         />
                     )}
                 </Artwork>

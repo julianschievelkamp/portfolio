@@ -18,7 +18,7 @@ export const useArtworkNeighbors = (activeIndex: number, enabled: boolean) => {
             if (!item) return;
 
             const preloader = new window.Image();
-            preloader.src = item.image;
+            preloader.src = item.image.src;
         });
     }, [activeIndex, enabled]);
 };
