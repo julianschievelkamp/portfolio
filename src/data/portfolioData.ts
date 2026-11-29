@@ -99,17 +99,18 @@ export type ParallaxData = ParallaxSource & {
     strength?: number;
 };
 
-export type PortfolioItem = {
+type VideoData =
+    { audioSrc: string; video: string } | { audioSrc?: never; video?: never };
+
+export type PortfolioItem = VideoData & {
     alt: string;
     aspectRatio: string;
-    audioSrc?: string;
     parallax?: ParallaxData;
     image: string;
     imageSet: string;
     thumbnailMargin?: string;
     title: string;
     type: "analog photograph" | "digital photograph" | "digital artwork";
-    video?: string;
     year: string;
 };
 

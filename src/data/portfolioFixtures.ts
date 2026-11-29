@@ -13,6 +13,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Abstract digital artwork of colorful swirling shapes.",
         aspectRatio: "1/1",
+        audioSrc: "second.ogg",
         image: "second.jpg",
         imageSet: "second-300.jpg 300w",
         title: "Second Artwork",

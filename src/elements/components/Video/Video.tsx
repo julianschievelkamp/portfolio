@@ -7,7 +7,7 @@ import { MuteButton, StyledVideo } from "./Video.styles";
 
 interface VideoProps {
     ariaLabel: string;
-    audioSrc?: string;
+    audioSrc: string;
     isActive: boolean;
     isMuted: boolean;
     setIsMuted: (isMuted: boolean) => void;
@@ -47,20 +47,18 @@ const Video = ({
                 Your browser does not support the video tag.
             </StyledVideo>
 
-            {audioSrc && (
-                <MuteButton
-                    aria-label={`${isMuted ? "Unmute" : "Mute"} ${ariaLabel}`}
-                    $isAvailable={isActive}
-                    onClick={toggleMute}
-                >
-                    <Icon
-                        color="white"
-                        name={isMuted ? "volumeOff" : "volumeUp"}
-                        padding="0.75rem"
-                        size="1.5rem"
-                    />
-                </MuteButton>
-            )}
+            <MuteButton
+                aria-label={`${isMuted ? "Unmute" : "Mute"} ${ariaLabel}`}
+                $isAvailable={isActive}
+                onClick={toggleMute}
+            >
+                <Icon
+                    color="white"
+                    name={isMuted ? "volumeOff" : "volumeUp"}
+                    padding="0.75rem"
+                    size="1.5rem"
+                />
+            </MuteButton>
         </>
     );
 };

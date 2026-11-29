@@ -34,7 +34,7 @@ interface RenderOptions {
 }
 
 const renderVideo = ({
-    audioSrc,
+    audioSrc = "/clip.ogg",
     isActive = true,
     isMuted = true,
     setIsMuted = vi.fn(),
@@ -174,7 +174,7 @@ describe("Video", () => {
     });
 
     it("hides the video and the mute button while inactive", () => {
-        renderVideo({ audioSrc: "/clip.ogg", isActive: false });
+        renderVideo({ isActive: false });
 
         expect(getVideo()).toHaveStyle({ opacity: "0", pointerEvents: "none" });
         expect(getUnmuteButton()).not.toBeVisible();
@@ -197,16 +197,8 @@ describe("Video", () => {
         expect(notPrevented).toBe(false);
     });
 
-    it("renders no mute button without an audio source", () => {
-        renderVideo();
-
-        expect(
-            screen.queryByLabelText("Unmute Showreel"),
-        ).not.toBeInTheDocument();
-    });
-
     it("switches icon and label of the mute button with the muted state", () => {
-        const { rerenderWith } = renderVideo({ audioSrc: "/clip.ogg" });
+        const { rerenderWith } = renderVideo();
         expect(getUnmuteButton()).toBeVisible();
         expect(screen.getByTestId("volumeOff")).toBeInTheDocument();
 
@@ -218,7 +210,7 @@ describe("Video", () => {
 
     it("unmutes via the mute button and unlocks the audio in the click", async () => {
         const setIsMuted = vi.fn();
-        renderVideo({ audioSrc: "/clip.ogg", setIsMuted });
+        renderVideo({ setIsMuted });
 
         await userEvent.click(getUnmuteButton());
 
@@ -228,7 +220,7 @@ describe("Video", () => {
 
     it("mutes via the mute button", async () => {
         const setIsMuted = vi.fn();
-        renderVideo({ audioSrc: "/clip.ogg", isMuted: false, setIsMuted });
+        renderVideo({ isMuted: false, setIsMuted });
 
         await userEvent.click(getMuteButton());
 
@@ -236,7 +228,7 @@ describe("Video", () => {
     });
 
     it("does not start the audio while muted", () => {
-        renderVideo({ audioSrc: "/clip.ogg" });
+        renderVideo();
 
         fireEvent(getVideo(), new Event("playing"));
 
@@ -244,7 +236,7 @@ describe("Video", () => {
     });
 
     it("starts the audio at the video position when unmuted during playback", () => {
-        const { rerenderWith } = renderVideo({ audioSrc: "/clip.ogg" });
+        const { rerenderWith } = renderVideo();
         getVideo().currentTime = 5;
 
         rerenderWith({ isMuted: false });
@@ -254,16 +246,13 @@ describe("Video", () => {
     });
 
     it("starts the audio together with an autoplaying video when unmuted", () => {
-        renderVideo({ audioSrc: "/clip.ogg", isMuted: false });
+        renderVideo({ isMuted: false });
 
         expect(audio.start).toHaveBeenCalled();
     });
 
     it("stops the audio when it is muted", () => {
-        const { rerenderWith } = renderVideo({
-            audioSrc: "/clip.ogg",
-            isMuted: false,
-        });
+        const { rerenderWith } = renderVideo({ isMuted: false });
         audio.stop.mockClear();
 
         rerenderWith({ isMuted: true });
@@ -272,7 +261,7 @@ describe("Video", () => {
     });
 
     it("does not restart a running audio loop when the video loops", () => {
-        renderVideo({ audioSrc: "/clip.ogg", isMuted: false });
+        renderVideo({ isMuted: false });
         audio.start.mockClear();
         audio.isPlaying.mockReturnValue(true);
 
@@ -282,7 +271,7 @@ describe("Video", () => {
     });
 
     it("stops the audio when the video is paused", async () => {
-        renderVideo({ audioSrc: "/clip.ogg", isMuted: false });
+        renderVideo({ isMuted: false });
         audio.stop.mockClear();
 
         await userEvent.click(getVideo());
@@ -291,7 +280,7 @@ describe("Video", () => {
     });
 
     it("prepares the audio when resuming an unmuted video by click", async () => {
-        renderVideo({ audioSrc: "/clip.ogg", isMuted: false });
+        renderVideo({ isMuted: false });
         await userEvent.click(getVideo());
         audio.prepare.mockClear();
 

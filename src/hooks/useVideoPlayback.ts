@@ -3,7 +3,7 @@ import { type RefObject, useEffect, useState } from "react";
 import { useGaplessAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 
 interface VideoPlaybackOptions {
-    audioSrc?: string;
+    audioSrc: string;
     isActive: boolean;
     isMuted: boolean;
     setIsMuted: (isMuted: boolean) => void;
@@ -69,7 +69,7 @@ export const useVideoPlayback = (
     useEffect(() => {
         const video = videoRef.current;
 
-        if (!video || !audioSrc || isMuted) return;
+        if (!video || isMuted) return;
 
         // The video loop triggers "playing" again, but a running audio loop stays untouched
         const startAudio = () => {
