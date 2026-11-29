@@ -3,22 +3,38 @@ import { useRef } from "react";
 import Icon from "elements/components/Icon/Icon";
 import { useVideoPlayback } from "hooks/useVideoPlayback";
 
-import { PlayButton, StyledVideo } from "./Video.styles";
+import { MuteButton, StyledVideo } from "./Video.styles";
 
 interface VideoProps {
     ariaLabel: string;
     audio?: string;
     isActive: boolean;
+    isMuted: boolean;
+    setIsMuted: (isMuted: boolean) => void;
     src: string;
 }
 
-const Video = ({ ariaLabel, audio, isActive, src }: VideoProps) => {
+const Video = ({
+    ariaLabel,
+    audio,
+    isActive,
+    isMuted,
+    setIsMuted,
+    src,
+}: VideoProps) => {
     const videoRef = useRef<HTMLVideoElement>(null);
-    const { hasStarted, isPaused, toggleVideo } = useVideoPlayback(
+    const { hasStarted, prepareAudio, toggleVideo } = useVideoPlayback(
         videoRef,
         audio,
         isActive,
+        isMuted,
     );
+
+    const toggleMute = () => {
+        if (isMuted) prepareAudio();
+
+        setIsMuted(!isMuted);
+    };
 
     return (
         <>
@@ -37,19 +53,20 @@ const Video = ({ ariaLabel, audio, isActive, src }: VideoProps) => {
                 Your browser does not support the video tag.
             </StyledVideo>
 
-            <PlayButton
-                aria-label={`${isPaused ? "Play" : "Pause"} ${ariaLabel}`}
-                $isAvailable={isActive}
-                $isVisible={!hasStarted}
-                onClick={toggleVideo}
-            >
-                <Icon
-                    color="white"
-                    name={isPaused ? "play" : "pause"}
-                    padding="0.5rem"
-                    size="3rem"
-                />
-            </PlayButton>
+            {audio && (
+                <MuteButton
+                    aria-label={`${isMuted ? "Unmute" : "Mute"} ${ariaLabel}`}
+                    $isAvailable={isActive}
+                    onClick={toggleMute}
+                >
+                    <Icon
+                        color="white"
+                        name={isMuted ? "volumeOff" : "volumeUp"}
+                        padding="0.75rem"
+                        size="1.5rem"
+                    />
+                </MuteButton>
+            )}
         </>
     );
 };

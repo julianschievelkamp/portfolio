@@ -6,16 +6,16 @@ export const useVideoPlayback = (
     videoRef: RefObject<HTMLVideoElement | null>,
     audioSrc?: string,
     isActive = true,
+    isMuted = true,
 ) => {
     const [hasStarted, setHasStarted] = useState(false);
-    const [isPaused, setIsPaused] = useState(true);
 
     const { isPlaying, prepare, start, stop } = useGaplessAudio(audioSrc);
 
     const toggleVideo = () => {
         if (videoRef.current?.paused) {
             // Unlocks the AudioContext in the click; audio only starts on the "playing" event
-            prepare();
+            if (!isMuted) prepare();
 
             // If the browser rejects playback, the video simply stays paused
             videoRef.current.play().catch(() => undefined);
@@ -24,41 +24,45 @@ export const useVideoPlayback = (
         }
     };
 
-    // An inactive video (e.g. when the popup is closed) is paused
-    useEffect(() => {
-        if (!isActive) {
-            videoRef.current?.pause();
-        }
-    }, [isActive, videoRef]);
+    // Must be called within the click that unmutes, so the AudioContext is unlocked
+    const prepareAudio = () => {
+        prepare();
+    };
 
-    // Keeps the states in sync via the native video events
+    // "playing" only fires once enough data is loaded and frames are actually rendered
+    // ("play" fires immediately), so the video fades in without stuttering.
+    // Registered before the autoplay below so the first event is not missed.
     useEffect(() => {
         const video = videoRef.current;
 
         if (!video) return;
 
-        const handlePlay = () => {
-            setHasStarted(true);
-            setIsPaused(false);
-        };
+        const handlePlaying = () => setHasStarted(true);
 
-        const handlePause = () => setIsPaused(true);
+        video.addEventListener("playing", handlePlaying);
 
-        setIsPaused(video.paused);
-        video.addEventListener("play", handlePlay);
-        video.addEventListener("pause", handlePause);
-
-        return () => {
-            video.removeEventListener("play", handlePlay);
-            video.removeEventListener("pause", handlePause);
-        };
+        return () => video.removeEventListener("playing", handlePlaying);
     }, [videoRef]);
+
+    // An active video starts automatically, an inactive one (e.g. when the popup is closed) is paused
+    useEffect(() => {
+        const video = videoRef.current;
+
+        if (!video) return;
+
+        if (isActive) {
+            // The video itself is always muted, so autoplay is allowed by the browser
+            video.play().catch(() => undefined);
+        } else {
+            video.pause();
+        }
+    }, [isActive, videoRef]);
 
     // The audio starts at the video position and then loops independently.
     useEffect(() => {
         const video = videoRef.current;
 
-        if (!video || !audioSrc) return;
+        if (!video || !audioSrc || isMuted) return;
 
         // The video loop triggers "playing" again, but a running audio loop stays untouched
         const startAudio = () => {
@@ -66,6 +70,9 @@ export const useVideoPlayback = (
                 start(() => video.currentTime);
             }
         };
+
+        // Unmuting while the video is already running starts the audio right away
+        if (!video.paused) startAudio();
 
         video.addEventListener("playing", startAudio);
         video.addEventListener("pause", stop);
@@ -75,7 +82,7 @@ export const useVideoPlayback = (
             video.removeEventListener("pause", stop);
             stop();
         };
-    }, [videoRef, audioSrc, start, stop, isPlaying]);
+    }, [videoRef, audioSrc, isMuted, start, stop, isPlaying]);
 
-    return { toggleVideo, hasStarted, isPaused };
+    return { toggleVideo, prepareAudio, hasStarted };
 };

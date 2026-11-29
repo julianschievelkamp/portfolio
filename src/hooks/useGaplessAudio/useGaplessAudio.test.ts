@@ -1,7 +1,10 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useGaplessAudio } from "./useGaplessAudio";
+import type { useGaplessAudio as UseGaplessAudio } from "./useGaplessAudio";
+
+// The shared AudioContext lives at module level, so every test loads a fresh module
+let useGaplessAudio: typeof UseGaplessAudio;
 
 // jsdom does not know the Web Audio API, so it is simulated
 const BUFFER_DURATION = 60;
@@ -49,7 +52,9 @@ class FakeAudioContext {
 }
 
 describe("useGaplessAudio", () => {
-    beforeEach(() => {
+    beforeEach(async () => {
+        vi.resetModules();
+        ({ useGaplessAudio } = await import("./useGaplessAudio"));
         sourceStart.mockClear();
         sourceStop.mockClear();
         gainSet.mockClear();
@@ -226,8 +231,7 @@ describe("useGaplessAudio", () => {
         expect(result.current.isPlaying()).toBe(true);
     });
 
-    it("stops and closes the context on unmount", async () => {
-        vi.useFakeTimers();
+    it("stops the loop on unmount but keeps the context open", async () => {
         const { result, unmount } = renderHook(() =>
             useGaplessAudio("/clip.ogg"),
         );
@@ -235,11 +239,20 @@ describe("useGaplessAudio", () => {
         sourceStop.mockClear();
 
         unmount();
+
         expect(sourceStop).toHaveBeenCalled();
         expect(fakeContexts[0].close).not.toHaveBeenCalled();
+    });
 
-        // Closing waits for the fade-out
-        await vi.advanceTimersByTimeAsync(200);
-        expect(fakeContexts[0].close).toHaveBeenCalledTimes(1);
+    it("shares one context between all instances", async () => {
+        const first = renderHook(() => useGaplessAudio("/first.ogg"));
+        await act(() => first.result.current.prepare());
+        first.unmount();
+
+        const second = renderHook(() => useGaplessAudio("/second.ogg"));
+        await act(() => second.result.current.start(() => 0));
+
+        expect(fakeContexts).toHaveLength(1);
+        expect(sourceStart).toHaveBeenCalled();
     });
 });

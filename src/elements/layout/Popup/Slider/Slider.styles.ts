@@ -22,9 +22,6 @@ export const SliderContainer = styled.div`
 
     html[${PINCHING_ATTRIBUTE}] &,
     html[${PINCH_SETTLING_ATTRIBUTE}] & {
-        transition:
-            opacity ${transition.fast},
-            visibility ${transition.fast};
         opacity: 0;
         visibility: hidden;
     }

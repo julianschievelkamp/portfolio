@@ -2,14 +2,14 @@ import ChevronLeft from "assets/icons/chevron-left.svg?react";
 import ChevronRight from "assets/icons/chevron-right.svg?react";
 import Close from "assets/icons/close.svg?react";
 import Hamburger from "assets/icons/hamburger.svg?react";
-import Pause from "assets/icons/pause.svg?react";
-import Play from "assets/icons/play.svg?react";
+import VolumeOff from "assets/icons/volume-off.svg?react";
+import VolumeUp from "assets/icons/volume-up.svg?react";
 
 export const icons = {
-    close: Close,
-    hamburger: Hamburger,
-    play: Play,
-    pause: Pause,
     chevronLeft: ChevronLeft,
     chevronRight: ChevronRight,
+    close: Close,
+    hamburger: Hamburger,
+    volumeOff: VolumeOff,
+    volumeUp: VolumeUp,
 };

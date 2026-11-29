@@ -14,7 +14,8 @@ const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
 
     const { isItemRevealed, loadedItem, setLoadedImage } = useArtworkLoad();
-    const { currentMode, setCurrentMode } = useArtworkModes();
+    const { currentMode, setCurrentMode, isMuted, setIsMuted } =
+        useArtworkModes();
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 
@@ -48,6 +49,8 @@ const ActiveItem = () => {
                             ariaLabel={loadedItem.title}
                             audio={loadedItem.audio}
                             isActive={popupOpen && currentMode === "motion"}
+                            isMuted={isMuted}
+                            setIsMuted={setIsMuted}
                             src={loadedItem.video}
                         />
                     )}

@@ -35,6 +35,23 @@ interface PlayingLoop {
     voices: Set<PlayingSource>;
 }
 
+// One AudioContext is shared by all videos. Safari only unlocks a context within a click,
+// so a context created later (e.g. after navigating to the next artwork) would stay silent.
+let sharedContext: AudioContext | null = null;
+
+const getSharedContext = () => {
+    if (!sharedContext) {
+        // iOS dampens Web Audio by default when the silent switch is active ("ambient").
+        // "playback" behaves like a <video> element and stays audible.
+        const { audioSession } = navigator as NavigatorWithAudioSession;
+        if (audioSession) audioSession.type = "playback";
+
+        sharedContext = new AudioContext();
+    }
+
+    return sharedContext;
+};
+
 // Plays an audio file in a gapless loop (Web Audio API).
 // Depending on the browser, an <audio loop> element produces an audible pause at the loop point.
 // Each run is scheduled individually and crossfaded with the next one,
@@ -71,21 +88,13 @@ export const useGaplessAudio = (src?: string) => {
         playingRef.current = null;
     }, []);
 
-    // Must be called within a user interaction (click)
-    // so the AudioContext is unlocked. Loads and decodes the file once.
+    // Must be called within a user interaction (click) the first time
+    // so the shared AudioContext is unlocked. Loads and decodes the file once.
     const prepare = useCallback((): Promise<AudioBuffer | null> => {
         if (!src) return Promise.resolve(null);
 
-        if (!contextRef.current) {
-            // iOS dampens Web Audio by default when the silent switch is active ("ambient").
-            // "playback" behaves like a <video> element and stays audible.
-            const { audioSession } = navigator as NavigatorWithAudioSession;
-            if (audioSession) audioSession.type = "playback";
-
-            contextRef.current = new AudioContext();
-        }
-
-        const context = contextRef.current;
+        const context = getSharedContext();
+        contextRef.current = context;
         context.resume().catch(() => undefined);
 
         if (!bufferPromiseRef.current) {
@@ -179,20 +188,8 @@ export const useGaplessAudio = (src?: string) => {
 
     const isPlaying = useCallback(() => playingRef.current !== null, []);
 
-    useEffect(() => {
-        return () => {
-            stop();
-
-            const context = contextRef.current;
-            contextRef.current = null;
-
-            // Closing waits for the fade-out, otherwise the sound would be cut off abruptly
-            setTimeout(
-                () => context?.close().catch(() => undefined),
-                FADE_OUT_SECONDS * 1000 + 50,
-            );
-        };
-    }, [stop]);
+    // The shared context stays open for the next video, only this loop fades out
+    useEffect(() => stop, [stop]);
 
     return { prepare, start, stop, isPlaying };
 };

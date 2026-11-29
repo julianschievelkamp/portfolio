@@ -22,8 +22,6 @@ vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => true }));
 const [photo, video] = portfolioData;
 
 const getVideo = () => screen.queryByLabelText(video.title) as HTMLVideoElement;
-const clickButton = (name: string) =>
-    userEvent.click(screen.getByLabelText(name));
 const getInnerWrapper = (container: HTMLElement) =>
     container.firstElementChild?.firstElementChild as HTMLElement;
 
@@ -38,9 +36,10 @@ describe("ActiveItem", () => {
         ).mockImplementation(() => isPaused);
         vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => {
             isPaused = false;
-            // Like in the browser, play() fires the "play" event
+            // Like in the browser, play() fires the "play" and "playing" events
             act(() => {
                 getVideo()?.dispatchEvent(new Event("play"));
+                getVideo()?.dispatchEvent(new Event("playing"));
             });
             return Promise.resolve();
         });
@@ -173,7 +172,7 @@ describe("ActiveItem", () => {
         expect(screen.getByAltText(video.alt)).toBeInTheDocument();
     });
 
-    it("shows the video only in motion mode and pauses it in another mode", async () => {
+    it("starts the video automatically in motion mode and pauses it in another mode", async () => {
         render(<ActiveItem />);
         fireEvent.load(screen.getByAltText(video.alt));
         expect(getVideo()).toHaveStyle({ opacity: "0" });
@@ -181,8 +180,8 @@ describe("ActiveItem", () => {
         await userEvent.click(
             await screen.findByRole("button", { name: "motion" }),
         );
-        await clickButton(`Play ${video.title}`);
         expect(getVideo()).toHaveStyle({ opacity: "1" });
+        expect(getVideo().paused).toBe(false);
 
         await userEvent.click(screen.getByRole("button", { name: "still" }));
         expect(getVideo()).toHaveStyle({ opacity: "0" });
@@ -195,7 +194,7 @@ describe("ActiveItem", () => {
         await userEvent.click(
             await screen.findByRole("button", { name: "motion" }),
         );
-        await clickButton(`Play ${video.title}`);
+        expect(getVideo().paused).toBe(false);
 
         act(() => useStore.setState({ popupOpen: false }));
 

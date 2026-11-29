@@ -1,4 +1,10 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import {
+    act,
+    fireEvent,
+    render,
+    screen,
+    waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -20,19 +26,43 @@ vi.mock("hooks/useGaplessAudio/useGaplessAudio", () => ({
     useGaplessAudio: () => audio,
 }));
 
-const renderVideo = (audio?: string, isActive = true) =>
-    render(
+interface RenderOptions {
+    audio?: string;
+    isActive?: boolean;
+    isMuted?: boolean;
+    setIsMuted?: (isMuted: boolean) => void;
+}
+
+const renderVideo = ({
+    audio,
+    isActive = true,
+    isMuted = true,
+    setIsMuted = vi.fn(),
+}: RenderOptions = {}) => {
+    const renderElement = (options: RenderOptions = {}) => (
         <Video
             ariaLabel="Showreel"
             audio={audio}
             isActive={isActive}
+            isMuted={isMuted}
+            setIsMuted={setIsMuted}
             src="/clip.mp4"
-        />,
+            {...options}
+        />
     );
 
+    const result = render(renderElement());
+
+    return {
+        ...result,
+        rerenderWith: (options: RenderOptions) =>
+            result.rerender(renderElement(options)),
+    };
+};
+
 const getVideo = () => screen.getByLabelText("Showreel") as HTMLVideoElement;
-const getPlayButton = () => screen.getByLabelText("Play Showreel");
-const getPauseButton = () => screen.getByLabelText("Pause Showreel");
+const getUnmuteButton = () => screen.getByLabelText("Unmute Showreel");
+const getMuteButton = () => screen.getByLabelText("Mute Showreel");
 
 describe("Video", () => {
     beforeEach(() => {
@@ -48,16 +78,17 @@ describe("Video", () => {
             "paused",
             "get",
         ).mockImplementation(() => isPaused);
-        vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => {
-            isPaused = false;
-            // Like in the browser, play() fires the "play" event
-            act(() => {
-                document
-                    .querySelector("video")
-                    ?.dispatchEvent(new Event("play"));
-            });
-            return Promise.resolve();
-        });
+        vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(
+            function (this: HTMLMediaElement) {
+                isPaused = false;
+                // Like in the browser, play() fires the "play" and "playing" events
+                act(() => {
+                    this.dispatchEvent(new Event("play"));
+                    this.dispatchEvent(new Event("playing"));
+                });
+                return Promise.resolve();
+            },
+        );
         vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(
             function (this: HTMLMediaElement) {
                 isPaused = true;
@@ -82,87 +113,78 @@ describe("Video", () => {
         );
     });
 
-    it("shows the play button until the video has been started", async () => {
+    it("starts the video automatically when it is active", async () => {
         renderVideo();
-        expect(getPlayButton()).toBeVisible();
 
-        await userEvent.click(getPlayButton());
-
-        expect(getPauseButton()).not.toBeVisible();
+        expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+        await waitFor(() => expect(getVideo()).toHaveStyle({ opacity: "1" }));
     });
 
-    it("switches icon and label between play and pause with the playback state", async () => {
+    it("stays hidden until the video is actually playing", () => {
+        // Simulates a video that has not loaded enough data yet: only "play" fires
+        vi.mocked(HTMLMediaElement.prototype.play).mockImplementation(function (
+            this: HTMLMediaElement,
+        ) {
+            this.dispatchEvent(new Event("play"));
+            return Promise.resolve();
+        });
         renderVideo();
-        expect(screen.getByTestId("play")).toBeInTheDocument();
+        expect(getVideo()).toHaveStyle({ opacity: "0" });
 
-        await userEvent.click(getPlayButton());
-        expect(screen.getByTestId("pause")).toBeInTheDocument();
-        expect(screen.queryByTestId("play")).not.toBeInTheDocument();
-        expect(getPauseButton()).toBeInTheDocument();
+        act(() => {
+            getVideo().dispatchEvent(new Event("playing"));
+        });
 
-        await userEvent.click(getVideo());
-        expect(screen.getByTestId("play")).toBeInTheDocument();
-        expect(getPlayButton()).toBeInTheDocument();
+        expect(getVideo()).toHaveStyle({ opacity: "1" });
     });
 
-    it("plays the video via the play button", async () => {
-        renderVideo();
+    it("does not start the video while inactive", () => {
+        renderVideo({ isActive: false });
 
-        await userEvent.click(getPlayButton());
+        expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
+    });
+
+    it("starts the video once it becomes active", () => {
+        const { rerenderWith } = renderVideo({ isActive: false });
+
+        rerenderWith({ isActive: true });
 
         expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
     });
 
-    it("plays and pauses the video when it is clicked", async () => {
+    it("pauses and resumes the video when it is clicked", async () => {
         renderVideo();
-
-        // Before the first start only the play button is clickable
-        await userEvent.click(getPlayButton());
-        expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
-        expect(getPauseButton()).not.toBeVisible();
 
         await userEvent.click(getVideo());
         expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledTimes(1);
+        expect(getVideo().paused).toBe(true);
+
+        await userEvent.click(getVideo());
+        expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
+        expect(getVideo().paused).toBe(false);
     });
 
-    it("pauses the playing video when it becomes inactive", async () => {
-        const { rerender } = renderVideo();
-        await userEvent.click(getPlayButton());
+    it("pauses the playing video when it becomes inactive", () => {
+        const { rerenderWith } = renderVideo();
         expect(HTMLMediaElement.prototype.pause).not.toHaveBeenCalled();
 
-        rerender(
-            <Video
-                ariaLabel="Showreel"
-                audio={undefined}
-                isActive={false}
-                src="/clip.mp4"
-            />,
-        );
+        rerenderWith({ isActive: false });
 
         expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledTimes(1);
-        expect(getPlayButton()).toBeInTheDocument();
     });
 
-    it("hides the video and the play button while inactive", () => {
-        renderVideo(undefined, false);
+    it("hides the video and the mute button while inactive", () => {
+        renderVideo({ audio: "/clip.ogg", isActive: false });
 
         expect(getVideo()).toHaveStyle({ opacity: "0", pointerEvents: "none" });
-        expect(getPlayButton()).not.toBeVisible();
+        expect(getUnmuteButton()).not.toBeVisible();
     });
 
     it("fades the playing video out when it becomes inactive", async () => {
-        const { rerender } = renderVideo();
-        await userEvent.click(getPlayButton());
-        expect(getVideo()).toHaveStyle({ opacity: "1" });
+        const { rerenderWith } = renderVideo();
+        await waitFor(() => expect(getVideo()).toHaveStyle({ opacity: "1" }));
 
-        rerender(
-            <Video
-                ariaLabel="Showreel"
-                audio={undefined}
-                isActive={false}
-                src="/clip.mp4"
-            />,
-        );
+        rerenderWith({ isActive: false });
 
         expect(getVideo()).toHaveStyle({ opacity: "0" });
     });
@@ -175,44 +197,92 @@ describe("Video", () => {
         expect(notPrevented).toBe(false);
     });
 
-    it("does not start any audio without an audio source", async () => {
+    it("renders no mute button without an audio source", () => {
         renderVideo();
 
-        await userEvent.click(getPlayButton());
-        fireEvent(getVideo(), new Event("playing"));
+        expect(
+            screen.queryByLabelText("Unmute Showreel"),
+        ).not.toBeInTheDocument();
+    });
+
+    it("switches icon and label of the mute button with the muted state", () => {
+        const { rerenderWith } = renderVideo({ audio: "/clip.ogg" });
+        expect(getUnmuteButton()).toBeVisible();
+        expect(screen.getByTestId("volumeOff")).toBeInTheDocument();
+
+        rerenderWith({ isMuted: false });
+
+        expect(getMuteButton()).toBeVisible();
+        expect(screen.getByTestId("volumeUp")).toBeInTheDocument();
+    });
+
+    it("unmutes via the mute button and unlocks the audio in the click", async () => {
+        const setIsMuted = vi.fn();
+        renderVideo({ audio: "/clip.ogg", setIsMuted });
+
+        await userEvent.click(getUnmuteButton());
 
         expect(audio.prepare).toHaveBeenCalledTimes(1);
+        expect(setIsMuted).toHaveBeenCalledWith(false);
+    });
+
+    it("mutes via the mute button", async () => {
+        const setIsMuted = vi.fn();
+        renderVideo({ audio: "/clip.ogg", isMuted: false, setIsMuted });
+
+        await userEvent.click(getMuteButton());
+
+        expect(setIsMuted).toHaveBeenCalledWith(true);
+    });
+
+    it("does not start the audio while muted", () => {
+        renderVideo({ audio: "/clip.ogg" });
+
+        fireEvent(getVideo(), new Event("playing"));
+
         expect(audio.start).not.toHaveBeenCalled();
     });
 
-    it("prepares the audio on play and starts it at the video position once the video plays", async () => {
-        renderVideo("/clip.ogg");
-        const video = getVideo();
-        video.currentTime = 5;
+    it("starts the audio at the video position when unmuted during playback", () => {
+        const { rerenderWith } = renderVideo({ audio: "/clip.ogg" });
+        getVideo().currentTime = 5;
 
-        await userEvent.click(getPlayButton());
-        expect(audio.prepare).toHaveBeenCalledTimes(1);
-        expect(audio.start).not.toHaveBeenCalled();
-
-        fireEvent(video, new Event("playing"));
+        rerenderWith({ isMuted: false });
 
         expect(audio.start).toHaveBeenCalledTimes(1);
         expect(audio.start.mock.calls[0][0]()).toBe(5);
     });
 
-    it("does not restart a running audio loop when the video loops", async () => {
-        renderVideo("/clip.ogg");
+    it("starts the audio together with an autoplaying video when unmuted", () => {
+        renderVideo({ audio: "/clip.ogg", isMuted: false });
+
+        expect(audio.start).toHaveBeenCalled();
+    });
+
+    it("stops the audio when it is muted", () => {
+        const { rerenderWith } = renderVideo({
+            audio: "/clip.ogg",
+            isMuted: false,
+        });
+        audio.stop.mockClear();
+
+        rerenderWith({ isMuted: true });
+
+        expect(audio.stop).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not restart a running audio loop when the video loops", () => {
+        renderVideo({ audio: "/clip.ogg", isMuted: false });
+        audio.start.mockClear();
         audio.isPlaying.mockReturnValue(true);
 
-        await userEvent.click(getPlayButton());
         fireEvent(getVideo(), new Event("playing"));
 
         expect(audio.start).not.toHaveBeenCalled();
     });
 
     it("stops the audio when the video is paused", async () => {
-        renderVideo("/clip.ogg");
-        await userEvent.click(getPlayButton());
+        renderVideo({ audio: "/clip.ogg", isMuted: false });
         audio.stop.mockClear();
 
         await userEvent.click(getVideo());
@@ -220,13 +290,13 @@ describe("Video", () => {
         expect(audio.stop).toHaveBeenCalledTimes(1);
     });
 
-    it("stops the audio when the video is paused from outside", async () => {
-        renderVideo("/clip.ogg");
-        await userEvent.click(getPlayButton());
-        audio.stop.mockClear();
+    it("prepares the audio when resuming an unmuted video by click", async () => {
+        renderVideo({ audio: "/clip.ogg", isMuted: false });
+        await userEvent.click(getVideo());
+        audio.prepare.mockClear();
 
-        act(() => getVideo().pause());
+        await userEvent.click(getVideo());
 
-        expect(audio.stop).toHaveBeenCalledTimes(1);
+        expect(audio.prepare).toHaveBeenCalledTimes(1);
     });
 });
