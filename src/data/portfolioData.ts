@@ -64,6 +64,7 @@ import TranscendingEgo from "assets/artworks/transcending_ego/transcending_ego.j
 import TranscendingEgoThumbnail from "assets/artworks/transcending_ego/transcending_ego_thumbnail.jpg";
 
 import Versus1 from "assets/artworks/versus_1/versus_1.jpg";
+import Versus1Depth from "assets/artworks/versus_1/versus_1_depth.png";
 import Versus1Thumbnail from "assets/artworks/versus_1/versus_1_thumbnail.jpg";
 import Versus1Video from "assets/artworks/versus_1/versus_1.mp4";
 import Versus1Audio from "assets/artworks/versus_1/versus_1.ogg";
@@ -161,6 +162,12 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: Versus1,
             srcSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
+        },
+        parallax: {
+            strength: 0.04,
+            focus: 0.2,
+            kind: "single",
+            depthMap: Versus1Depth,
         },
         title: "VERSUS I",
         type: "analog photograph",
