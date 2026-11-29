@@ -1,10 +1,16 @@
 import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
-import { colors } from "styles/variables";
+import { colors, queries } from "styles/variables";
 
 export const StyledControls = styled.div`
     display: flex;
+    padding-left: 0.5rem;
+
+    @media ${queries.portrait} {
+        padding-left: 0;
+        margin-top: 0.5rem;
+    }
 `;
 
 export const ControlButton = styled(Button)`

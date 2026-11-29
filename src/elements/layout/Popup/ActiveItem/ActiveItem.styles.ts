@@ -106,13 +106,12 @@ export const Artwork = styled.div`
 export const ArtworkLabel = styled.div`
     position: absolute;
     right: 0;
-    top: calc(100% + 0.5rem);
+    top: 100%;
     transform: translate(100%, -100%);
     z-index: -1;
 
     @media ${queries.portrait} {
-        left: 50%;
-        right: unset;
-        transform: translateX(-50%);
+        right: 50%;
+        transform: translateX(50%);
     }
 `;

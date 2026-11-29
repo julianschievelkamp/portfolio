@@ -4,15 +4,13 @@ import Text from "elements/components/Text/Text";
 import { queries } from "styles/variables";
 
 export const FigCaption = styled.figcaption`
-    padding-left: 0.5rem;
-    margin-bottom: 0.5rem;
+    padding-left: 1rem;
 
     @media ${queries.portrait} {
         position: fixed;
         top: 1rem;
         left: 1rem;
         padding-left: 0;
-        margin-bottom: 0;
     }
 `;
 
