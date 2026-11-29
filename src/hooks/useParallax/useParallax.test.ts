@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ParallaxData } from "data/portfolioData";
 import { createParallaxRenderer } from "utils/parallaxRenderer/parallaxRenderer";
 
-import { getPointerTilt, getSizeBoost, useParallax } from "./useParallax";
+import { getPointerTilt, useParallax } from "./useParallax";
 
 vi.mock("utils/parallaxRenderer/parallaxRenderer", () => ({
     createParallaxRenderer: vi.fn(),
@@ -237,16 +237,5 @@ describe("getPointerTilt", () => {
         const { x } = getPointerTilt(850, 400, rect, viewport);
 
         expect(x).toBeCloseTo(0.7);
-    });
-});
-
-describe("getSizeBoost", () => {
-    it("leaves images shown at full height unchanged", () => {
-        expect(getSizeBoost(800)).toBe(1);
-    });
-
-    it("strengthens the effect for lower images, up to a limit", () => {
-        expect(getSizeBoost(480)).toBeCloseTo(1.25);
-        expect(getSizeBoost(300)).toBe(1.5);
     });
 });

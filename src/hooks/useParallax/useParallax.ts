@@ -14,11 +14,6 @@ export const DEFAULT_STRENGTH = 0.03;
 const IDLE_DELAY = 1500;
 // Share of the remaining distance covered per frame, smooths the movement
 const SMOOTHING = 0.08;
-// Images shown lower than this (in CSS pixels, typical on phones) get a proportionally
-// stronger shift, so the movement looks the same as on large screens
-const REFERENCE_HEIGHT = 600;
-// Upper limit for that boost, more would make the edges of the depth map visible
-const MAX_SIZE_BOOST = 1.5;
 // Duration of the soft transition whenever the image switches between following the
 // input and drifting on its own, e.g. when the mouse leaves or enters the browser window
 const TRANSITION_DURATION = 1000;
@@ -88,13 +83,6 @@ export const getPointerTilt = (
     };
 };
 
-// Factor for the strength depending on the displayed height of the image
-export const getSizeBoost = (height: number) => {
-    if (height <= 0) return 1;
-
-    return clamp(REFERENCE_HEIGHT / height, 1, MAX_SIZE_BOOST);
-};
-
 // Eases out, so it settles softly
 const easeOut = (progress: number) => 1 - (1 - progress) ** 3;
 
@@ -135,7 +123,7 @@ export const useParallax = (
             if (!renderer) return;
 
             const focus = parallax.focus ?? DEFAULT_FOCUS;
-            const baseStrength = parallax.strength ?? DEFAULT_STRENGTH;
+            const strength = parallax.strength ?? DEFAULT_STRENGTH;
             const prefersReducedMotion =
                 window.matchMedia?.("(prefers-reduced-motion: reduce)")
                     .matches ?? false;
@@ -148,7 +136,6 @@ export const useParallax = (
             let current = CENTER;
             let lastInput = -Infinity;
             let hasPointer = false;
-            let sizeBoost = 1;
             let unsubscribeTilt: (() => void) | null = null;
             // Zoom from 0 (matches the regular image) to 1 (full effect)
             let zoom = 0;
@@ -222,7 +209,7 @@ export const useParallax = (
                     x: current.x * zoom,
                     y: current.y * zoom,
                     focus,
-                    strength: baseStrength * sizeBoost,
+                    strength,
                     zoom,
                 });
             };
@@ -319,7 +306,6 @@ export const useParallax = (
                     canvas.clientWidth * ratio,
                     canvas.clientHeight * ratio,
                 );
-                sizeBoost = getSizeBoost(canvas.clientHeight);
                 // Changing the canvas size clears it. Resize observers run after the
                 // animation frame, so without drawing right away a black frame would be shown.
                 draw();
