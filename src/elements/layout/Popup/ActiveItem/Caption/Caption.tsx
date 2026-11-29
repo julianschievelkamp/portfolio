@@ -14,7 +14,11 @@ const Caption = ({ loadedItem }: CaptionProps) => {
             <Title whiteSpace="nowrap">
                 {loadedItem.title}, {loadedItem.year}
             </Title>
-            <Text color={colors.secondary} whiteSpace="nowrap">
+            <Text
+                color={colors.secondary}
+                fontSize="0.875rem"
+                whiteSpace="nowrap"
+            >
                 {loadedItem.type}
             </Text>
         </FigCaption>

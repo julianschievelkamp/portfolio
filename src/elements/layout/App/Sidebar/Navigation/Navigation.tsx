@@ -24,6 +24,7 @@ const Navigation = ({ page }: NavigationProps) => {
         <StyledNavigation aria-label="Navigation">
             <Text
                 color={colors.secondary}
+                fontSize="0.875rem"
                 id="navigation-work"
                 margin="0 0 0.5rem 0"
                 toUpperCase
@@ -46,7 +47,6 @@ const Navigation = ({ page }: NavigationProps) => {
                                 <Text
                                     bold={isActive}
                                     color={isActive ? "black" : undefined}
-                                    fontSize="1rem"
                                 >
                                     {name}
                                 </Text>
@@ -58,6 +58,7 @@ const Navigation = ({ page }: NavigationProps) => {
 
             <Text
                 color={colors.secondary}
+                fontSize="0.875rem"
                 id="navigation-links"
                 margin="0.5rem 0"
                 toUpperCase
@@ -68,7 +69,7 @@ const Navigation = ({ page }: NavigationProps) => {
                 {Object.values(links).map(({ name, path }) => (
                     <NavElement key={name}>
                         <NavLink href={path} target="_blank">
-                            <Text fontSize="1rem">{name}</Text>
+                            <Text>{name}</Text>
                         </NavLink>
                     </NavElement>
                 ))}

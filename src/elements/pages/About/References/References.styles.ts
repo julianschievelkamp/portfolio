@@ -9,13 +9,14 @@ export const ReferencesWrapper = styled.div`
 
     span {
         color: ${colors.secondary};
+        font-size: 0.875rem;
     }
 
     @media ${queries.sm} {
         grid-template-columns: 1fr 2fr;
     }
 
-    @media ${queries.lg} {
+    @media ${queries.xl} {
         grid-template-columns: 1fr 2fr 1fr 2fr;
     }
 `;

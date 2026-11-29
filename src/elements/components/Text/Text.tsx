@@ -21,7 +21,7 @@ const Text = ({
     children,
     className,
     color,
-    fontSize = "0.875rem",
+    fontSize = "1rem",
     id,
     margin = "0",
     textAlign,

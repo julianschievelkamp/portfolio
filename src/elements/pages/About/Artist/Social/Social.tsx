@@ -29,7 +29,9 @@ const Social = () => (
                     {profile}
                 </Link>
             </Text>
-            <Text color={colors.secondary}>{name}</Text>
+            <Text color={colors.secondary} fontSize="0.875rem">
+                {name}
+            </Text>
         </div>
     </StyledSocial>
 );

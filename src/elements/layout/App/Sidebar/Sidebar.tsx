@@ -49,7 +49,7 @@ const Sidebar = ({ page }: SidebarProps) => {
 
                 <ScrollContainer {...{ [SCROLL_ALLOWED_ATTRIBUTE]: "" }}>
                     <div>
-                        <Text color={colors.secondary}>
+                        <Text color={colors.secondary} fontSize="0.875rem">
                             {languageData.sidebar.intro}
                         </Text>
 
@@ -57,7 +57,7 @@ const Sidebar = ({ page }: SidebarProps) => {
                     </div>
 
                     <footer>
-                        <Text color={colors.secondary}>
+                        <Text color={colors.secondary} fontSize="0.875rem">
                             {languageData.sidebar.footer}
                         </Text>
                     </footer>

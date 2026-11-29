@@ -16,6 +16,7 @@ export const ControlButton = styled(Button)`
         content: "/";
         color: ${colors.secondary};
         position: absolute;
-        left: 0;
+        left: -1px;
+        font-size: 1rem;
     }
 `;

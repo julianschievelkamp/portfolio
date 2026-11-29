@@ -12,10 +12,10 @@ export const StyledSocial = styled.div`
 `;
 
 export const ImageLink = styled(Link)`
-    width: 3.5rem;
-    min-width: 3.5rem;
-    height: 3.5rem;
-    min-height: 3.5rem;
+    width: 4rem;
+    min-width: 4rem;
+    height: 4rem;
+    min-height: 4rem;
     border-radius: 100px;
     border: 2px solid transparent;
     padding: 2px;

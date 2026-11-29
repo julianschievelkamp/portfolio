@@ -18,7 +18,7 @@ export const PortraitFigure = styled.figure`
     position: relative;
     margin: 0;
     flex-shrink: 0;
-    width: min(100%, 22.5rem);
+    width: min(100%, 25rem);
 
     img {
         border: 8px solid black;
