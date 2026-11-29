@@ -164,8 +164,8 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
         },
         parallax: {
-            strength: 0.04,
             focus: 0.2,
+            strength: 0.04,
             kind: "single",
             depthMap: Versus1Depth,
         },
