@@ -165,7 +165,6 @@ export const portfolioData: PortfolioItem[] = [
         },
         parallax: {
             focus: 0.2,
-            strength: 0.04,
             kind: "single",
             depthMap: Versus1Depth,
         },
