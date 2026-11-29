@@ -2,6 +2,7 @@ import ACuriousThing from "assets/artworks/a_curious_thing/a_curious_thing.jpg";
 import ACuriousThingThumbnail from "assets/artworks/a_curious_thing/a_curious_thing_thumbnail.jpg";
 
 import Andromeda from "assets/artworks/andromeda/andromeda.jpg";
+import AndromedaDepth from "assets/artworks/andromeda/andromeda_depth.png";
 import AndromedaThumbnail from "assets/artworks/andromeda/andromeda_thumbnail.jpg";
 import AndromedaVideo from "assets/artworks/andromeda/andromeda.mp4";
 import AndromedaAudio from "assets/artworks/andromeda/andromeda.ogg";
@@ -139,6 +140,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: Andromeda,
             srcSet: `${AndromedaThumbnail} 600w, ${Andromeda} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: AndromedaDepth,
         },
         title: "ANDROMEDA",
         type: "analog photograph",
