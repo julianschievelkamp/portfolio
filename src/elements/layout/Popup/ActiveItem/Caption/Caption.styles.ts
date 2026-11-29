@@ -12,6 +12,7 @@ export const FigCaption = styled.figcaption`
         top: 1rem;
         left: 1rem;
         padding-left: 0;
+        margin-bottom: 0;
     }
 `;
 

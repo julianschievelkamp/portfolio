@@ -4,13 +4,10 @@ import { PINCHING_ATTRIBUTE } from "styles/global";
 import { queries, transition } from "styles/variables";
 
 const variables = css`
-    /* Close and slider get additional spacing */
-    --space-close: calc(4rem + 1rem);
-    --space-slider: calc(5rem + 1rem);
-    --space-caption: 3rem;
-    --space-total: calc(
-        var(--space-close) + var(--space-slider) + var(--space-caption)
-    );
+    --space-slider: 5rem;
+    // considering caption and close area
+    --space-additional: 9rem;
+    --space-total: calc(var(--space-slider) + var(--space-additional));
 
     --border-width: clamp(8px, 1.25vw, 10px);
 
@@ -111,7 +108,6 @@ export const ArtworkLabel = styled.div`
     z-index: -1;
 
     @media ${queries.portrait} {
-        top: calc(100% + 1rem);
         left: 50%;
         right: unset;
         transform: translateX(-50%);
