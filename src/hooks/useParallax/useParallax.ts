@@ -8,7 +8,7 @@ import {
 import { subscribeToTilt, type Tilt } from "utils/deviceTilt/deviceTilt";
 
 export const DEFAULT_FOCUS = 0.5;
-export const DEFAULT_STRENGTH = 0.025;
+export const DEFAULT_STRENGTH = 0.03;
 
 // Without mouse or tilt input for this long, the image drifts slowly on its own
 const IDLE_DELAY = 1500;
