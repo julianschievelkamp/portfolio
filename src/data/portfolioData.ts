@@ -27,6 +27,7 @@ import Coriolis from "assets/artworks/coriolis/coriolis.jpg";
 import CoriolisThumbnail from "assets/artworks/coriolis/coriolis_thumbnail.jpg";
 
 import DadaYaga from "assets/artworks/dada_yaga/dada_yaga.jpg";
+import DadaYagaDepth from "assets/artworks/dada_yaga/dada_yaga_depth.png";
 import DadaYagaThumbnail from "assets/artworks/dada_yaga/dada_yaga_thumbnail.jpg";
 
 import Daniela from "assets/artworks/daniela/daniela.jpg";
@@ -129,6 +130,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: DadaYaga,
             srcSet: `${DadaYagaThumbnail} 600w, ${DadaYaga} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: DadaYagaDepth,
         },
         title: "DADA YAGA",
         type: "analog photograph",
