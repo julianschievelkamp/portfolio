@@ -7,7 +7,7 @@ import { MuteButton, StyledVideo } from "./Video.styles";
 
 interface VideoProps {
     ariaLabel: string;
-    audio?: string;
+    audioSrc?: string;
     isActive: boolean;
     isMuted: boolean;
     setIsMuted: (isMuted: boolean) => void;
@@ -16,25 +16,19 @@ interface VideoProps {
 
 const Video = ({
     ariaLabel,
-    audio,
+    audioSrc,
     isActive,
     isMuted,
     setIsMuted,
     src,
 }: VideoProps) => {
     const videoRef = useRef<HTMLVideoElement>(null);
-    const { hasStarted, prepareAudio, toggleVideo } = useVideoPlayback(
-        videoRef,
-        audio,
+    const { hasStarted, toggleMute, toggleVideo } = useVideoPlayback(videoRef, {
+        audioSrc,
         isActive,
         isMuted,
-    );
-
-    const toggleMute = () => {
-        if (isMuted) prepareAudio();
-
-        setIsMuted(!isMuted);
-    };
+        setIsMuted,
+    });
 
     return (
         <>
@@ -53,7 +47,7 @@ const Video = ({
                 Your browser does not support the video tag.
             </StyledVideo>
 
-            {audio && (
+            {audioSrc && (
                 <MuteButton
                     aria-label={`${isMuted ? "Unmute" : "Mute"} ${ariaLabel}`}
                     $isAvailable={isActive}

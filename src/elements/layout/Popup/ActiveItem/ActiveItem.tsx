@@ -47,7 +47,7 @@ const ActiveItem = () => {
                         <Video
                             key={loadedItem.video}
                             ariaLabel={loadedItem.title}
-                            audio={loadedItem.audio}
+                            audioSrc={loadedItem.audioSrc}
                             isActive={popupOpen && currentMode === "motion"}
                             isMuted={isMuted}
                             setIsMuted={setIsMuted}

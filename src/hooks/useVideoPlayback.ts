@@ -2,11 +2,16 @@ import { type RefObject, useEffect, useState } from "react";
 
 import { useGaplessAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 
+interface VideoPlaybackOptions {
+    audioSrc?: string;
+    isActive: boolean;
+    isMuted: boolean;
+    setIsMuted: (isMuted: boolean) => void;
+}
+
 export const useVideoPlayback = (
     videoRef: RefObject<HTMLVideoElement | null>,
-    audioSrc?: string,
-    isActive = true,
-    isMuted = true,
+    { audioSrc, isActive, isMuted, setIsMuted }: VideoPlaybackOptions,
 ) => {
     const [hasStarted, setHasStarted] = useState(false);
 
@@ -24,9 +29,11 @@ export const useVideoPlayback = (
         }
     };
 
-    // Must be called within the click that unmutes, so the AudioContext is unlocked
-    const prepareAudio = () => {
-        prepare();
+    const toggleMute = () => {
+        // Unlocks the AudioContext in the click that unmutes
+        if (isMuted) prepare();
+
+        setIsMuted(!isMuted);
     };
 
     // "playing" only fires once enough data is loaded and frames are actually rendered
@@ -84,5 +91,5 @@ export const useVideoPlayback = (
         };
     }, [videoRef, audioSrc, isMuted, start, stop, isPlaying]);
 
-    return { toggleVideo, prepareAudio, hasStarted };
+    return { toggleVideo, toggleMute, hasStarted };
 };

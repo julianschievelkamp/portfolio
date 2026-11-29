@@ -102,7 +102,7 @@ export type ParallaxData = ParallaxSource & {
 export type PortfolioItem = {
     alt: string;
     aspectRatio: string;
-    audio?: string;
+    audioSrc?: string;
     parallax?: ParallaxData;
     image: string;
     imageSet: string;
@@ -126,7 +126,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Shirtless man with a shaved head, eyes closed, standing in tall grass and blue wildflowers.",
         aspectRatio: "1/1",
-        audio: AndromedaAudio,
+        audioSrc: AndromedaAudio,
         image: Andromeda,
         imageSet: `${AndromedaThumbnail} 600w, ${Andromeda} 1200w`,
         title: "ANDROMEDA",
@@ -137,7 +137,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Woman in a silver outfit on a rock in the dunes, reaching toward a bright blue sky.",
         aspectRatio: "1/1",
-        audio: Versus1Audio,
+        audioSrc: Versus1Audio,
         image: Versus1,
         imageSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
         title: "VERSUS I",
@@ -157,7 +157,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "3D render of two chrome humanoid figures face to face, surrounded by floating blue spheres.",
         aspectRatio: "1/1",
-        audio: ViscosityAudio,
+        audioSrc: ViscosityAudio,
         image: Viscosity,
         imageSet: `${ViscosityThumbnail} 600w, ${Viscosity} 1200w`,
         title: "VISCOSITY",
@@ -168,7 +168,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Translucent glass figure with a skull-like face emerging from white smoke.",
         aspectRatio: "1/1",
-        audio: AuraAudio,
+        audioSrc: AuraAudio,
         image: Aura,
         imageSet: `${AuraThumbnail} 600w, ${Aura} 1200w`,
         title: "AURA",
@@ -197,7 +197,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Glowing rainbow-colored holographic figure floating above rocks against a deep blue twilight sky.",
         aspectRatio: "1/1",
-        audio: DopplerAudio,
+        audioSrc: DopplerAudio,
         image: Doppler,
         imageSet: `${DopplerThumbnail} 600w, ${Doppler} 1200w`,
         title: "DOPPLER I",
@@ -235,7 +235,7 @@ export const portfolioData: PortfolioItem[] = [
     {
         alt: "Person hidden behind a red oriental carpet, one hand reaching out holding a red mask.",
         aspectRatio: "49/75",
-        audio: ConsciousnessAudio,
+        audioSrc: ConsciousnessAudio,
         image: Consciousness,
         imageSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
         title: "CONSCIOUSNESS",
