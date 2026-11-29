@@ -133,6 +133,8 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${DadaYagaThumbnail} 600w, ${DadaYaga} 1200w`,
         },
         parallax: {
+            focus: 0.8,
+            strength: 0.02,
             kind: "single",
             depthMap: DadaYagaDepth,
         },
@@ -165,6 +167,7 @@ export const portfolioData: PortfolioItem[] = [
         },
         parallax: {
             focus: 0.2,
+            strength: 0.04,
             kind: "single",
             depthMap: Versus1Depth,
         },
