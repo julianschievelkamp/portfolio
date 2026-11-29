@@ -5,13 +5,20 @@ import { portfolioData } from "data/portfolioFixtures";
 
 import Caption from "./Caption";
 
-vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => true }));
-
 const [photo] = portfolioData;
+
+const renderCaption = () =>
+    render(
+        <Caption
+            loadedItem={photo}
+            currentMode="still"
+            setCurrentMode={vi.fn()}
+        />,
+    );
 
 describe("Caption", () => {
     it("renders title and year", () => {
-        render(<Caption loadedItem={photo} />);
+        renderCaption();
 
         expect(
             screen.getByText(`${photo.title}, ${photo.year}`),
@@ -19,7 +26,7 @@ describe("Caption", () => {
     });
 
     it("renders the type of the item", () => {
-        render(<Caption loadedItem={photo} />);
+        renderCaption();
 
         expect(screen.getByText(photo.type)).toBeInTheDocument();
     });

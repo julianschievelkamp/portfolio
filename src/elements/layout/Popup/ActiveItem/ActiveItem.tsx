@@ -6,22 +6,12 @@ import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
 import { useArtworkModes } from "hooks/useArtworkModes";
 
-import {
-    Artwork,
-    ArtworkLabel,
-    ItemFigure,
-    StyledActiveItem,
-} from "./ActiveItem.styles";
+import { Artwork, Figure, StyledActiveItem } from "./ActiveItem.styles";
 import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
-import Controls from "./Controls/Controls";
-import { useMediaQuery } from "hooks/useMediaQuery";
-import { queries } from "styles/variables";
 
 const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
-
-    const isPortrait = useMediaQuery(queries.portrait);
 
     const { isItemRevealed, loadedItem, setLoadedImage } = useArtworkLoad();
     const { currentMode, setCurrentMode } = useArtworkModes();
@@ -32,9 +22,7 @@ const ActiveItem = () => {
 
     return (
         <StyledActiveItem>
-            <ItemFigure $isItemRevealed={isItemRevealed}>
-                {isPortrait && <Caption loadedItem={loadedItem} />}
-
+            <Figure $isItemRevealed={isItemRevealed}>
                 <ClickAreas />
 
                 <Artwork ref={pinchZoomRef}>
@@ -65,15 +53,12 @@ const ActiveItem = () => {
                     )}
                 </Artwork>
 
-                <ArtworkLabel>
-                    {!isPortrait && <Caption loadedItem={loadedItem} />}
-                    <Controls
-                        loadedItem={loadedItem}
-                        currentMode={currentMode}
-                        setCurrentMode={setCurrentMode}
-                    />
-                </ArtworkLabel>
-            </ItemFigure>
+                <Caption
+                    loadedItem={loadedItem}
+                    currentMode={currentMode}
+                    setCurrentMode={setCurrentMode}
+                />
+            </Figure>
         </StyledActiveItem>
     );
 };

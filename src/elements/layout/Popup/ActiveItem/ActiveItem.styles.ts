@@ -44,7 +44,7 @@ export const StyledActiveItem = styled.div`
     }
 `;
 
-export const ItemFigure = styled.figure<{ $isItemRevealed: boolean }>`
+export const Figure = styled.figure<{ $isItemRevealed: boolean }>`
     position: relative;
     z-index: 99;
     margin: 0;
@@ -100,18 +100,5 @@ export const Artwork = styled.div`
     canvas {
         position: absolute;
         inset: 0;
-    }
-`;
-
-export const ArtworkLabel = styled.div`
-    position: absolute;
-    right: 0;
-    top: 100%;
-    transform: translate(100%, -100%);
-    z-index: -1;
-
-    @media ${queries.portrait} {
-        right: 50%;
-        transform: translateX(50%);
     }
 `;

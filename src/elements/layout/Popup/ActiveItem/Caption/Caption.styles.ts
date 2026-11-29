@@ -3,7 +3,24 @@ import { styled } from "styled-components";
 import Text from "elements/components/Text/Text";
 import { queries } from "styles/variables";
 
-export const FigCaption = styled.figcaption`
+export const StyledCaption = styled.figcaption`
+    position: absolute;
+    right: 0;
+    top: 100%;
+    transform: translate(100%, -100%);
+    z-index: -1;
+
+    @media ${queries.portrait} {
+        left: 0;
+        right: 0;
+        // no transform in order to make fixed children work
+        transform: none;
+        display: flex;
+        justify-content: center;
+    }
+`;
+
+export const CaptionWrapper = styled.div`
     padding-left: 1rem;
 
     @media ${queries.portrait} {
