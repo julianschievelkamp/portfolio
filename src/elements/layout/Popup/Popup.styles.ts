@@ -2,7 +2,7 @@ import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
 import { PINCHING_ATTRIBUTE } from "styles/global";
-import { transition } from "styles/variables";
+import { queries, transition } from "styles/variables";
 
 export const StyledPopup = styled.dialog`
     position: fixed;
@@ -74,6 +74,10 @@ export const CloseButton = styled(Button)`
     top: 1rem;
     right: 1rem;
     z-index: 1;
+
+    @media ${queries.portrait} {
+        top: 1.5rem;
+    }
 
     html[${PINCHING_ATTRIBUTE}] & {
         pointer-events: none;

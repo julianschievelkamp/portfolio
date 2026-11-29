@@ -7,7 +7,7 @@ const variables = css`
     // spacing
     --space-slider: 4rem;
     --space-additional: 11rem;
-    @media ${queries.md} {
+    @media ${queries.landscape} {
         --space-slider: 5rem;
         --space-additional: 9rem;
     }
