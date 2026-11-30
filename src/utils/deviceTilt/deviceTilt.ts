@@ -55,7 +55,26 @@ const getOrientationEvent = () =>
         : (window.DeviceOrientationEvent as
               OrientationEventConstructor | undefined);
 
-const getScreenAngle = () => window.screen.orientation?.angle ?? 0;
+// Only WebKit (every browser on iPhone and iPad) asks for permission to use the sensor
+const isWebKitOnIOS = () =>
+    typeof getOrientationEvent()?.requestPermission === "function";
+
+// Screen rotation in degrees, counted from portrait like the sensor on iOS. The iPad counts
+// screen.orientation.angle from landscape though, which would swap the axes in every position.
+const getScreenAngle = () => {
+    if (typeof window.orientation === "number") return window.orientation;
+
+    const orientation = window.screen.orientation;
+    if (!orientation) return 0;
+
+    const isPortrait = orientation.type.startsWith("portrait");
+    const isCountedFromLandscape =
+        isWebKitOnIOS() && (orientation.angle % 180 === 0) !== isPortrait;
+
+    return isCountedFromLandscape
+        ? (orientation.angle + 270) % 360
+        : orientation.angle;
+};
 
 const multiply = (a: Quaternion, b: Quaternion): Quaternion => ({
     w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
@@ -147,10 +166,11 @@ const getBaselineDrift = (angle: number) => {
     return 0;
 };
 
-// Swaps the axes so "left" and "up" stay the same in landscape orientation
+// Swaps the axes so "left" and "up" stay the same in landscape and upside down
 const toScreenAxes = (beta: number, gamma: number, angle: number): Tilt => {
     if (angle === 90) return { x: beta, y: -gamma };
     if (angle === 270 || angle === -90) return { x: -beta, y: gamma };
+    if (angle === 180) return { x: -gamma, y: -beta };
 
     return { x: gamma, y: beta };
 };

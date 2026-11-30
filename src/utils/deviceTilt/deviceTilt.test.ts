@@ -173,6 +173,43 @@ describe("deviceTilt", () => {
         expect(listener.mock.lastCall?.[0].x).toBeLessThan(0.7);
     });
 
+    it("swaps the axes in landscape, also with only the legacy orientation API", () => {
+        vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
+        vi.stubGlobal("orientation", 90);
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        // Tilting the top edge (beta) moves the image sideways in landscape
+        tiltDevice(40, 0);
+        tiltDevice(43, 0);
+
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.6, 1);
+        expect(listener.mock.lastCall?.[0].y).toBeCloseTo(0);
+    });
+
+    it("keeps the axes on the iPad, which counts the screen angle from landscape", async () => {
+        vi.stubGlobal(
+            "DeviceOrientationEvent",
+            Object.assign(class extends FakeOrientationEvent {}, {
+                requestPermission: vi.fn().mockResolvedValue("granted"),
+            }),
+        );
+        vi.stubGlobal("screen", {
+            orientation: { angle: 90, type: "portrait-primary" },
+        });
+        getTiltPermission();
+        await requestTiltPermission();
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        // Held in portrait: tilting the side edges (gamma) moves the image sideways
+        tiltDevice(40, 0);
+        tiltDevice(40, 3);
+
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.6, 1);
+        expect(listener.mock.lastCall?.[0].y).toBeCloseTo(0);
+    });
+
     it("stops listening once all subscribers are gone", () => {
         vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
         const listener = vi.fn();
