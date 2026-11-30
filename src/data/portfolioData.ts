@@ -151,7 +151,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${DadaYagaThumbnail} 600w, ${DadaYaga} 1200w`,
         },
         parallax: {
-            focus: 0.8,
+            focus: 1,
             strength: 0.02,
             kind: "single",
             depthMap: DadaYagaDepth,
@@ -184,6 +184,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
         },
         parallax: {
+            focus: 0.25,
             kind: "single",
             depthMap: Versus1Depth,
         },
@@ -215,6 +216,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${ViscosityThumbnail} 600w, ${Viscosity} 1200w`,
         },
         parallax: {
+            focus: 0.25,
             kind: "single",
             depthMap: ViscosityDepth,
         },
@@ -231,6 +233,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${AuraThumbnail} 600w, ${Aura} 1200w`,
         },
         parallax: {
+            focus: 1,
             kind: "single",
             depthMap: AuraDepth,
         },
@@ -262,6 +265,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
         },
         parallax: {
+            focus: 0.75,
             kind: "single",
             depthMap: ACuriousThingDepth,
         },
@@ -277,6 +281,8 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${DopplerThumbnail} 600w, ${Doppler} 1200w`,
         },
         parallax: {
+            focus: 1,
+            strength: 0.01,
             kind: "single",
             depthMap: DopplerDepth,
         },
@@ -293,6 +299,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
         },
         parallax: {
+            focus: 0.25,
             kind: "single",
             depthMap: KiyoshiDepth,
         },
@@ -323,6 +330,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${TranscendingEgoThumbnail} 600w, ${TranscendingEgo} 1200w`,
         },
         parallax: {
+            focus: 0.75,
             kind: "single",
             depthMap: TranscendingEgoDepth,
         },
@@ -338,6 +346,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
         },
         parallax: {
+            focus: 0.25,
             kind: "single",
             depthMap: ConsciousnessDepth,
         },
@@ -354,6 +363,8 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
         },
         parallax: {
+            focus: 0.75,
+            strength: 0.01,
             kind: "single",
             depthMap: Maya1Depth,
         },
@@ -369,6 +380,8 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
         },
         parallax: {
+            focus: 0.75,
+            strength: 0.01,
             kind: "single",
             depthMap: Maya2Depth,
         },
@@ -384,6 +397,8 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${ApopheniaThumbnail} 600w, ${Apophenia} 1200w`,
         },
         parallax: {
+            focus: 0.75,
+            strength: 0.02,
             kind: "single",
             depthMap: ApopheniaDepth,
         },
@@ -400,6 +415,7 @@ export const portfolioData: PortfolioItem[] = [
             thumbnailMargin: "-12% 0 0",
         },
         parallax: {
+            strength: 0.02,
             kind: "single",
             depthMap: BiancaDepth,
         },
@@ -416,6 +432,7 @@ export const portfolioData: PortfolioItem[] = [
             thumbnailMargin: "-10% 0 0",
         },
         parallax: {
+            strength: 0.02,
             kind: "single",
             depthMap: CoriolisDepth,
         },
@@ -431,6 +448,7 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${DNA1Thumbnail} 600w, ${DNA1} 1200w`,
         },
         parallax: {
+            focus: 0.75,
             kind: "single",
             depthMap: DNA1Depth,
         },
