@@ -38,9 +38,15 @@ void main() {
 }
 `;
 
-// Searches iteratively for the pixel that lands at this position after shifting
+// Searches iteratively for the pixel that lands at this position after shifting. Needs full
+// float precision where available: phones take mediump literally (16 bit), which rounds the
+// texture coordinates to steps of several pixels and makes the image grainy.
 const FRAGMENT_SHADER = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 
 uniform sampler2D image;
 uniform sampler2D depth;

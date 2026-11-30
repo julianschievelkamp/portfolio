@@ -7,6 +7,7 @@ const createFakeGl = () => {
     const calls = {
         drawArrays: vi.fn(),
         enable: vi.fn(),
+        shaderSource: vi.fn(),
         texImage2D: vi.fn(),
         viewport: vi.fn(),
     };
@@ -34,6 +35,9 @@ const createCanvas = (gl: unknown) => {
 
     return canvas;
 };
+
+const getFragmentShader = (shaderSource: ReturnType<typeof vi.fn>) =>
+    String(shaderSource.mock.calls[1]?.[1]);
 
 const image = (width = 300, height = 150) => {
     const canvas = document.createElement("canvas");
@@ -93,6 +97,15 @@ describe("createParallaxRenderer", () => {
         expect(calls.drawArrays).toHaveBeenCalledTimes(2);
         // Only the foreground layer is blended over the background
         expect(calls.enable).toHaveBeenCalledTimes(1);
+    });
+
+    it("uses high float precision where the device supports it", () => {
+        const { calls, gl } = createFakeGl();
+        createParallaxRenderer(createCanvas(gl));
+
+        const fragmentShader = getFragmentShader(calls.shaderSource);
+        expect(fragmentShader).toContain("#ifdef GL_FRAGMENT_PRECISION_HIGH");
+        expect(fragmentShader).toContain("precision highp float");
     });
 
     it("sets canvas size and viewport on resize", () => {
