@@ -1,4 +1,5 @@
 import ACuriousThing from "assets/artworks/a_curious_thing/a_curious_thing.jpg";
+import ACuriousThingDepth from "assets/artworks/a_curious_thing/a_curious_thing_depth.png";
 import ACuriousThingThumbnail from "assets/artworks/a_curious_thing/a_curious_thing_thumbnail.jpg";
 
 import Andromeda from "assets/artworks/andromeda/andromeda.jpg";
@@ -8,22 +9,27 @@ import AndromedaVideo from "assets/artworks/andromeda/andromeda.mp4";
 import AndromedaAudio from "assets/artworks/andromeda/andromeda.ogg";
 
 import Apophenia from "assets/artworks/apophenia/apophenia.jpg";
+import ApopheniaDepth from "assets/artworks/apophenia/apophenia_depth.png";
 import ApopheniaThumbnail from "assets/artworks/apophenia/apophenia_thumbnail.jpg";
 
 import Aura from "assets/artworks/aura/aura.jpg";
+import AuraDepth from "assets/artworks/aura/aura_depth.png";
 import AuraThumbnail from "assets/artworks/aura/aura_thumbnail.jpg";
 import AuraVideo from "assets/artworks/aura/aura.mp4";
 import AuraAudio from "assets/artworks/aura/aura.ogg";
 
 import Bianca from "assets/artworks/bianca/bianca.jpg";
+import BiancaDepth from "assets/artworks/bianca/bianca_depth.png";
 import BiancaThumbnail from "assets/artworks/bianca/bianca_thumbnail.jpg";
 
 import Consciousness from "assets/artworks/consciousness/consciousness.jpg";
+import ConsciousnessDepth from "assets/artworks/consciousness/consciousness_depth.png";
 import ConsciousnessThumbnail from "assets/artworks/consciousness/consciousness_thumbnail.jpg";
 import ConsciousnessVideo from "assets/artworks/consciousness/consciousness.mp4";
 import ConsciousnessAudio from "assets/artworks/consciousness/consciousness.ogg";
 
 import Coriolis from "assets/artworks/coriolis/coriolis.jpg";
+import CoriolisDepth from "assets/artworks/coriolis/coriolis_depth.png";
 import CoriolisThumbnail from "assets/artworks/coriolis/coriolis_thumbnail.jpg";
 
 import DadaYaga from "assets/artworks/dada_yaga/dada_yaga.jpg";
@@ -35,32 +41,41 @@ import DanielaDepth from "assets/artworks/daniela/daniela_depth.png";
 import DanielaThumbnail from "assets/artworks/daniela/daniela_thumbnail.jpg";
 
 import DNA1 from "assets/artworks/dna_1/dna_1.jpg";
+import DNA1Depth from "assets/artworks/dna_1/dna_1_depth.png";
 import DNA1Thumbnail from "assets/artworks/dna_1/dna_1_thumbnail.jpg";
 
 import DNA2 from "assets/artworks/dna_2/dna_2.jpg";
+import DNA2Depth from "assets/artworks/dna_2/dna_2_depth.png";
 import DNA2Thumbnail from "assets/artworks/dna_2/dna_2_thumbnail.jpg";
 
 import Doppler from "assets/artworks/doppler/doppler.jpg";
+import DopplerDepth from "assets/artworks/doppler/doppler_depth.png";
 import DopplerThumbnail from "assets/artworks/doppler/doppler_thumbnail.jpg";
 import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
 import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
 
 import Epilogue from "assets/artworks/epilogue/epilogue.jpg";
+import EpilogueDepth from "assets/artworks/epilogue/epilogue_depth.png";
 import EpilogueThumbnail from "assets/artworks/epilogue/epilogue_thumbnail.jpg";
 
 import Kiyoshi from "assets/artworks/kiyoshi/kiyoshi.jpg";
+import KiyoshiDepth from "assets/artworks/kiyoshi/kiyoshi_depth.png";
 import KiyoshiThumbnail from "assets/artworks/kiyoshi/kiyoshi_thumbnail.jpg";
 
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
+import Maya1Depth from "assets/artworks/maya_1/maya_1_depth.png";
 import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 
 import Maya2 from "assets/artworks/maya_2/maya_2.jpg";
+import Maya2Depth from "assets/artworks/maya_2/maya_2_depth.png";
 import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
 
 import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
+import MimikryDepth from "assets/artworks/mimikry/mimikry_depth.png";
 import MimikryThumbnail from "assets/artworks/mimikry/mimikry_thumbnail.jpg";
 
 import TranscendingEgo from "assets/artworks/transcending_ego/transcending_ego.jpg";
+import TranscendingEgoDepth from "assets/artworks/transcending_ego/transcending_ego_depth.png";
 import TranscendingEgoThumbnail from "assets/artworks/transcending_ego/transcending_ego_thumbnail.jpg";
 
 import Versus1 from "assets/artworks/versus_1/versus_1.jpg";
@@ -70,14 +85,17 @@ import Versus1Video from "assets/artworks/versus_1/versus_1.mp4";
 import Versus1Audio from "assets/artworks/versus_1/versus_1.ogg";
 
 import Versus2 from "assets/artworks/versus_2/versus_2.jpg";
+import Versus2Depth from "assets/artworks/versus_2/versus_2_depth.png";
 import Versus2Thumbnail from "assets/artworks/versus_2/versus_2_thumbnail.jpg";
 
 import Viscosity from "assets/artworks/viscosity/viscosity.jpg";
+import ViscosityDepth from "assets/artworks/viscosity/viscosity_depth.png";
 import ViscosityThumbnail from "assets/artworks/viscosity/viscosity_thumbnail.jpg";
 import ViscosityVideo from "assets/artworks/viscosity/viscosity.mp4";
 import ViscosityAudio from "assets/artworks/viscosity/viscosity.ogg";
 
 import XVII from "assets/artworks/xvii/xvii.jpg";
+import XVIIDepth from "assets/artworks/xvii/xvii_depth.png";
 import XVIIThumbnail from "assets/artworks/xvii/xvii_thumbnail.jpg";
 
 export type ParallaxSource =
@@ -166,7 +184,6 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
         },
         parallax: {
-            focus: 0.2,
             kind: "single",
             depthMap: Versus1Depth,
         },
@@ -182,6 +199,10 @@ export const portfolioData: PortfolioItem[] = [
             src: Versus2,
             srcSet: `${Versus2Thumbnail} 600w, ${Versus2} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: Versus2Depth,
+        },
         title: "VERSUS II",
         type: "analog photograph",
         year: "2018",
@@ -192,6 +213,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: Viscosity,
             srcSet: `${ViscosityThumbnail} 600w, ${Viscosity} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: ViscosityDepth,
         },
         title: "VISCOSITY",
         type: "digital artwork",
@@ -205,6 +230,10 @@ export const portfolioData: PortfolioItem[] = [
             src: Aura,
             srcSet: `${AuraThumbnail} 600w, ${Aura} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: AuraDepth,
+        },
         title: "AURA",
         type: "analog photograph",
         video: { src: AuraVideo, audioSrc: AuraAudio },
@@ -217,6 +246,10 @@ export const portfolioData: PortfolioItem[] = [
             src: Mimikry,
             srcSet: `${MimikryThumbnail} 600w, ${Mimikry} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: MimikryDepth,
+        },
         title: "MIMIKRY",
         type: "analog photograph",
         year: "2018",
@@ -228,6 +261,10 @@ export const portfolioData: PortfolioItem[] = [
             src: ACuriousThing,
             srcSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: ACuriousThingDepth,
+        },
         title: "A CURIOUS THING",
         type: "digital photograph",
         year: "2017",
@@ -238,6 +275,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: Doppler,
             srcSet: `${DopplerThumbnail} 600w, ${Doppler} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: DopplerDepth,
         },
         title: "DOPPLER I",
         type: "digital artwork",
@@ -251,6 +292,10 @@ export const portfolioData: PortfolioItem[] = [
             src: Kiyoshi,
             srcSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: KiyoshiDepth,
+        },
         title: "KIYOSHI",
         type: "digital artwork",
         year: "2022",
@@ -261,6 +306,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: XVII,
             srcSet: `${XVIIThumbnail} 600w, ${XVII} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: XVIIDepth,
         },
         title: "XVII",
         type: "digital artwork",
@@ -273,6 +322,10 @@ export const portfolioData: PortfolioItem[] = [
             src: TranscendingEgo,
             srcSet: `${TranscendingEgoThumbnail} 600w, ${TranscendingEgo} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: TranscendingEgoDepth,
+        },
         title: "TRANSCENDING EGO",
         type: "digital photograph",
         year: "2017",
@@ -283,6 +336,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: Consciousness,
             srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: ConsciousnessDepth,
         },
         title: "CONSCIOUSNESS",
         type: "digital photograph",
@@ -296,6 +353,10 @@ export const portfolioData: PortfolioItem[] = [
             src: Maya1,
             srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: Maya1Depth,
+        },
         title: "MAYA I",
         type: "digital photograph",
         year: "2017",
@@ -307,6 +368,10 @@ export const portfolioData: PortfolioItem[] = [
             src: Maya2,
             srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: Maya2Depth,
+        },
         title: "MAYA II",
         type: "digital photograph",
         year: "2017",
@@ -317,6 +382,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: Apophenia,
             srcSet: `${ApopheniaThumbnail} 600w, ${Apophenia} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: ApopheniaDepth,
         },
         title: "APOPHENIA",
         type: "digital photograph",
@@ -330,6 +399,10 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${BiancaThumbnail} 600w, ${Bianca} 1200w`,
             thumbnailMargin: "-12% 0 0",
         },
+        parallax: {
+            kind: "single",
+            depthMap: BiancaDepth,
+        },
         title: "BIANCA",
         type: "digital photograph",
         year: "2016",
@@ -342,6 +415,10 @@ export const portfolioData: PortfolioItem[] = [
             srcSet: `${CoriolisThumbnail} 600w, ${Coriolis} 1200w`,
             thumbnailMargin: "-10% 0 0",
         },
+        parallax: {
+            kind: "single",
+            depthMap: CoriolisDepth,
+        },
         title: "CORIOLIS",
         type: "digital photograph",
         year: "2017",
@@ -353,6 +430,10 @@ export const portfolioData: PortfolioItem[] = [
             src: DNA1,
             srcSet: `${DNA1Thumbnail} 600w, ${DNA1} 1200w`,
         },
+        parallax: {
+            kind: "single",
+            depthMap: DNA1Depth,
+        },
         title: "DNA (XY) I",
         type: "digital photograph",
         year: "2017",
@@ -363,6 +444,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: DNA2,
             srcSet: `${DNA2Thumbnail} 600w, ${DNA2} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: DNA2Depth,
         },
         title: "DNA (XY) II",
         type: "digital photograph",
@@ -390,6 +475,10 @@ export const portfolioData: PortfolioItem[] = [
         image: {
             src: Epilogue,
             srcSet: `${EpilogueThumbnail} 600w, ${Epilogue} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: EpilogueDepth,
         },
         title: "EPILOGUE",
         type: "analog photograph",
