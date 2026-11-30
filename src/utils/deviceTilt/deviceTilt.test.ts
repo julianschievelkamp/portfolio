@@ -18,11 +18,13 @@ const mockTouchDevice = (isTouch: boolean) => {
     );
 };
 
-const tiltDevice = (beta: number, gamma: number) => {
+const tiltDevice = (beta: number, gamma: number, alpha = 0) => {
     const event = new Event("deviceorientation") as Event & {
+        alpha: number;
         beta: number;
         gamma: number;
     };
+    event.alpha = alpha;
     event.beta = beta;
     event.gamma = gamma;
     window.dispatchEvent(event);
@@ -103,6 +105,72 @@ describe("deviceTilt", () => {
 
         tiltDevice(40, 60);
         expect(listener.mock.lastCall?.[0]).toMatchObject({ x: 1 });
+    });
+
+    it("stays steady when the device is held upright", () => {
+        vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        tiltDevice(90, 0, 0);
+        // Upright, alpha and gamma can jump in opposite directions for the same orientation
+        tiltDevice(90, -20, 20);
+
+        const tilt = listener.mock.lastCall?.[0];
+        expect(tilt.x).toBeCloseTo(0);
+        expect(tilt.y).toBeCloseTo(0);
+    });
+
+    it("follows a small tilt while the device is held upright", () => {
+        vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        tiltDevice(90, 0, 0);
+        tiltDevice(87, 0, 0);
+
+        expect(listener.mock.lastCall?.[0].y).toBeCloseTo(-0.6, 1);
+    });
+
+    it("recenters quickly when the device is held in a new position", () => {
+        vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        // Starts lying flat, then is held upright for about a second
+        tiltDevice(0, 0);
+        for (let event = 0; event < 60; event += 1) tiltDevice(90, 0);
+
+        expect(listener.mock.lastCall?.[0].y).toBeCloseTo(0, 1);
+
+        // Tilting now works relative to the upright position
+        tiltDevice(87, 0);
+        expect(listener.mock.lastCall?.[0].y).toBeLessThan(-0.4);
+    });
+
+    it("keeps a held tilt within the tilt range", () => {
+        vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        tiltDevice(40, 0);
+        for (let event = 0; event < 600; event += 1) tiltDevice(40, 4);
+
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.8);
+    });
+
+    it("stays at the edge when tilted beyond the range and reacts when tilted back", () => {
+        vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        tiltDevice(40, 0);
+        for (let event = 0; event < 600; event += 1) tiltDevice(40, 10);
+
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(1);
+
+        tiltDevice(40, 8);
+        expect(listener.mock.lastCall?.[0].x).toBeLessThan(0.7);
     });
 
     it("stops listening once all subscribers are gone", () => {

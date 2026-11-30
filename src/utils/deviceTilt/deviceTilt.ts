@@ -19,12 +19,29 @@ type OrientationEventConstructor = typeof DeviceOrientationEvent & {
 // Tilt angle in degrees that corresponds to the full movement. Phones are tilted only
 // slightly in practice, so a small angle already reaches the full movement.
 const MAX_ANGLE = 5;
-// How quickly the rest position follows the way the device is held (per sensor event).
-// Slow enough that a held tilt keeps its effect for several seconds.
-const BASELINE_DRIFT = 0.003;
+// Rotation in degrees beyond which the device counts as held differently (e.g. switched
+// from lying flat to upright). The rest position then quickly catches up with it.
+const RECENTER_ANGLE = MAX_ANGLE * 3;
+// Catching up ends once the rest position is this close (in degrees)
+const RECENTER_DONE_ANGLE = 0.25;
+// Share of the remaining distance caught up per sensor event while catching up
+const RECENTER_SPEED = 0.1;
+
+const DEG_TO_RAD = Math.PI / 180;
+const RAD_TO_DEG = 180 / Math.PI;
+
+// Device orientation as a unit quaternion. Unlike the reported Euler angles it has no
+// gimbal lock, which makes the tilt jump and jitter when the device is held upright.
+interface Quaternion {
+    w: number;
+    x: number;
+    y: number;
+    z: number;
+}
 
 let permission: TiltPermission | null = null;
-let baseline: Tilt | null = null;
+let baseline: Quaternion | null = null;
+let isRecentering = false;
 let isListening = false;
 
 const permissionListeners = new Set<() => void>();
@@ -40,6 +57,96 @@ const getOrientationEvent = () =>
 
 const getScreenAngle = () => window.screen.orientation?.angle ?? 0;
 
+const multiply = (a: Quaternion, b: Quaternion): Quaternion => ({
+    w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+    x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+    y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+    z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+});
+
+const conjugate = ({ w, x, y, z }: Quaternion): Quaternion => ({
+    w,
+    x: -x,
+    y: -y,
+    z: -z,
+});
+
+const dot = (a: Quaternion, b: Quaternion) =>
+    a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z;
+
+const normalize = (q: Quaternion): Quaternion => {
+    const length = Math.sqrt(dot(q, q)) || 1;
+
+    return {
+        w: q.w / length,
+        x: q.x / length,
+        y: q.y / length,
+        z: q.z / length,
+    };
+};
+
+const axisRotation = (axis: "x" | "y" | "z", degrees: number): Quaternion => {
+    const half = (degrees * DEG_TO_RAD) / 2;
+
+    return { w: Math.cos(half), x: 0, y: 0, z: 0, [axis]: Math.sin(half) };
+};
+
+// The sensor reports intrinsic rotations around z (alpha), x (beta) and y (gamma)
+const fromEulerAngles = (
+    alpha: number,
+    beta: number,
+    gamma: number,
+): Quaternion =>
+    multiply(
+        multiply(axisRotation("z", alpha), axisRotation("x", beta)),
+        axisRotation("y", gamma),
+    );
+
+// Moves the rest position a little towards the current orientation (along the shorter way)
+const approach = (from: Quaternion, to: Quaternion, amount: number) => {
+    const sign = dot(from, to) < 0 ? -1 : 1;
+
+    return normalize({
+        w: from.w + (sign * to.w - from.w) * amount,
+        x: from.x + (sign * to.x - from.x) * amount,
+        y: from.y + (sign * to.y - from.y) * amount,
+        z: from.z + (sign * to.z - from.z) * amount,
+    });
+};
+
+// Rotation from the rest position to the current orientation, in degrees around the
+// device's own x axis (top edge towards or away) and y axis (side edges up or down),
+// plus the total rotation in any direction
+const getRelativeAngles = (from: Quaternion, to: Quaternion) => {
+    let relative = multiply(conjugate(from), to);
+    if (relative.w < 0) relative = { ...conjugate(relative), w: -relative.w };
+
+    const sine = Math.hypot(relative.x, relative.y, relative.z);
+    const total = 2 * Math.atan2(sine, relative.w);
+    const scale = sine < 1e-9 ? 2 : total / sine;
+
+    return {
+        beta: relative.x * scale * RAD_TO_DEG,
+        gamma: relative.y * scale * RAD_TO_DEG,
+        total: total * RAD_TO_DEG,
+    };
+};
+
+// Share of the rest position's distance to the current orientation it covers per sensor event.
+// Within the tilt range it stays put, so a held tilt keeps its effect. Tilted further, it is
+// pulled along just enough that the image stays at the edge and reacts right away when tilted
+// back. A clearly different way of holding the device is caught up until the image is
+// centered again, so tilting works from the new position right away.
+const getBaselineDrift = (angle: number) => {
+    if (angle > RECENTER_ANGLE) isRecentering = true;
+    if (angle < RECENTER_DONE_ANGLE) isRecentering = false;
+
+    if (isRecentering) return RECENTER_SPEED;
+    if (angle > MAX_ANGLE) return (1 - MAX_ANGLE / angle) * RECENTER_SPEED;
+
+    return 0;
+};
+
 // Swaps the axes so "left" and "up" stay the same in landscape orientation
 const toScreenAxes = (beta: number, gamma: number, angle: number): Tilt => {
     if (angle === 90) return { x: beta, y: -gamma };
@@ -51,17 +158,26 @@ const toScreenAxes = (beta: number, gamma: number, angle: number): Tilt => {
 const handleOrientation = (event: DeviceOrientationEvent) => {
     if (event.beta === null || event.gamma === null) return;
 
-    const angles = toScreenAxes(event.beta, event.gamma, getScreenAngle());
+    // Safari on iOS reports alpha relative to an arbitrary start, which is fine here
+    const orientation = fromEulerAngles(
+        event.alpha ?? 0,
+        event.beta,
+        event.gamma,
+    );
 
-    baseline ??= angles;
-    baseline = {
-        x: baseline.x + (angles.x - baseline.x) * BASELINE_DRIFT,
-        y: baseline.y + (angles.y - baseline.y) * BASELINE_DRIFT,
-    };
+    baseline ??= orientation;
+    baseline = approach(
+        baseline,
+        orientation,
+        getBaselineDrift(getRelativeAngles(baseline, orientation).total),
+    );
+
+    const { beta, gamma } = getRelativeAngles(baseline, orientation);
+    const angles = toScreenAxes(beta, gamma, getScreenAngle());
 
     const tilt = {
-        x: clamp((angles.x - baseline.x) / MAX_ANGLE),
-        y: clamp((angles.y - baseline.y) / MAX_ANGLE),
+        x: clamp(angles.x / MAX_ANGLE),
+        y: clamp(angles.y / MAX_ANGLE),
     };
 
     tiltListeners.forEach((listener) => listener(tilt));
@@ -73,6 +189,7 @@ const updateListening = () => {
 
     isListening = shouldListen;
     baseline = null;
+    isRecentering = false;
 
     if (shouldListen) {
         window.addEventListener("deviceorientation", handleOrientation);
