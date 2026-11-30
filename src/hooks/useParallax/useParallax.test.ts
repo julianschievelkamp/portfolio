@@ -4,7 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ParallaxData } from "data/portfolioData";
 import { createParallaxRenderer } from "utils/parallaxRenderer/parallaxRenderer";
 
-import { getPointerTilt, useParallax } from "./useParallax";
+import {
+    getCanvasPixelRatio,
+    getPointerTilt,
+    useParallax,
+} from "./useParallax";
 
 vi.mock("utils/parallaxRenderer/parallaxRenderer", () => ({
     createParallaxRenderer: vi.fn(),
@@ -237,5 +241,55 @@ describe("getPointerTilt", () => {
         const { x } = getPointerTilt(850, 400, rect, viewport);
 
         expect(x).toBeCloseTo(0.7);
+    });
+});
+
+describe("getCanvasPixelRatio", () => {
+    // Portrait image 2000 × 3000 in a canvas of 400 × 600 CSS pixels: 5 image pixels each
+    const base = {
+        canvasSize: { width: 400, height: 600 },
+        devicePixelRatio: 2,
+        imageSize: { width: 2000, height: 3000 },
+        pinchScale: 1,
+    };
+
+    it("uses the display density, capped at 2, without pinch zoom", () => {
+        expect(getCanvasPixelRatio(base)).toBe(2);
+        expect(getCanvasPixelRatio({ ...base, devicePixelRatio: 3 })).toBe(3);
+        expect(
+            getCanvasPixelRatio({
+                ...base,
+                devicePixelRatio: 3,
+                imageSize: null,
+            }),
+        ).toBe(2);
+    });
+
+    it("follows the pinch zoom", () => {
+        expect(getCanvasPixelRatio({ ...base, pinchScale: 2 })).toBe(4);
+    });
+
+    it("stops at the native image resolution", () => {
+        expect(getCanvasPixelRatio({ ...base, pinchScale: 4 })).toBe(5);
+    });
+
+    it("never renders below the display density, even for small images", () => {
+        expect(
+            getCanvasPixelRatio({
+                ...base,
+                imageSize: { width: 200, height: 300 },
+                pinchScale: 3,
+            }),
+        ).toBe(2);
+    });
+
+    it("limits the total number of canvas pixels", () => {
+        const ratio = getCanvasPixelRatio({
+            ...base,
+            imageSize: { width: 8000, height: 12000 },
+            pinchScale: 10,
+        });
+
+        expect(400 * ratio * 600 * ratio).toBeCloseTo(8_000_000);
     });
 });

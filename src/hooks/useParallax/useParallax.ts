@@ -21,8 +21,49 @@ const TRANSITION_DURATION = 1000;
 const ZOOM_DURATION = 1000;
 // Sharper rendering on high-density displays, capped for performance
 const MAX_PIXEL_RATIO = 2;
+// Upper limit of canvas pixels when zoomed in, since every pixel is computed on every frame
+const MAX_CANVAS_PIXELS = 8_000_000;
+// Pinch zoom reports continuously. The canvas only gets its new resolution once the
+// gesture rests this long, since every size change reallocates it.
+const PINCH_SETTLE_DELAY = 150;
 
 const CENTER: Tilt = { x: 0, y: 0 };
+
+interface Size {
+    width: number;
+    height: number;
+}
+
+// Canvas pixels per CSS pixel. Never below the regular display resolution. Above that it
+// follows the pinch zoom, but only up to the native image resolution (more pixels would
+// not add any detail) and a total pixel limit.
+export const getCanvasPixelRatio = ({
+    canvasSize,
+    devicePixelRatio,
+    imageSize,
+    pinchScale,
+}: {
+    canvasSize: Size;
+    devicePixelRatio: number;
+    imageSize: Size | null;
+    pinchScale: number;
+}) => {
+    const baseline = Math.min(devicePixelRatio, MAX_PIXEL_RATIO);
+    const area = canvasSize.width * canvasSize.height;
+    if (!imageSize || area <= 0) return baseline;
+
+    // Image pixels per CSS pixel, with the image cropped like object-fit: cover
+    const imageRatio = Math.min(
+        imageSize.width / canvasSize.width,
+        imageSize.height / canvasSize.height,
+    );
+    const pixelLimit = Math.sqrt(MAX_CANVAS_PIXELS / area);
+
+    return Math.max(
+        baseline,
+        Math.min(devicePixelRatio * pinchScale, imageRatio, pixelLimit),
+    );
+};
 
 const loadImage = (src: string) =>
     new Promise<HTMLImageElement>((resolve, reject) => {
@@ -146,6 +187,9 @@ export const useParallax = (
             let mode: "follow" | "drift" | null = null;
             let transition = { from: CENTER, time: 0 };
             let lastGoal = CENTER;
+            // Native size of the image, known once it is loaded
+            let imageSize: Size | null = null;
+            let pinchTimeout = 0;
 
             const handleTilt = (tilt: Tilt) => {
                 target = tilt;
@@ -212,6 +256,26 @@ export const useParallax = (
                     strength,
                     zoom,
                 });
+            };
+
+            // Resolution follows the canvas size, the display density and the pinch zoom
+            const updateSize = () => {
+                const ratio = getCanvasPixelRatio({
+                    canvasSize: {
+                        width: canvas.clientWidth,
+                        height: canvas.clientHeight,
+                    },
+                    devicePixelRatio: window.devicePixelRatio || 1,
+                    imageSize,
+                    pinchScale: window.visualViewport?.scale ?? 1,
+                });
+                renderer.resize(
+                    canvas.clientWidth * ratio,
+                    canvas.clientHeight * ratio,
+                );
+                // Changing the canvas size clears it. Resize observers run after the
+                // animation frame, so without drawing right away a black frame would be shown.
+                draw();
             };
 
             const zoomTowards = (value: number) => {
@@ -288,6 +352,17 @@ export const useParallax = (
                         if (isDisposed) return;
 
                         renderer.setLayers(layers);
+                        const firstImage = layers[0]?.image;
+                        if (
+                            firstImage instanceof HTMLImageElement &&
+                            firstImage.naturalWidth > 0
+                        ) {
+                            imageSize = {
+                                width: firstImage.naturalWidth,
+                                height: firstImage.naturalHeight,
+                            };
+                            updateSize();
+                        }
                         loading = "loaded";
                         if (isOn) run();
                     })
@@ -297,21 +372,21 @@ export const useParallax = (
                     });
             };
 
-            const resizeObserver = new ResizeObserver(() => {
-                const ratio = Math.min(
-                    window.devicePixelRatio || 1,
-                    MAX_PIXEL_RATIO,
+            const handleViewportResize = () => {
+                window.clearTimeout(pinchTimeout);
+                pinchTimeout = window.setTimeout(
+                    updateSize,
+                    PINCH_SETTLE_DELAY,
                 );
-                renderer.resize(
-                    canvas.clientWidth * ratio,
-                    canvas.clientHeight * ratio,
-                );
-                // Changing the canvas size clears it. Resize observers run after the
-                // animation frame, so without drawing right away a black frame would be shown.
-                draw();
-            });
+            };
+
+            const resizeObserver = new ResizeObserver(updateSize);
 
             resizeObserver.observe(canvas);
+            window.visualViewport?.addEventListener(
+                "resize",
+                handleViewportResize,
+            );
             setActiveRef.current = setActive;
             setActive(isActiveRef.current);
 
@@ -319,6 +394,11 @@ export const useParallax = (
                 isDisposed = true;
                 stop();
                 resizeObserver.disconnect();
+                window.visualViewport?.removeEventListener(
+                    "resize",
+                    handleViewportResize,
+                );
+                window.clearTimeout(pinchTimeout);
                 renderer.dispose();
                 setActiveRef.current = null;
                 setIsReady(false);
