@@ -21,7 +21,7 @@ type OrientationEventConstructor = typeof DeviceOrientationEvent & {
 const MAX_ANGLE = 5;
 // Rotation in degrees beyond which the device counts as held differently (e.g. switched
 // from lying flat to upright). The rest position then quickly catches up with it.
-const RECENTER_ANGLE = MAX_ANGLE * 3;
+const RECENTER_ANGLE = 45;
 // Catching up ends once the rest position is this close (in degrees)
 const RECENTER_DONE_ANGLE = 0.25;
 // Share of the remaining distance caught up per sensor event while catching up
