@@ -149,6 +149,20 @@ describe("createParallaxRenderer", () => {
         expect(-offsetX * 400).toBeCloseTo(offsetY * 600);
     });
 
+    it("spaces the filter samples by the size of one canvas pixel", () => {
+        const { canvas, uniform2f } = createRecordingCanvas();
+        const renderer = createParallaxRenderer(canvas);
+        renderer?.setLayers([{ image: image(400, 600), depth: image() }]);
+        renderer?.resize(200, 300);
+
+        // Without zoom, the whole image fills the canvas
+        renderer?.render({ focus: 0.5, strength: 0.03, x: 0, y: 0, zoom: 0 });
+
+        const [, pixelX, pixelY] = uniform2f.mock.calls[1];
+        expect(pixelX).toBeCloseTo(1 / 200);
+        expect(pixelY).toBeCloseTo(1 / 300);
+    });
+
     it("crops instead of distorting when the canvas has another format", () => {
         const { canvas, uniform2f } = createRecordingCanvas();
         const renderer = createParallaxRenderer(canvas);

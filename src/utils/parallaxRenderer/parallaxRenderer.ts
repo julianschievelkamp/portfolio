@@ -47,6 +47,10 @@ void main() {
 // Searches iteratively for the pixel that lands at this position after shifting. Needs full
 // float precision where available: phones take mediump literally (16 bit), which rounds the
 // texture coordinates to steps of several pixels and makes the image grainy.
+// The image is then read at four points spread across the canvas pixel (rotated grid) and
+// averaged. When the image is displayed smaller than its size, this filters fine structures
+// that would otherwise flicker as moiré during the movement. When zoomed in, the four points
+// lie close together and the image stays as crisp as with a single read.
 const FRAGMENT_SHADER = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -60,7 +64,13 @@ uniform vec2 offset;
 uniform vec2 cover;
 uniform float focus;
 uniform float scale;
+// Size of one canvas pixel in texture coordinates
+uniform vec2 pixel;
 varying vec2 uv;
+
+vec4 sampleImage(vec2 position, vec2 shift) {
+    return texture2D(image, clamp(position + shift * pixel, 0.0, 1.0));
+}
 
 void main() {
     vec2 center = (uv - 0.5) * cover / scale + 0.5;
@@ -71,7 +81,12 @@ void main() {
         position = mix(position, next, ${DEPTH_SEARCH_DAMPING.toFixed(2)});
     }
 
-    gl_FragColor = texture2D(image, clamp(position, 0.0, 1.0));
+    gl_FragColor = 0.25 * (
+        sampleImage(position, vec2(-0.125, -0.375)) +
+        sampleImage(position, vec2(0.375, -0.125)) +
+        sampleImage(position, vec2(0.125, 0.375)) +
+        sampleImage(position, vec2(-0.375, 0.125))
+    );
 }
 `;
 
@@ -81,6 +96,7 @@ interface Program {
     cover: WebGLUniformLocation | null;
     focus: WebGLUniformLocation | null;
     offset: WebGLUniformLocation | null;
+    pixel: WebGLUniformLocation | null;
     scale: WebGLUniformLocation | null;
 }
 
@@ -164,6 +180,7 @@ const createProgram = (gl: WebGLRenderingContext): Program | null => {
         cover: gl.getUniformLocation(program, "cover"),
         focus: gl.getUniformLocation(program, "focus"),
         offset: gl.getUniformLocation(program, "offset"),
+        pixel: gl.getUniformLocation(program, "pixel"),
         scale: gl.getUniformLocation(program, "scale"),
     };
 };
@@ -285,6 +302,12 @@ export const createParallaxRenderer = (
             const coverY = aspect > imageAspect ? imageAspect / aspect : 1;
 
             gl.uniform2f(program.cover, coverX, coverY);
+            // One canvas pixel in texture coordinates, spaces the samples of the filtering
+            gl.uniform2f(
+                program.pixel,
+                coverX / scale / canvas.width,
+                coverY / scale / canvas.height,
+            );
             // The shift refers to the visible area, so it stays the same in pixels
             gl.uniform2f(
                 program.offset,
