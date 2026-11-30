@@ -28,6 +28,12 @@ export interface ParallaxRenderer {
     setLayers: (layers: ParallaxLayer[]) => void;
 }
 
+// Steps of the search for the shifted pixel. More steps are more accurate but cost more.
+const DEPTH_SEARCH_STEPS = 12;
+// Share of each step that is actually taken: 1 = full step (undamped), smaller values settle
+// more calmly at hard depth edges, where full steps can jump back and forth and flicker.
+const DEPTH_SEARCH_DAMPING = 0.25;
+
 const VERTEX_SHADER = `
 attribute vec2 position;
 varying vec2 uv;
@@ -60,8 +66,9 @@ void main() {
     vec2 center = (uv - 0.5) * cover / scale + 0.5;
     vec2 position = center;
 
-    for (int i = 0; i < 6; i++) {
-        position = center + offset * (texture2D(depth, position).r - focus);
+    for (int i = 0; i < ${DEPTH_SEARCH_STEPS}; i++) {
+        vec2 next = center + offset * (texture2D(depth, position).r - focus);
+        position = mix(position, next, ${DEPTH_SEARCH_DAMPING.toFixed(2)});
     }
 
     gl_FragColor = texture2D(image, clamp(position, 0.0, 1.0));
