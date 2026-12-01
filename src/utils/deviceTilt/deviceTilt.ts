@@ -224,6 +224,19 @@ const setPermission = (next: TiltPermission) => {
     updateListening();
 };
 
+// iOS remembers the decision for the site and then answers right away without a click.
+// An undecided request fails without a click, so it stays required and no dialog is shown.
+const restorePermission = async (
+    requestPermission: () => Promise<"granted" | "denied">,
+) => {
+    try {
+        const result = await requestPermission();
+        if (permission === "required") setPermission(result);
+    } catch {
+        // Not decided yet, a click has to ask
+    }
+};
+
 // Only touch devices are considered, desktop browsers partly report a sensor without having one
 export const getTiltPermission = (): TiltPermission => {
     if (permission) return permission;
@@ -237,6 +250,7 @@ export const getTiltPermission = (): TiltPermission => {
         permission = "unsupported";
     } else if (typeof OrientationEvent.requestPermission === "function") {
         permission = "required";
+        void restorePermission(OrientationEvent.requestPermission);
     } else {
         permission = "granted";
     }

@@ -80,6 +80,40 @@ describe("deviceTilt", () => {
         expect(onChange).toHaveBeenCalled();
     });
 
+    it("restores a permission granted on an earlier visit without a click", async () => {
+        vi.stubGlobal(
+            "DeviceOrientationEvent",
+            Object.assign(class extends FakeOrientationEvent {}, {
+                requestPermission: vi.fn().mockResolvedValue("granted"),
+            }),
+        );
+        const onChange = vi.fn();
+        subscribeToTiltPermission(onChange);
+
+        expect(getTiltPermission()).toBe("required");
+
+        await vi.waitFor(() => expect(getTiltPermission()).toBe("granted"));
+        expect(onChange).toHaveBeenCalled();
+    });
+
+    it("stays required while the permission has not been decided yet", async () => {
+        const requestPermission = vi
+            .fn()
+            .mockRejectedValue(new Error("NotAllowedError"));
+        vi.stubGlobal(
+            "DeviceOrientationEvent",
+            Object.assign(class extends FakeOrientationEvent {}, {
+                requestPermission,
+            }),
+        );
+
+        expect(getTiltPermission()).toBe("required");
+
+        await vi.waitFor(() => expect(requestPermission).toHaveBeenCalled());
+        await Promise.resolve();
+        expect(getTiltPermission()).toBe("required");
+    });
+
     it("is denied when the permission request fails", async () => {
         vi.stubGlobal(
             "DeviceOrientationEvent",

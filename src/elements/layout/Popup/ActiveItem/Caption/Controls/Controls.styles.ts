@@ -20,11 +20,13 @@ export const ModeButton = styled(Button)`
     padding: 0.5rem;
 
     &:not(:first-child)::before {
-        content: "/";
-        color: ${colors.secondary};
+        content: "";
+        width: 1px;
+        height: 1rem;
+        background-color: ${colors.secondary};
+        transform: rotate(15deg);
         position: absolute;
-        left: -2px;
-        font-size: 1rem;
+        left: 0;
     }
 `;
 

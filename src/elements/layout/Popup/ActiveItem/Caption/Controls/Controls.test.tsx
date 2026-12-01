@@ -91,6 +91,26 @@ describe("Controls", () => {
         );
     });
 
+    it("starts in depth without a choice where no permission request is needed", () => {
+        useStore.setState({ selectedMode: null });
+        renderControls(withParallax, "granted");
+
+        expect(screen.getByRole("button", { name: "depth" })).toHaveAttribute(
+            "aria-pressed",
+            "true",
+        );
+    });
+
+    it("starts in still without a choice where depth needs a permission request", () => {
+        useStore.setState({ selectedMode: null });
+        renderControls(withParallax, "required");
+
+        expect(screen.getByRole("button", { name: "still" })).toHaveAttribute(
+            "aria-pressed",
+            "true",
+        );
+    });
+
     it("hides depth and motion for items without parallax or video data", () => {
         renderControls(withoutParallax, "required");
 

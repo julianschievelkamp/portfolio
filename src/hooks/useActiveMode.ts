@@ -11,5 +11,11 @@ export const useActiveMode = (item: PortfolioItem | undefined) => {
 
     if (!item) return "still";
 
-    return getActiveMode(item, selectedMode, permission !== "required");
+    // Depth works without a click unless the tilt permission still has to be asked for (iOS)
+    const canAutoSelectDepth = permission !== "required";
+    // Without a choice yet, depth is the default where it works without a click
+    const preferredMode =
+        selectedMode ?? (canAutoSelectDepth ? "depth" : "still");
+
+    return getActiveMode(item, preferredMode, canAutoSelectDepth);
 };
