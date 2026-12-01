@@ -1,36 +1,33 @@
 import Text from "elements/components/Text/Text";
 
 import { ControlButton, StyledControls } from "./Controls.styles";
-import { modes } from "hooks/useArtworkModes";
+import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
 import { PortfolioItem } from "data/portfolioData";
 
 interface ControlsProps {
     loadedItem: PortfolioItem;
-    currentMode: (typeof modes)[number];
-    setCurrentMode: (mode: (typeof modes)[number]) => void;
 }
 
-const Controls = ({
-    loadedItem,
-    currentMode,
-    setCurrentMode,
-}: ControlsProps) => {
+const Controls = ({ loadedItem }: ControlsProps) => {
+    const activeMode = useStore((state) => state.activeMode);
+    const setActiveMode = useStore((state) => state.setActiveMode);
+
     const { permission, requestPermission } = useTiltPermission();
 
-    const selectMode = (mode: (typeof modes)[number]) => {
+    const selectMode = (mode: ArtworkMode) => {
         if (mode === "depth" && permission === "required") {
             void requestPermission();
         }
 
-        setCurrentMode(mode);
+        setActiveMode(mode);
     };
 
     return (
         <StyledControls>
-            {modes.map((mode) => {
-                const isActive = currentMode === mode;
+            {artworkModes.map((mode) => {
+                const isActive = activeMode === mode;
                 const isHidden =
                     (mode === "depth" && !loadedItem.parallax) ||
                     (mode === "motion" && !loadedItem.video);

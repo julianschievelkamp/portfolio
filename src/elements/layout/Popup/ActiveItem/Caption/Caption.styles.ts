@@ -20,7 +20,7 @@ export const StyledCaption = styled.figcaption`
     }
 `;
 
-export const CaptionWrapper = styled.div`
+export const InfoWrapper = styled.div`
     padding-left: 1rem;
 
     @media ${queries.portrait} {

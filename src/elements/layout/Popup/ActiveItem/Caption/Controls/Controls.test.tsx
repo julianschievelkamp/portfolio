@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { PortfolioItem } from "data/portfolioData";
 import { portfolioData as portfolioFixtures } from "data/portfolioFixtures";
+import { useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 
 import Controls from "./Controls";
@@ -11,7 +12,6 @@ import Controls from "./Controls";
 vi.mock("hooks/useTiltPermission", () => ({ useTiltPermission: vi.fn() }));
 
 const requestPermission = vi.fn();
-const setCurrentMode = vi.fn();
 
 const withParallax = portfolioFixtures.find((item) => item.parallax);
 const withoutParallax = portfolioFixtures.find(
@@ -29,19 +29,13 @@ const renderControls = (
 
     if (!item) throw new Error("Missing fixture");
 
-    return render(
-        <Controls
-            currentMode="still"
-            loadedItem={item}
-            setCurrentMode={setCurrentMode}
-        />,
-    );
+    return render(<Controls loadedItem={item} />);
 };
 
 describe("Controls", () => {
     beforeEach(() => {
         requestPermission.mockClear();
-        setCurrentMode.mockClear();
+        useStore.setState({ activeMode: "still" });
     });
 
     it("requests the tilt permission when depth is selected where it is required", async () => {
@@ -50,7 +44,7 @@ describe("Controls", () => {
         await userEvent.click(screen.getByRole("button", { name: "depth" }));
 
         expect(requestPermission).toHaveBeenCalledTimes(1);
-        expect(setCurrentMode).toHaveBeenCalledWith("depth");
+        expect(useStore.getState().activeMode).toBe("depth");
     });
 
     it("switches to depth without a request where no permission is needed", async () => {
@@ -59,16 +53,17 @@ describe("Controls", () => {
         await userEvent.click(screen.getByRole("button", { name: "depth" }));
 
         expect(requestPermission).not.toHaveBeenCalled();
-        expect(setCurrentMode).toHaveBeenCalledWith("depth");
+        expect(useStore.getState().activeMode).toBe("depth");
     });
 
     it("requests nothing for other modes", async () => {
+        useStore.setState({ activeMode: "depth" });
         renderControls(withParallax, "required");
 
         await userEvent.click(screen.getByRole("button", { name: "still" }));
 
         expect(requestPermission).not.toHaveBeenCalled();
-        expect(setCurrentMode).toHaveBeenCalledWith("still");
+        expect(useStore.getState().activeMode).toBe("still");
     });
 
     it("hides depth and motion for items without parallax or video data", () => {

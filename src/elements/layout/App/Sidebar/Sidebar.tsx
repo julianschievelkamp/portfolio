@@ -31,6 +31,7 @@ const Sidebar = ({ page }: SidebarProps) => {
     return (
         <>
             <Backdrop
+                aria-hidden="true"
                 $sidebarOpen={sidebarOpen}
                 onClick={() => {
                     scrollToTop();

@@ -27,7 +27,12 @@ const getInnerWrapper = (container: HTMLElement) =>
 
 describe("ActiveItem", () => {
     beforeEach(() => {
-        useStore.setState({ activeIndex: 1, popupOpen: true });
+        useStore.setState({
+            activeIndex: 1,
+            popupOpen: true,
+            activeMode: "still",
+            isMuted: true,
+        });
         let isPaused = true;
         vi.spyOn(
             HTMLMediaElement.prototype,

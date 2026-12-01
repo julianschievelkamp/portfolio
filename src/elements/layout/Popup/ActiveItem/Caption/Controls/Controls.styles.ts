@@ -22,7 +22,7 @@ export const ControlButton = styled(Button)`
         content: "/";
         color: ${colors.secondary};
         position: absolute;
-        left: -1px;
+        left: -2px;
         font-size: 1rem;
     }
 `;

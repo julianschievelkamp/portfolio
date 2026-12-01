@@ -4,7 +4,6 @@ import Video from "elements/components/Video/Video";
 import { useArtworkLoad } from "hooks/useArtworkLoad";
 import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
-import { useArtworkModes } from "hooks/useArtworkModes";
 
 import { Artwork, Figure, StyledActiveItem } from "./ActiveItem.styles";
 import Caption from "./Caption/Caption";
@@ -12,12 +11,13 @@ import ClickAreas from "./ClickAreas/ClickAreas";
 
 const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
-
-    const { isItemRevealed, loadedItem, setLoadedImage } = useArtworkLoad();
-    const { currentMode, setCurrentMode, isMuted, setIsMuted } =
-        useArtworkModes();
+    const activeMode = useStore((state) => state.activeMode);
+    const isMuted = useStore((state) => state.isMuted);
+    const setIsMuted = useStore((state) => state.setIsMuted);
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
+
+    const { isItemRevealed, loadedItem, setLoadedImage } = useArtworkLoad();
 
     if (!loadedItem) return null;
 
@@ -39,7 +39,7 @@ const ActiveItem = () => {
                             key={loadedItem.image.src}
                             parallax={loadedItem.parallax}
                             image={loadedItem.image.src}
-                            isActive={popupOpen && currentMode === "depth"}
+                            isActive={popupOpen && activeMode === "depth"}
                         />
                     )}
 
@@ -48,7 +48,7 @@ const ActiveItem = () => {
                             key={loadedItem.video.src}
                             ariaLabel={loadedItem.title}
                             audioSrc={loadedItem.video.audioSrc}
-                            isActive={popupOpen && currentMode === "motion"}
+                            isActive={popupOpen && activeMode === "motion"}
                             isMuted={isMuted}
                             setIsMuted={setIsMuted}
                             src={loadedItem.video.src}
@@ -56,11 +56,7 @@ const ActiveItem = () => {
                     )}
                 </Artwork>
 
-                <Caption
-                    loadedItem={loadedItem}
-                    currentMode={currentMode}
-                    setCurrentMode={setCurrentMode}
-                />
+                <Caption loadedItem={loadedItem} />
             </Figure>
         </StyledActiveItem>
     );
