@@ -10,11 +10,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import Video from "./Video";
 
-// The icon is replaced by its name so the switch can be verified
-vi.mock("elements/components/Icon/Icon", () => ({
-    default: ({ name }: { name: string }) => <span data-testid={name} />,
-}));
-
 // The audio logic is tested in useGaplessAudio, here only the connection to the video matters
 const audio = vi.hoisted(() => ({
     prepare: vi.fn(),
@@ -30,14 +25,12 @@ interface RenderOptions {
     audioSrc?: string;
     isActive?: boolean;
     isMuted?: boolean;
-    setIsMuted?: (isMuted: boolean) => void;
 }
 
 const renderVideo = ({
     audioSrc = "/clip.ogg",
     isActive = true,
     isMuted = true,
-    setIsMuted = vi.fn(),
 }: RenderOptions = {}) => {
     const renderElement = (options: RenderOptions = {}) => (
         <Video
@@ -45,7 +38,6 @@ const renderVideo = ({
             audioSrc={audioSrc}
             isActive={isActive}
             isMuted={isMuted}
-            setIsMuted={setIsMuted}
             src="/clip.mp4"
             {...options}
         />
@@ -61,8 +53,6 @@ const renderVideo = ({
 };
 
 const getVideo = () => screen.getByLabelText("Showreel") as HTMLVideoElement;
-const getUnmuteButton = () => screen.getByLabelText("Unmute Showreel");
-const getMuteButton = () => screen.getByLabelText("Mute Showreel");
 
 describe("Video", () => {
     beforeEach(() => {
@@ -173,11 +163,10 @@ describe("Video", () => {
         expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledTimes(1);
     });
 
-    it("hides the video and the mute button while inactive", () => {
+    it("hides the video while inactive", () => {
         renderVideo({ isActive: false });
 
         expect(getVideo()).toHaveStyle({ opacity: "0", pointerEvents: "none" });
-        expect(getUnmuteButton()).not.toBeVisible();
     });
 
     it("fades the playing video out when it becomes inactive", async () => {
@@ -195,36 +184,6 @@ describe("Video", () => {
         const notPrevented = fireEvent.contextMenu(getVideo());
 
         expect(notPrevented).toBe(false);
-    });
-
-    it("switches icon and label of the mute button with the muted state", () => {
-        const { rerenderWith } = renderVideo();
-        expect(getUnmuteButton()).toBeVisible();
-        expect(screen.getByTestId("volumeOff")).toBeInTheDocument();
-
-        rerenderWith({ isMuted: false });
-
-        expect(getMuteButton()).toBeVisible();
-        expect(screen.getByTestId("volumeUp")).toBeInTheDocument();
-    });
-
-    it("unmutes via the mute button and unlocks the audio in the click", async () => {
-        const setIsMuted = vi.fn();
-        renderVideo({ setIsMuted });
-
-        await userEvent.click(getUnmuteButton());
-
-        expect(audio.prepare).toHaveBeenCalledTimes(1);
-        expect(setIsMuted).toHaveBeenCalledWith(false);
-    });
-
-    it("mutes via the mute button", async () => {
-        const setIsMuted = vi.fn();
-        renderVideo({ isMuted: false, setIsMuted });
-
-        await userEvent.click(getMuteButton());
-
-        expect(setIsMuted).toHaveBeenCalledWith(true);
     });
 
     it("does not start the audio while muted", () => {

@@ -52,6 +52,14 @@ const getSharedContext = () => {
     return sharedContext;
 };
 
+// Must be called within the click that unmutes, so Safari allows the shared context to play.
+// The file itself is loaded later by the video via prepare/start.
+export const unlockAudio = () => {
+    getSharedContext()
+        .resume()
+        .catch(() => undefined);
+};
+
 // Plays an audio file in a gapless loop (Web Audio API).
 // Depending on the browser, an <audio loop> element produces an audible pause at the loop point.
 // Each run is scheduled individually and crossfaded with the next one,

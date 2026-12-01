@@ -6,12 +6,11 @@ interface VideoPlaybackOptions {
     audioSrc: string;
     isActive: boolean;
     isMuted: boolean;
-    setIsMuted: (isMuted: boolean) => void;
 }
 
 export const useVideoPlayback = (
     videoRef: RefObject<HTMLVideoElement | null>,
-    { audioSrc, isActive, isMuted, setIsMuted }: VideoPlaybackOptions,
+    { audioSrc, isActive, isMuted }: VideoPlaybackOptions,
 ) => {
     const [hasStarted, setHasStarted] = useState(false);
 
@@ -27,13 +26,6 @@ export const useVideoPlayback = (
         } else {
             videoRef.current?.pause();
         }
-    };
-
-    const toggleMute = () => {
-        // Unlocks the AudioContext in the click that unmutes
-        if (isMuted) prepare();
-
-        setIsMuted(!isMuted);
     };
 
     // "playing" only fires once enough data is loaded and frames are actually rendered
@@ -91,5 +83,5 @@ export const useVideoPlayback = (
         };
     }, [videoRef, audioSrc, isMuted, start, stop, isPlaying]);
 
-    return { toggleVideo, toggleMute, hasStarted };
+    return { toggleVideo, hasStarted };
 };

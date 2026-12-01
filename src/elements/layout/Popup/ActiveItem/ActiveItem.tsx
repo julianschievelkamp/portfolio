@@ -13,7 +13,6 @@ const ActiveItem = () => {
     const popupOpen = useStore((state) => state.popupOpen);
     const activeMode = useStore((state) => state.activeMode);
     const isMuted = useStore((state) => state.isMuted);
-    const setIsMuted = useStore((state) => state.setIsMuted);
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 
@@ -50,7 +49,6 @@ const ActiveItem = () => {
                             audioSrc={loadedItem.video.audioSrc}
                             isActive={popupOpen && activeMode === "motion"}
                             isMuted={isMuted}
-                            setIsMuted={setIsMuted}
                             src={loadedItem.video.src}
                         />
                     )}

@@ -1,19 +1,29 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { PortfolioItem } from "data/portfolioData";
 import { portfolioData as portfolioFixtures } from "data/portfolioFixtures";
+import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 import { useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 
 import Controls from "./Controls";
 
 vi.mock("hooks/useTiltPermission", () => ({ useTiltPermission: vi.fn() }));
+vi.mock("hooks/useGaplessAudio/useGaplessAudio", () => ({
+    unlockAudio: vi.fn(),
+}));
+
+// The icon is replaced by its name so the switch can be verified
+vi.mock("elements/components/Icon/Icon", () => ({
+    default: ({ name }: { name: string }) => <span data-testid={name} />,
+}));
 
 const requestPermission = vi.fn();
 
 const withParallax = portfolioFixtures.find((item) => item.parallax);
+const withVideo = portfolioFixtures.find((item) => item.video);
 const withoutParallax = portfolioFixtures.find(
     (item) => !item.parallax && !item.video,
 );
@@ -35,7 +45,8 @@ const renderControls = (
 describe("Controls", () => {
     beforeEach(() => {
         requestPermission.mockClear();
-        useStore.setState({ activeMode: "still" });
+        vi.mocked(unlockAudio).mockClear();
+        useStore.setState({ activeMode: "still", isMuted: true });
     });
 
     it("requests the tilt permission when depth is selected where it is required", async () => {
@@ -78,5 +89,47 @@ describe("Controls", () => {
         expect(
             screen.getByRole("button", { name: "still" }),
         ).toBeInTheDocument();
+    });
+
+    it("shows the mute button only while motion is active", () => {
+        renderControls(withVideo, "granted");
+        const label = `Unmute ${withVideo?.title}`;
+        expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
+
+        act(() => useStore.setState({ activeMode: "motion" }));
+
+        expect(screen.getByLabelText(label)).toBeInTheDocument();
+    });
+
+    it("renders no mute button for items without video", () => {
+        renderControls(withoutParallax, "granted");
+
+        expect(screen.queryByLabelText(/mute/i)).not.toBeInTheDocument();
+    });
+
+    it("unmutes via the mute button and unlocks the audio in the click", async () => {
+        useStore.setState({ activeMode: "motion" });
+        renderControls(withVideo, "granted");
+        expect(screen.getByTestId("volumeOff")).toBeInTheDocument();
+
+        await userEvent.click(
+            screen.getByRole("button", { name: `Unmute ${withVideo?.title}` }),
+        );
+
+        expect(unlockAudio).toHaveBeenCalledTimes(1);
+        expect(useStore.getState().isMuted).toBe(false);
+        expect(screen.getByTestId("volumeUp")).toBeInTheDocument();
+    });
+
+    it("mutes via the mute button", async () => {
+        useStore.setState({ activeMode: "motion", isMuted: false });
+        renderControls(withVideo, "granted");
+
+        await userEvent.click(
+            screen.getByRole("button", { name: `Mute ${withVideo?.title}` }),
+        );
+
+        expect(unlockAudio).not.toHaveBeenCalled();
+        expect(useStore.getState().isMuted).toBe(true);
     });
 });

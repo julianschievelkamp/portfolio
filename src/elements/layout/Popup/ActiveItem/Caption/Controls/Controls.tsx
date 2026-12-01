@@ -1,6 +1,8 @@
+import Icon from "elements/components/Icon/Icon";
 import Text from "elements/components/Text/Text";
 
-import { ControlButton, StyledControls } from "./Controls.styles";
+import { ControlButton, MuteButton, StyledControls } from "./Controls.styles";
+import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
@@ -13,6 +15,8 @@ interface ControlsProps {
 const Controls = ({ loadedItem }: ControlsProps) => {
     const activeMode = useStore((state) => state.activeMode);
     const setActiveMode = useStore((state) => state.setActiveMode);
+    const isMuted = useStore((state) => state.isMuted);
+    const setIsMuted = useStore((state) => state.setIsMuted);
 
     const { permission, requestPermission } = useTiltPermission();
 
@@ -22,6 +26,13 @@ const Controls = ({ loadedItem }: ControlsProps) => {
         }
 
         setActiveMode(mode);
+    };
+
+    const toggleMute = () => {
+        // Safari only allows audio that was unlocked within the click
+        if (isMuted) unlockAudio();
+
+        setIsMuted(!isMuted);
     };
 
     return (
@@ -47,6 +58,19 @@ const Controls = ({ loadedItem }: ControlsProps) => {
                     </ControlButton>
                 );
             })}
+
+            {activeMode === "motion" && (
+                <MuteButton
+                    aria-label={`${isMuted ? "Unmute" : "Mute"} ${loadedItem.title}`}
+                    onClick={toggleMute}
+                >
+                    <Icon
+                        color="black"
+                        name={isMuted ? "volumeOff" : "volumeUp"}
+                        size="1.25rem"
+                    />
+                </MuteButton>
+            )}
         </StyledControls>
     );
 };
