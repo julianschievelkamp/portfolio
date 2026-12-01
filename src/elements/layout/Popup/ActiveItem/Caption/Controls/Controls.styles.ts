@@ -14,7 +14,7 @@ export const StyledControls = styled.div`
     }
 `;
 
-export const ControlButton = styled(Button)`
+export const ModeButton = styled(Button)`
     display: inline-flex;
     align-items: center;
     padding: 0.5rem;

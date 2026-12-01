@@ -1,7 +1,7 @@
 import Icon from "elements/components/Icon/Icon";
 import Text from "elements/components/Text/Text";
 
-import { ControlButton, MuteButton, StyledControls } from "./Controls.styles";
+import { ModeButton, MuteButton, StyledControls } from "./Controls.styles";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
@@ -46,7 +46,7 @@ const Controls = ({ loadedItem }: ControlsProps) => {
                 if (isHidden) return null;
 
                 return (
-                    <ControlButton key={mode} onClick={() => selectMode(mode)}>
+                    <ModeButton key={mode} onClick={() => selectMode(mode)}>
                         <Text
                             bold={isActive}
                             color={isActive ? "black" : colors.secondary}
@@ -55,7 +55,7 @@ const Controls = ({ loadedItem }: ControlsProps) => {
                         >
                             {mode}
                         </Text>
-                    </ControlButton>
+                    </ModeButton>
                 );
             })}
 

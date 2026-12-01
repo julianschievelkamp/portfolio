@@ -1,6 +1,6 @@
 import { styled } from "styled-components";
 
-import { PINCH_SETTLING_ATTRIBUTE, PINCHING_ATTRIBUTE } from "styles/global";
+import { PINCHING_ATTRIBUTE } from "styles/global";
 import { queries, transition } from "styles/variables";
 
 export const SliderContainer = styled.div`
@@ -20,8 +20,7 @@ export const SliderContainer = styled.div`
         opacity: 1;
     }
 
-    html[${PINCHING_ATTRIBUTE}] &,
-    html[${PINCH_SETTLING_ATTRIBUTE}] & {
+    html[${PINCHING_ATTRIBUTE}] & {
         opacity: 0;
         visibility: hidden;
     }
