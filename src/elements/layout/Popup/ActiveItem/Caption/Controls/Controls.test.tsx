@@ -46,7 +46,7 @@ describe("Controls", () => {
     beforeEach(() => {
         requestPermission.mockClear();
         vi.mocked(unlockAudio).mockClear();
-        useStore.setState({ activeMode: "still", isMuted: true });
+        useStore.setState({ selectedMode: "still", isMuted: true });
     });
 
     it("requests the tilt permission when depth is selected where it is required", async () => {
@@ -55,7 +55,7 @@ describe("Controls", () => {
         await userEvent.click(screen.getByRole("button", { name: "depth" }));
 
         expect(requestPermission).toHaveBeenCalledTimes(1);
-        expect(useStore.getState().activeMode).toBe("depth");
+        expect(useStore.getState().selectedMode).toBe("depth");
     });
 
     it("switches to depth without a request where no permission is needed", async () => {
@@ -64,17 +64,31 @@ describe("Controls", () => {
         await userEvent.click(screen.getByRole("button", { name: "depth" }));
 
         expect(requestPermission).not.toHaveBeenCalled();
-        expect(useStore.getState().activeMode).toBe("depth");
+        expect(useStore.getState().selectedMode).toBe("depth");
     });
 
     it("requests nothing for other modes", async () => {
-        useStore.setState({ activeMode: "depth" });
+        useStore.setState({ selectedMode: "depth" });
         renderControls(withParallax, "required");
 
         await userEvent.click(screen.getByRole("button", { name: "still" }));
 
         expect(requestPermission).not.toHaveBeenCalled();
-        expect(useStore.getState().activeMode).toBe("still");
+        expect(useStore.getState().selectedMode).toBe("still");
+    });
+
+    it("marks the active mode as pressed", () => {
+        useStore.setState({ selectedMode: "depth" });
+        renderControls(withParallax, "granted");
+
+        expect(screen.getByRole("button", { name: "depth" })).toHaveAttribute(
+            "aria-pressed",
+            "true",
+        );
+        expect(screen.getByRole("button", { name: "still" })).toHaveAttribute(
+            "aria-pressed",
+            "false",
+        );
     });
 
     it("hides depth and motion for items without parallax or video data", () => {
@@ -91,12 +105,58 @@ describe("Controls", () => {
         ).toBeInTheDocument();
     });
 
+    it("falls back from motion to depth for items with parallax", () => {
+        useStore.setState({ selectedMode: "motion" });
+        renderControls(withParallax, "granted");
+
+        expect(screen.getByRole("button", { name: "depth" })).toHaveAttribute(
+            "aria-pressed",
+            "true",
+        );
+    });
+
+    it("falls back from motion to still where depth needs a permission request", () => {
+        useStore.setState({ selectedMode: "motion" });
+        renderControls(withParallax, "required");
+
+        expect(screen.getByRole("button", { name: "still" })).toHaveAttribute(
+            "aria-pressed",
+            "true",
+        );
+    });
+
+    it.each(["depth", "motion"] as const)(
+        "falls back from %s to still for items without parallax or video",
+        (mode) => {
+            useStore.setState({ selectedMode: mode });
+            renderControls(withoutParallax, "granted");
+
+            expect(
+                screen.getByRole("button", { name: "still" }),
+            ).toHaveAttribute("aria-pressed", "true");
+        },
+    );
+
+    it("restores the selected mode as soon as an item supports it again", () => {
+        useStore.setState({ selectedMode: "motion" });
+        const { rerender } = renderControls(withoutParallax, "granted");
+
+        if (!withVideo) throw new Error("Missing fixture");
+        rerender(<Controls loadedItem={withVideo} />);
+
+        expect(screen.getByRole("button", { name: "motion" })).toHaveAttribute(
+            "aria-pressed",
+            "true",
+        );
+        expect(useStore.getState().selectedMode).toBe("motion");
+    });
+
     it("shows the mute button only while motion is active", () => {
         renderControls(withVideo, "granted");
         const label = `Unmute ${withVideo?.title}`;
         expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
 
-        act(() => useStore.setState({ activeMode: "motion" }));
+        act(() => useStore.setState({ selectedMode: "motion" }));
 
         expect(screen.getByLabelText(label)).toBeInTheDocument();
     });
@@ -108,7 +168,7 @@ describe("Controls", () => {
     });
 
     it("unmutes via the mute button and unlocks the audio in the click", async () => {
-        useStore.setState({ activeMode: "motion" });
+        useStore.setState({ selectedMode: "motion" });
         renderControls(withVideo, "granted");
         expect(screen.getByTestId("volumeOff")).toBeInTheDocument();
 
@@ -122,7 +182,7 @@ describe("Controls", () => {
     });
 
     it("mutes via the mute button", async () => {
-        useStore.setState({ activeMode: "motion", isMuted: false });
+        useStore.setState({ selectedMode: "motion", isMuted: false });
         renderControls(withVideo, "granted");
 
         await userEvent.click(

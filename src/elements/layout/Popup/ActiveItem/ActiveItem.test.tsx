@@ -30,7 +30,7 @@ describe("ActiveItem", () => {
         useStore.setState({
             activeIndex: 1,
             popupOpen: true,
-            activeMode: "still",
+            selectedMode: "still",
             isMuted: true,
         });
         let isPaused = true;

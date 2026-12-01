@@ -3,9 +3,11 @@ import Text from "elements/components/Text/Text";
 
 import { ModeButton, MuteButton, StyledControls } from "./Controls.styles";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
+import { useActiveMode } from "hooks/useActiveMode";
 import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
+import { isModeSupported } from "utils/artworkMode/artworkMode";
 import { PortfolioItem } from "data/portfolioData";
 
 interface ControlsProps {
@@ -13,8 +15,8 @@ interface ControlsProps {
 }
 
 const Controls = ({ loadedItem }: ControlsProps) => {
-    const activeMode = useStore((state) => state.activeMode);
-    const setActiveMode = useStore((state) => state.setActiveMode);
+    const activeMode = useActiveMode(loadedItem);
+    const setSelectedMode = useStore((state) => state.setSelectedMode);
     const isMuted = useStore((state) => state.isMuted);
     const setIsMuted = useStore((state) => state.setIsMuted);
 
@@ -25,7 +27,7 @@ const Controls = ({ loadedItem }: ControlsProps) => {
             void requestPermission();
         }
 
-        setActiveMode(mode);
+        setSelectedMode(mode);
     };
 
     const toggleMute = () => {
@@ -39,14 +41,15 @@ const Controls = ({ loadedItem }: ControlsProps) => {
         <StyledControls>
             {artworkModes.map((mode) => {
                 const isActive = activeMode === mode;
-                const isHidden =
-                    (mode === "depth" && !loadedItem.parallax) ||
-                    (mode === "motion" && !loadedItem.video);
 
-                if (isHidden) return null;
+                if (!isModeSupported(loadedItem, mode)) return null;
 
                 return (
-                    <ModeButton key={mode} onClick={() => selectMode(mode)}>
+                    <ModeButton
+                        key={mode}
+                        aria-pressed={isActive}
+                        onClick={() => selectMode(mode)}
+                    >
                         <Text
                             bold={isActive}
                             color={isActive ? "black" : colors.secondary}
