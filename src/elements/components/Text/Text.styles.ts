@@ -10,7 +10,6 @@ export const StyledText = styled.p<{
     $margin?: string;
     $textAlign?: CSSProperties["textAlign"];
     $toUpperCase?: boolean;
-    $underline: boolean;
     $whiteSpace?: CSSProperties["whiteSpace"];
 }>`
     text-align: ${({ $textAlign }) => $textAlign};
@@ -18,7 +17,6 @@ export const StyledText = styled.p<{
     font-size: ${({ $fontSize }) => $fontSize};
     margin: ${({ $margin }) => $margin};
     color: ${({ $color }) => $color ?? "black"};
-    text-decoration: ${({ $underline }) => ($underline ? "underline" : "none")};
     text-transform: ${({ $toUpperCase }) =>
         $toUpperCase ? "uppercase" : "none"};
     white-space: ${({ $whiteSpace }) => $whiteSpace};

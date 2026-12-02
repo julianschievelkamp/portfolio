@@ -50,11 +50,15 @@ const Controls = ({ loadedArtwork }: ControlsProps) => {
                         aria-pressed={isActive}
                         onClick={() => selectMode(mode)}
                     >
+                        <Icon
+                            color={isActive ? "black" : colors.secondary}
+                            name={mode}
+                            padding="0 0.25rem 0 0"
+                            size="1rem"
+                        />
                         <Text
                             bold={isActive}
                             color={isActive ? "black" : colors.secondary}
-                            underline={isActive}
-                            whiteSpace="nowrap"
                         >
                             {mode}
                         </Text>
@@ -68,7 +72,7 @@ const Controls = ({ loadedArtwork }: ControlsProps) => {
                     onClick={toggleMute}
                 >
                     <Icon
-                        color="black"
+                        color={isMuted ? colors.secondary : "black"}
                         name={isMuted ? "volumeOff" : "volumeUp"}
                         size="1.25rem"
                     />

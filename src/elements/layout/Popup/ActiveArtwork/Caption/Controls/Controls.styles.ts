@@ -31,8 +31,11 @@ export const ModeButton = styled(Button)`
 `;
 
 export const MuteButton = styled(Button)`
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem;
+
     position: absolute;
     left: calc(100% - 0.5rem);
     height: 100%;
-    padding: 0.5rem;
 `;

@@ -12,7 +12,6 @@ interface TextProps {
     margin?: string;
     textAlign?: CSSProperties["textAlign"];
     toUpperCase?: boolean;
-    underline?: boolean;
     whiteSpace?: CSSProperties["whiteSpace"];
 }
 
@@ -26,7 +25,6 @@ const Text = ({
     margin = "0",
     textAlign,
     toUpperCase = false,
-    underline = false,
     whiteSpace,
 }: TextProps) => (
     <StyledText
@@ -38,7 +36,6 @@ const Text = ({
         $margin={margin}
         $textAlign={textAlign}
         $toUpperCase={toUpperCase}
-        $underline={underline}
         $whiteSpace={whiteSpace}
     >
         {children}
