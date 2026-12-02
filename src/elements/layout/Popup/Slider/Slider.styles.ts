@@ -1,6 +1,5 @@
 import { styled } from "styled-components";
 
-import { PINCHING_ATTRIBUTE } from "styles/global";
 import { queries, transition } from "styles/variables";
 
 export const SliderContainer = styled.div`
@@ -11,18 +10,11 @@ export const SliderContainer = styled.div`
     height: 3rem;
     z-index: 9;
     overflow-x: clip;
-    transition:
-        opacity ${transition.default},
-        visibility ${transition.default};
+    transition: opacity ${transition.default};
     opacity: 0;
 
     html:has([data-visible="true"]) & {
         opacity: 1;
-    }
-
-    html[${PINCHING_ATTRIBUTE}] & {
-        opacity: 0;
-        visibility: hidden;
     }
 
     @media ${queries.mobileLandscape} {

@@ -1,7 +1,8 @@
 import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
-import { colors, queries } from "styles/variables";
+import { colors, queries, transition } from "styles/variables";
+import { PINCHING_ATTRIBUTE } from "styles/global";
 
 export const SliderListItem = styled.li`
     margin: 0 0.25rem 0 0;
@@ -18,17 +19,31 @@ export const SliderButton = styled(Button)<{ $isActive: boolean }>`
     height: 100%;
     overflow: clip;
 
-    &::after {
+    // Mark inactive thumbnails with a semi-transparent overlay
+    &::before {
         content: "";
-        background-color: ${({ $isActive }) =>
-            $isActive ? "transparent" : colors.opacity25};
-        pointer-events: none;
         position: absolute;
         inset: 0;
+        background-color: ${({ $isActive }) =>
+            $isActive ? "transparent" : colors.opacity25};
     }
 
+    // Usa a black overlay to fade out thumbnails on pinch zoom
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: transparent;
+        transition: background-color ${transition.default};
+
+        html[${PINCHING_ATTRIBUTE}] & {
+            background-color: black;
+        }
+    }
+
+    // Highlight a hovered thumbnail (full opacity)
     @media ${queries.hover} {
-        &:hover::after {
+        &:hover::before {
             background-color: transparent;
         }
     }
