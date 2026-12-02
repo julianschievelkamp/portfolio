@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { portfolioData } from "data/portfolioData";
+import { artworkData } from "data/artworkData";
 import { wrapIndex } from "utils/wrapIndex";
 
 export const artworkModes = ["still", "depth", "motion"] as const;
@@ -31,7 +31,7 @@ export const useStore = create<State & Actions>((set) => ({
     sidebarOpen: false,
 
     setActiveIndex: (index) =>
-        set({ activeIndex: wrapIndex(index, portfolioData.length) }),
+        set({ activeIndex: wrapIndex(index, artworkData.length) }),
 
     setSelectedMode: (mode) => set({ selectedMode: mode }),
 

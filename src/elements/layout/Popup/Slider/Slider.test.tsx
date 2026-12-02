@@ -2,15 +2,12 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { portfolioData } from "data/portfolioFixtures";
+import { artworkData } from "data/artworkFixtures";
 import { useStore } from "hooks/useStore";
 
 import Slider from "./Slider";
 
-vi.mock(
-    "data/portfolioData",
-    async () => await import("data/portfolioFixtures"),
-);
+vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 
 // The slider offset reveals the selected index
 const getTransform = (container: HTMLElement) =>
@@ -22,28 +19,28 @@ describe("Slider", () => {
         useStore.setState({ activeIndex: 0 });
     });
 
-    it("renders the items as a list", () => {
+    it("renders the artworks as a list", () => {
         render(<Slider />);
 
         expect(screen.getByRole("list")).toBeInTheDocument();
         expect(screen.getAllByRole("listitem")).toHaveLength(
-            portfolioData.length,
+            artworkData.length,
         );
     });
 
-    it("selects an item on click", async () => {
+    it("selects an artwork on click", async () => {
         render(<Slider />);
 
         await userEvent.click(
             screen.getByRole("button", {
-                name: `Show ${portfolioData[2].title}`,
+                name: `Show ${artworkData[2].title}`,
             }),
         );
 
         expect(useStore.getState().activeIndex).toBe(2);
     });
 
-    it("keeps all items out of the tab order", () => {
+    it("keeps all artworks out of the tab order", () => {
         render(<Slider />);
 
         screen
@@ -53,7 +50,7 @@ describe("Slider", () => {
             );
     });
 
-    it("moves the slider when the current item changes", () => {
+    it("moves the slider when the current artwork changes", () => {
         const { container } = render(<Slider />);
         const before = getTransform(container);
 
@@ -62,7 +59,7 @@ describe("Slider", () => {
         expect(getTransform(container)).not.toBe(before);
     });
 
-    it("moves aria-current to the new item when the index changes", () => {
+    it("moves aria-current to the new artwork when the index changes", () => {
         render(<Slider />);
         const buttons = screen.getAllByRole("button");
 

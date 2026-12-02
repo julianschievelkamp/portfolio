@@ -1,6 +1,6 @@
-import type { PortfolioItem } from "data/portfolioData";
+import type { ArtworkData } from "data/artworkData";
 
-export const portfolioData: PortfolioItem[] = [
+export const artworkData: ArtworkData[] = [
     {
         alt: "Black and white street scene with a cyclist crossing a bridge.",
         aspectRatio: "3/2",

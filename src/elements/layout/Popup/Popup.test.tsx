@@ -7,15 +7,12 @@ import Popup from "./Popup";
 
 vi.mock("hooks/useArtworkSwap", () => ({ useArtworkSwap: vi.fn() }));
 vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
-vi.mock(
-    "data/portfolioData",
-    async () => await import("data/portfolioFixtures"),
-);
+vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 vi.mock("./Slider/Slider", () => ({
     default: () => <div data-testid="slider" />,
 }));
-vi.mock("./ActiveItem/ActiveItem", () => ({
-    default: () => <div data-testid="active-item" />,
+vi.mock("./ActiveArtwork/ActiveArtwork", () => ({
+    default: () => <div data-testid="active-artwork" />,
 }));
 
 describe("Popup", () => {

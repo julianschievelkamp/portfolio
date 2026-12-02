@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
 import { languageData } from "data/languageData";
-import { portfolioData } from "data/portfolioData";
+import { artworkData } from "data/artworkData";
 import Headline from "elements/components/Headline/Headline";
 import Popup from "elements/layout/Popup/Popup";
 import { useStore } from "hooks/useStore";
@@ -29,11 +29,11 @@ const Portfolio = () => {
                     {languageData.portfolio.headline}
                 </Headline>
                 <PortfolioGrid>
-                    {portfolioData.map((item, index) => (
+                    {artworkData.map((artwork, index) => (
                         <PortfolioThumbnail
-                            key={item.title}
+                            key={artwork.title}
                             index={index}
-                            item={item}
+                            artwork={artwork}
                             onSelect={handleSelect}
                         />
                     ))}

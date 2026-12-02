@@ -2,15 +2,12 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { portfolioData } from "data/portfolioFixtures";
+import { artworkData } from "data/artworkFixtures";
 import { useStore } from "hooks/useStore";
 
 import Portfolio from "./Portfolio";
 
-vi.mock(
-    "data/portfolioData",
-    async () => await import("data/portfolioFixtures"),
-);
+vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 vi.mock("elements/layout/Popup/Popup", () => ({
     default: () => <div data-testid="popup" />,
 }));
@@ -24,12 +21,12 @@ describe("Portfolio", () => {
         });
     });
 
-    it("selects the item and opens the popup on click", async () => {
+    it("selects the artwork and opens the popup on click", async () => {
         render(<Portfolio />);
 
         await userEvent.click(
             screen.getByRole("button", {
-                name: `Show ${portfolioData[2].title}`,
+                name: `Show ${artworkData[2].title}`,
             }),
         );
 

@@ -2,15 +2,12 @@ import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { portfolioData } from "data/portfolioFixtures";
+import { artworkData } from "data/artworkFixtures";
 import { useStore } from "hooks/useStore";
 
 import ClickAreas from "./ClickAreas";
 
-vi.mock(
-    "data/portfolioData",
-    async () => await import("data/portfolioFixtures"),
-);
+vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 
 // The click areas are aria-hidden and therefore only reachable via the container
 const renderAreas = () => {
@@ -31,7 +28,7 @@ describe("ClickAreas", () => {
         expect(next).toHaveAttribute("aria-hidden", "true");
     });
 
-    it("goes to the previous item when clicking the previous area", async () => {
+    it("goes to the previous artwork when clicking the previous area", async () => {
         const { previous } = renderAreas();
 
         await userEvent.click(previous);
@@ -39,7 +36,7 @@ describe("ClickAreas", () => {
         expect(useStore.getState().activeIndex).toBe(0);
     });
 
-    it("goes to the next item when clicking the next area", async () => {
+    it("goes to the next artwork when clicking the next area", async () => {
         const { next } = renderAreas();
 
         await userEvent.click(next);
@@ -52,7 +49,7 @@ describe("ClickAreas", () => {
 
         useStore.setState({ activeIndex: 0 });
         await userEvent.click(previous);
-        expect(useStore.getState().activeIndex).toBe(portfolioData.length - 1);
+        expect(useStore.getState().activeIndex).toBe(artworkData.length - 1);
 
         await userEvent.click(next);
         expect(useStore.getState().activeIndex).toBe(0);

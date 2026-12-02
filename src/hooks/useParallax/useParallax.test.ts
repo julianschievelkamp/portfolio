@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ParallaxData } from "data/portfolioData";
+import type { ParallaxData } from "data/artworkData";
 import { createParallaxRenderer } from "utils/parallaxRenderer/parallaxRenderer";
 
 import {

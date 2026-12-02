@@ -1,24 +1,24 @@
 import { memo } from "react";
 
-import type { PortfolioItem } from "data/portfolioData";
+import type { ArtworkData } from "data/artworkData";
 import Image from "elements/components/Image/Image";
 import { thumbnailSize } from "styles/variables";
 
-import { SliderItem, SliderListItem } from "./SliderThumbnail.styles";
+import { SliderButton, SliderListItem } from "./SliderThumbnail.styles";
 
 interface SliderThumbnailProps {
     index: number;
     isActive: boolean;
-    item: PortfolioItem;
+    artwork: ArtworkData;
     onSelect: (index: number) => void;
 }
 
 // memo: only old and new active thumbnails re-render (callbacks are referentially stable).
 const SliderThumbnail = memo(
-    ({ index, isActive, item, onSelect }: SliderThumbnailProps) => (
+    ({ index, isActive, artwork, onSelect }: SliderThumbnailProps) => (
         <SliderListItem>
-            <SliderItem
-                aria-label={`Show ${item.title}`}
+            <SliderButton
+                aria-label={`Show ${artwork.title}`}
                 onClick={() => onSelect(index)}
                 aria-current={isActive}
                 // The user navigates with arrow keys instead of tab
@@ -28,16 +28,16 @@ const SliderThumbnail = memo(
                 <Image
                     // Decorative: the button already carries the aria-label, the description is in the portfolio grid
                     alt=""
-                    aspectRatio={item.aspectRatio}
+                    aspectRatio={artwork.aspectRatio}
                     loading="lazy"
-                    src={item.image.src}
-                    srcSet={item.image.srcSet}
+                    src={artwork.image.src}
+                    srcSet={artwork.image.srcSet}
                     sizes={thumbnailSize}
-                    margin={item.image.thumbnailMargin}
+                    margin={artwork.image.thumbnailMargin}
                     width="100%"
                     fadeInOnLoad
                 />
-            </SliderItem>
+            </SliderButton>
         </SliderListItem>
     ),
 );

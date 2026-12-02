@@ -2,16 +2,13 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { portfolioData } from "data/portfolioFixtures";
+import { artworkData } from "data/artworkFixtures";
 
 import SliderThumbnail from "./SliderThumbnail";
 
-vi.mock(
-    "data/portfolioData",
-    async () => await import("data/portfolioFixtures"),
-);
+vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 
-const item = portfolioData[0];
+const artwork = artworkData[0];
 
 const renderThumbnail = (isActive = false) => {
     const onSelect = vi.fn();
@@ -21,7 +18,7 @@ const renderThumbnail = (isActive = false) => {
             <SliderThumbnail
                 index={3}
                 isActive={isActive}
-                item={item}
+                artwork={artwork}
                 onSelect={onSelect}
             />
         </ul>,
@@ -35,7 +32,7 @@ describe("SliderThumbnail", () => {
         renderThumbnail();
 
         const button = screen.getByRole("button", {
-            name: `Show ${item.title}`,
+            name: `Show ${artwork.title}`,
         });
         const image = button.querySelector("img");
 
@@ -50,7 +47,7 @@ describe("SliderThumbnail", () => {
         expect(onSelect).toHaveBeenCalledWith(3);
     });
 
-    it("marks the active item with aria-current", () => {
+    it("marks the active artwork with aria-current", () => {
         renderThumbnail(true);
 
         expect(screen.getByRole("button")).toHaveAttribute(

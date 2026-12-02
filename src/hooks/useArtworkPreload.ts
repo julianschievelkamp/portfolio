@@ -1,31 +1,31 @@
 import { useEffect, useState } from "react";
 
-import type { PortfolioItem } from "data/portfolioData";
+import type { ArtworkData } from "data/artworkData";
 
-// Returns the most recently fully loaded item; new images are preloaded in advance.
-export const useArtworkPreload = (activeItem?: PortfolioItem) => {
-    const [loadedItem, setLoadedItem] = useState(activeItem);
+// Returns the most recently fully loaded artwork; new images are preloaded in advance.
+export const useArtworkPreload = (activeArtwork?: ArtworkData) => {
+    const [loadedArtwork, setLoadedArtwork] = useState(activeArtwork);
 
     useEffect(() => {
-        if (!activeItem || activeItem === loadedItem) return;
+        if (!activeArtwork || activeArtwork === loadedArtwork) return;
 
         let cancelled = false;
         const preloader = new window.Image();
-        preloader.src = activeItem.image.src;
+        preloader.src = activeArtwork.image.src;
 
         preloader
             .decode()
             // Also switch on load errors so the UI does not get stuck
             .catch(() => undefined)
             .then(() => {
-                if (!cancelled) setLoadedItem(activeItem);
+                if (!cancelled) setLoadedArtwork(activeArtwork);
             });
 
         // When switching quickly, outdated loading operations are discarded
         return () => {
             cancelled = true;
         };
-    }, [activeItem, loadedItem]);
+    }, [activeArtwork, loadedArtwork]);
 
-    return loadedItem;
+    return loadedArtwork;
 };

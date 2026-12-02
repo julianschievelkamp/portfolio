@@ -2,8 +2,8 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { PortfolioItem } from "data/portfolioData";
-import { portfolioData as portfolioFixtures } from "data/portfolioFixtures";
+import type { ArtworkData } from "data/artworkData";
+import { artworkData as artworkFixtures } from "data/artworkFixtures";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 import { useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
@@ -22,14 +22,14 @@ vi.mock("elements/components/Icon/Icon", () => ({
 
 const requestPermission = vi.fn();
 
-const withParallax = portfolioFixtures.find((item) => item.parallax);
-const withVideo = portfolioFixtures.find((item) => item.video);
-const withoutParallax = portfolioFixtures.find(
-    (item) => !item.parallax && !item.video,
+const withParallax = artworkFixtures.find((artwork) => artwork.parallax);
+const withVideo = artworkFixtures.find((artwork) => artwork.video);
+const withoutParallax = artworkFixtures.find(
+    (artwork) => !artwork.parallax && !artwork.video,
 );
 
 const renderControls = (
-    item: PortfolioItem | undefined,
+    artwork: ArtworkData | undefined,
     permission: ReturnType<typeof useTiltPermission>["permission"],
 ) => {
     vi.mocked(useTiltPermission).mockReturnValue({
@@ -37,9 +37,9 @@ const renderControls = (
         requestPermission,
     });
 
-    if (!item) throw new Error("Missing fixture");
+    if (!artwork) throw new Error("Missing fixture");
 
-    return render(<Controls loadedItem={item} />);
+    return render(<Controls loadedArtwork={artwork} />);
 };
 
 describe("Controls", () => {
@@ -111,7 +111,7 @@ describe("Controls", () => {
         );
     });
 
-    it("hides depth and motion for items without parallax or video data", () => {
+    it("hides depth and motion for artworks without parallax or video data", () => {
         renderControls(withoutParallax, "required");
 
         expect(
@@ -125,7 +125,7 @@ describe("Controls", () => {
         ).toBeInTheDocument();
     });
 
-    it("falls back from motion to depth for items with parallax", () => {
+    it("falls back from motion to depth for artworks with parallax", () => {
         useStore.setState({ selectedMode: "motion" });
         renderControls(withParallax, "granted");
 
@@ -146,7 +146,7 @@ describe("Controls", () => {
     });
 
     it.each(["depth", "motion"] as const)(
-        "falls back from %s to still for items without parallax or video",
+        "falls back from %s to still for artworks without parallax or video",
         (mode) => {
             useStore.setState({ selectedMode: mode });
             renderControls(withoutParallax, "granted");
@@ -157,12 +157,12 @@ describe("Controls", () => {
         },
     );
 
-    it("restores the selected mode as soon as an item supports it again", () => {
+    it("restores the selected mode as soon as an artwork supports it again", () => {
         useStore.setState({ selectedMode: "motion" });
         const { rerender } = renderControls(withoutParallax, "granted");
 
         if (!withVideo) throw new Error("Missing fixture");
-        rerender(<Controls loadedItem={withVideo} />);
+        rerender(<Controls loadedArtwork={withVideo} />);
 
         expect(screen.getByRole("button", { name: "motion" })).toHaveAttribute(
             "aria-pressed",
@@ -181,7 +181,7 @@ describe("Controls", () => {
         expect(screen.getByLabelText(label)).toBeInTheDocument();
     });
 
-    it("renders no mute button for items without video", () => {
+    it("renders no mute button for artworks without video", () => {
         renderControls(withoutParallax, "granted");
 
         expect(screen.queryByLabelText(/mute/i)).not.toBeInTheDocument();

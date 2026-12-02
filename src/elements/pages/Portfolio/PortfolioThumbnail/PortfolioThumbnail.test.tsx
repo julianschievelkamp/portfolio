@@ -2,22 +2,23 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { portfolioData } from "data/portfolioFixtures";
+import { artworkData } from "data/artworkFixtures";
 
 import PortfolioThumbnail from "./PortfolioThumbnail";
 
-vi.mock(
-    "data/portfolioData",
-    async () => await import("data/portfolioFixtures"),
-);
+vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 
-const item = portfolioData[0];
+const artwork = artworkData[0];
 
 const renderThumbnail = (index = 2) => {
     const onSelect = vi.fn();
 
     render(
-        <PortfolioThumbnail index={index} item={item} onSelect={onSelect} />,
+        <PortfolioThumbnail
+            index={index}
+            artwork={artwork}
+            onSelect={onSelect}
+        />,
     );
 
     return { onSelect };
@@ -28,11 +29,11 @@ describe("PortfolioThumbnail", () => {
         renderThumbnail();
 
         const button = screen.getByRole("button", {
-            name: `Show ${item.title}`,
+            name: `Show ${artwork.title}`,
         });
-        const image = screen.getByRole("img", { name: item.alt });
+        const image = screen.getByRole("img", { name: artwork.alt });
         const caption = screen.getByText(
-            `${item.title}, ${item.year} – ${item.type}`,
+            `${artwork.title}, ${artwork.year} – ${artwork.type}`,
         );
 
         expect(button).not.toContainElement(image);
@@ -44,7 +45,7 @@ describe("PortfolioThumbnail", () => {
     it("loads only the first image with high fetch priority", () => {
         renderThumbnail(0);
 
-        const image = screen.getByRole("img", { name: item.alt });
+        const image = screen.getByRole("img", { name: artwork.alt });
 
         expect(image).toHaveAttribute("fetchpriority", "high");
         expect(image).toHaveAttribute("loading", "eager");
@@ -53,7 +54,7 @@ describe("PortfolioThumbnail", () => {
     it("loads images up to index 11 eagerly without high priority", () => {
         renderThumbnail(11);
 
-        const image = screen.getByRole("img", { name: item.alt });
+        const image = screen.getByRole("img", { name: artwork.alt });
 
         expect(image).not.toHaveAttribute("fetchpriority");
         expect(image).toHaveAttribute("loading", "eager");
@@ -62,7 +63,7 @@ describe("PortfolioThumbnail", () => {
     it("loads images from index 12 on lazily", () => {
         renderThumbnail(12);
 
-        expect(screen.getByRole("img", { name: item.alt })).toHaveAttribute(
+        expect(screen.getByRole("img", { name: artwork.alt })).toHaveAttribute(
             "loading",
             "lazy",
         );

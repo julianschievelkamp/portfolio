@@ -1,4 +1,4 @@
-import { portfolioData } from "data/portfolioData";
+import { artworkData } from "data/artworkData";
 import { useStore } from "hooks/useStore";
 
 import { InnerSliderContainer, SliderContainer } from "./Slider.styles";
@@ -11,12 +11,12 @@ const Slider = () => {
     return (
         <SliderContainer>
             <InnerSliderContainer $activeIndex={activeIndex} role="list">
-                {portfolioData.map((item, index) => (
+                {artworkData.map((artwork, index) => (
                     <SliderThumbnail
-                        key={item.title}
+                        key={artwork.title}
                         index={index}
                         isActive={index === activeIndex}
-                        item={item}
+                        artwork={artwork}
                         onSelect={setActiveIndex}
                     />
                 ))}

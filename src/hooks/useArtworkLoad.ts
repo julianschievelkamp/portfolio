@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { portfolioData } from "data/portfolioData";
+import { artworkData } from "data/artworkData";
 import { useArtworkNeighbors } from "hooks/useArtworkNeighbors";
 import { useArtworkPreload } from "hooks/useArtworkPreload";
 import { useStore } from "hooks/useStore";
@@ -9,36 +9,38 @@ export const useArtworkLoad = () => {
     const popupOpen = useStore((state) => state.popupOpen);
     const activeIndex = useStore((state) => state.activeIndex);
 
-    const activeItem = portfolioData[activeIndex];
-    const loadedItem = useArtworkPreload(activeItem);
+    const activeArtwork = artworkData[activeIndex];
+    const loadedArtwork = useArtworkPreload(activeArtwork);
 
     const [loadedImage, setLoadedImage] = useState<string | null>(null);
-    const [isItemRevealed, setIsItemRevealed] = useState(false);
+    const [isArtworkRevealed, setIsArtworkRevealed] = useState(false);
 
-    // The image of the displayed item is fully loaded
-    const isImageLoaded = !!loadedItem && loadedImage === loadedItem.image.src;
-    // The selected item is displayed and its image is fully loaded
-    const isItemReady = popupOpen && isImageLoaded && loadedItem === activeItem;
+    // The image of the displayed artwork is fully loaded
+    const isImageLoaded =
+        !!loadedArtwork && loadedImage === loadedArtwork.image.src;
+    // The selected artwork is displayed and its image is fully loaded
+    const isArtworkReady =
+        popupOpen && isImageLoaded && loadedArtwork === activeArtwork;
 
-    useArtworkNeighbors(activeIndex, isItemReady);
+    useArtworkNeighbors(activeIndex, isArtworkReady);
 
-    // Reset on closing so the ActiveItem fades in again the next time it opens
-    if (!popupOpen && isItemRevealed) {
-        setIsItemRevealed(false);
+    // Reset on closing so the ActiveArtwork fades in again the next time it opens
+    if (!popupOpen && isArtworkRevealed) {
+        setIsArtworkRevealed(false);
     }
 
     useEffect(() => {
-        if (!isItemReady) return;
+        if (!isArtworkReady) return;
 
         // A frame with opacity 0 must be rendered so the transition takes effect
-        const frame = requestAnimationFrame(() => setIsItemRevealed(true));
+        const frame = requestAnimationFrame(() => setIsArtworkRevealed(true));
 
         return () => cancelAnimationFrame(frame);
-    }, [isItemReady]);
+    }, [isArtworkReady]);
 
     return {
-        loadedItem,
-        isItemRevealed,
+        loadedArtwork,
+        isArtworkRevealed,
         setLoadedImage,
     };
 };

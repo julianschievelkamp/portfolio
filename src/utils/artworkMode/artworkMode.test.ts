@@ -1,21 +1,23 @@
 import { describe, expect, it } from "vitest";
 
-import type { PortfolioItem } from "data/portfolioData";
-import { portfolioData as portfolioFixtures } from "data/portfolioFixtures";
+import type { ArtworkData } from "data/artworkData";
+import { artworkData as artworkFixtures } from "data/artworkFixtures";
 
 import { getActiveMode, isModeSupported } from "./artworkMode";
 
-const getFixture = (predicate: (item: PortfolioItem) => boolean) => {
-    const item = portfolioFixtures.find(predicate);
-    if (!item) throw new Error("Missing fixture");
+const getFixture = (predicate: (artwork: ArtworkData) => boolean) => {
+    const artwork = artworkFixtures.find(predicate);
+    if (!artwork) throw new Error("Missing fixture");
 
-    return item;
+    return artwork;
 };
 
-const plain = getFixture((item) => !item.parallax && !item.video);
-const withParallax = getFixture((item) => !!item.parallax && !item.video);
-const withVideo = getFixture((item) => !item.parallax && !!item.video);
-const withBoth: PortfolioItem = { ...withParallax, video: withVideo.video };
+const plain = getFixture((artwork) => !artwork.parallax && !artwork.video);
+const withParallax = getFixture(
+    (artwork) => !!artwork.parallax && !artwork.video,
+);
+const withVideo = getFixture((artwork) => !artwork.parallax && !!artwork.video);
+const withBoth: ArtworkData = { ...withParallax, video: withVideo.video };
 
 describe("isModeSupported", () => {
     it("always supports still", () => {
@@ -34,7 +36,7 @@ describe("isModeSupported", () => {
 });
 
 describe("getActiveMode", () => {
-    it("keeps the selected mode if the item supports it", () => {
+    it("keeps the selected mode if the artwork supports it", () => {
         expect(getActiveMode(withBoth, "motion", true)).toBe("motion");
         expect(getActiveMode(withParallax, "depth", true)).toBe("depth");
     });
@@ -51,7 +53,7 @@ describe("getActiveMode", () => {
         expect(getActiveMode(withParallax, "motion", false)).toBe("still");
     });
 
-    it("falls back to still for items without parallax or video", () => {
+    it("falls back to still for artworks without parallax or video", () => {
         expect(getActiveMode(plain, "motion", true)).toBe("still");
         expect(getActiveMode(plain, "depth", true)).toBe("still");
     });

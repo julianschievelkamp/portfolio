@@ -5,7 +5,7 @@ import { useArtworkSwap } from "hooks/useArtworkSwap";
 import { usePopupOverlay } from "hooks/usePopupOverlay";
 import { useStore } from "hooks/useStore";
 
-import ActiveItem from "./ActiveItem/ActiveItem";
+import ActiveArtwork from "./ActiveArtwork/ActiveArtwork";
 import {
     Background,
     CloseArea,
@@ -57,7 +57,7 @@ const Popup = () => {
                     <Icon name="close" size="2rem" />
                 </CloseButton>
 
-                <ActiveItem />
+                <ActiveArtwork />
 
                 {hasBeenOpened && <Slider />}
             </StyledPopup>

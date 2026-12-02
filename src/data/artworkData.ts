@@ -100,7 +100,7 @@ import XVIIThumbnail from "assets/artworks/xvii/xvii_thumbnail.jpg";
 
 export type ParallaxSource =
     | {
-          // Depth map for the regular image of the item
+          // Depth map for the regular image of the artwork
           kind: "single";
           depthMap: string;
       }
@@ -131,7 +131,7 @@ export type ImageData = {
     thumbnailMargin?: string;
 };
 
-export type PortfolioItem = {
+export type ArtworkData = {
     alt: string;
     aspectRatio: string;
     parallax?: ParallaxData;
@@ -142,7 +142,7 @@ export type PortfolioItem = {
     year: string;
 };
 
-export const portfolioData: PortfolioItem[] = [
+export const artworkData: ArtworkData[] = [
     {
         alt: "Person in red-and-white patterned robes and a golden sunburst headdress, holding branches among white blossoms.",
         aspectRatio: "1/1",

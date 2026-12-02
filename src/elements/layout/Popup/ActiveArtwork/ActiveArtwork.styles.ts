@@ -21,7 +21,7 @@ const variables = css`
     --border-total: calc(var(--border-width) * 2);
 `;
 
-export const StyledActiveItem = styled.div`
+export const StyledActiveArtwork = styled.div`
     ${variables}
 
     position: relative;
@@ -44,14 +44,14 @@ export const StyledActiveItem = styled.div`
     }
 `;
 
-export const Figure = styled.figure<{ $isItemRevealed: boolean }>`
+export const Figure = styled.figure<{ $isArtworkRevealed: boolean }>`
     position: relative;
     z-index: 99;
     margin: 0;
 
-    opacity: ${({ $isItemRevealed }) => ($isItemRevealed ? 1 : 0)};
-    visibility: ${({ $isItemRevealed }) =>
-        $isItemRevealed ? "visible" : "hidden"};
+    opacity: ${({ $isArtworkRevealed }) => ($isArtworkRevealed ? 1 : 0)};
+    visibility: ${({ $isArtworkRevealed }) =>
+        $isArtworkRevealed ? "visible" : "hidden"};
     transition:
         opacity ${transition.default},
         visibility ${transition.default};

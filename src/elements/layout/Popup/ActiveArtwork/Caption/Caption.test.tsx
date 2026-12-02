@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { portfolioData } from "data/portfolioFixtures";
+import { artworkData } from "data/artworkFixtures";
 
 import Caption from "./Caption";
 
-const [photo] = portfolioData;
+const [photo] = artworkData;
 
-const renderCaption = () => render(<Caption loadedItem={photo} />);
+const renderCaption = () => render(<Caption loadedArtwork={photo} />);
 
 describe("Caption", () => {
     it("renders title and year", () => {
@@ -18,7 +18,7 @@ describe("Caption", () => {
         ).toBeInTheDocument();
     });
 
-    it("renders the type of the item", () => {
+    it("renders the type of the artwork", () => {
         renderCaption();
 
         expect(screen.getByText(photo.type)).toBeInTheDocument();

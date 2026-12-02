@@ -13,7 +13,7 @@ export const SliderListItem = styled.li`
     }
 `;
 
-export const SliderItem = styled(Button)<{ $isActive: boolean }>`
+export const SliderButton = styled(Button)<{ $isActive: boolean }>`
     width: 100%;
     height: 100%;
     overflow: clip;

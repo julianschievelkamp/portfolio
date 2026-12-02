@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { ParallaxData } from "data/portfolioData";
+import type { ParallaxData } from "data/artworkData";
 import {
     createParallaxRenderer,
     type ParallaxLayer,

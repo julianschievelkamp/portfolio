@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { ParallaxData } from "data/portfolioData";
+import type { ParallaxData } from "data/artworkData";
 import { useParallax } from "hooks/useParallax/useParallax";
 
 import Parallax from "./Parallax";

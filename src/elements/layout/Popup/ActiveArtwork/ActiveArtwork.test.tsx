@@ -8,24 +8,21 @@ import {
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { portfolioData } from "data/portfolioFixtures";
+import { artworkData } from "data/artworkFixtures";
 import { useStore } from "hooks/useStore";
 
-import ActiveItem from "./ActiveItem";
+import ActiveArtwork from "./ActiveArtwork";
 
-vi.mock(
-    "data/portfolioData",
-    async () => await import("data/portfolioFixtures"),
-);
+vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => true }));
 
-const [photo, video] = portfolioData;
+const [photo, video] = artworkData;
 
 const getVideo = () => screen.queryByLabelText(video.title) as HTMLVideoElement;
 const getInnerWrapper = (container: HTMLElement) =>
     container.firstElementChild?.firstElementChild as HTMLElement;
 
-describe("ActiveItem", () => {
+describe("ActiveArtwork", () => {
     beforeEach(() => {
         useStore.setState({
             activeIndex: 1,
@@ -59,8 +56,8 @@ describe("ActiveItem", () => {
         );
     });
 
-    it("renders the image of the active item with its title as alt text", () => {
-        render(<ActiveItem />);
+    it("renders the image of the active artwork with its title as alt text", () => {
+        render(<ActiveArtwork />);
 
         expect(screen.getByAltText(video.alt)).toHaveAttribute(
             "src",
@@ -68,8 +65,8 @@ describe("ActiveItem", () => {
         );
     });
 
-    it("renders the video of an item with video", () => {
-        render(<ActiveItem />);
+    it("renders the video of an artwork with video", () => {
+        render(<ActiveArtwork />);
 
         expect(getVideo()).toBeInTheDocument();
         expect(getVideo().querySelector("source")).toHaveAttribute(
@@ -78,9 +75,9 @@ describe("ActiveItem", () => {
         );
     });
 
-    it("renders no video for an item without video", () => {
+    it("renders no video for an artwork without video", () => {
         useStore.setState({ activeIndex: 0 });
-        render(<ActiveItem />);
+        render(<ActiveArtwork />);
 
         expect(screen.getByAltText(photo.alt)).toBeInTheDocument();
         expect(screen.queryByLabelText(video.title)).not.toBeInTheDocument();
@@ -88,7 +85,7 @@ describe("ActiveItem", () => {
 
     it("keeps the previous image until the new one is preloaded", async () => {
         useStore.setState({ activeIndex: 0 });
-        render(<ActiveItem />);
+        render(<ActiveArtwork />);
 
         act(() => useStore.setState({ activeIndex: 1 }));
 
@@ -104,81 +101,91 @@ describe("ActiveItem", () => {
         expect(getVideo()).toBeInTheDocument();
     });
 
-    it("renders the depth effect only for items with parallax data", () => {
+    it("renders the depth effect only for artworks with parallax data", () => {
         useStore.setState({ activeIndex: 2 });
-        const { container, rerender } = render(<ActiveItem />);
+        const { container, rerender } = render(<ActiveArtwork />);
 
         expect(container.querySelector("canvas")).toBeInTheDocument();
 
         useStore.setState({ activeIndex: 0 });
-        rerender(<ActiveItem />);
+        rerender(<ActiveArtwork />);
 
         return waitFor(() =>
             expect(container.querySelector("canvas")).not.toBeInTheDocument(),
         );
     });
 
-    it("renders nothing while no item is selected", () => {
+    it("renders nothing while no artwork is selected", () => {
         useStore.setState({ activeIndex: -1 });
-        const { container } = render(<ActiveItem />);
+        const { container } = render(<ActiveArtwork />);
 
         expect(container).toBeEmptyDOMElement();
     });
 
     it("is invisible until the selected image has loaded", async () => {
-        const { container } = render(<ActiveItem />);
-        const activeItem = getInnerWrapper(container);
-        expect(activeItem).toHaveStyle({ opacity: "0" });
-        expect(activeItem).not.toBeVisible();
+        const { container } = render(<ActiveArtwork />);
+        const activeArtwork = getInnerWrapper(container);
+        expect(activeArtwork).toHaveStyle({ opacity: "0" });
+        expect(activeArtwork).not.toBeVisible();
 
         fireEvent.load(screen.getByAltText(video.alt));
 
-        await waitFor(() => expect(activeItem).toHaveStyle({ opacity: "1" }));
-        expect(activeItem).toBeVisible();
+        await waitFor(() =>
+            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
+        );
+        expect(activeArtwork).toBeVisible();
     });
 
     it("fades in even if the image fails to load", async () => {
-        const { container } = render(<ActiveItem />);
-        const activeItem = getInnerWrapper(container);
+        const { container } = render(<ActiveArtwork />);
+        const activeArtwork = getInnerWrapper(container);
 
         fireEvent.error(screen.getByAltText(video.alt));
 
-        await waitFor(() => expect(activeItem).toHaveStyle({ opacity: "1" }));
-        expect(activeItem).toBeVisible();
+        await waitFor(() =>
+            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
+        );
+        expect(activeArtwork).toBeVisible();
     });
 
     it("fades in again every time the popup is opened", async () => {
-        const { container } = render(<ActiveItem />);
-        const activeItem = getInnerWrapper(container);
+        const { container } = render(<ActiveArtwork />);
+        const activeArtwork = getInnerWrapper(container);
         fireEvent.load(screen.getByAltText(video.alt));
-        await waitFor(() => expect(activeItem).toHaveStyle({ opacity: "1" }));
+        await waitFor(() =>
+            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
+        );
 
         act(() => useStore.setState({ popupOpen: false }));
-        expect(activeItem).toHaveStyle({ opacity: "0" });
-        expect(activeItem).not.toBeVisible();
+        expect(activeArtwork).toHaveStyle({ opacity: "0" });
+        expect(activeArtwork).not.toBeVisible();
 
         // The image is already loaded, so there is no further load event
         act(() => useStore.setState({ popupOpen: true }));
-        expect(activeItem).toHaveStyle({ opacity: "0" });
-        expect(activeItem).not.toBeVisible();
-        await waitFor(() => expect(activeItem).toHaveStyle({ opacity: "1" }));
-        expect(activeItem).toBeVisible();
+        expect(activeArtwork).toHaveStyle({ opacity: "0" });
+        expect(activeArtwork).not.toBeVisible();
+        await waitFor(() =>
+            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
+        );
+        expect(activeArtwork).toBeVisible();
     });
 
-    it("stays visible while navigating between items", async () => {
-        const { container } = render(<ActiveItem />);
-        const activeItem = getInnerWrapper(container);
+    it("stays visible while navigating between artworks", async () => {
+        const { container } = render(<ActiveArtwork />);
+        const activeArtwork = getInnerWrapper(container);
         fireEvent.load(screen.getByAltText(video.alt));
-        await waitFor(() => expect(activeItem).toHaveStyle({ opacity: "1" }));
+        await waitFor(() =>
+            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
+        );
 
         act(() => useStore.setState({ activeIndex: 2 }));
 
-        expect(activeItem).toHaveStyle({ opacity: "1" });
+        expect(activeArtwork).toHaveStyle({ opacity: "1" });
         expect(screen.getByAltText(video.alt)).toBeInTheDocument();
     });
 
     it("starts the video automatically in motion mode and pauses it in another mode", async () => {
-        render(<ActiveItem />);
+        render(<ActiveArtwork />);
         fireEvent.load(screen.getByAltText(video.alt));
         expect(getVideo()).toHaveStyle({ opacity: "0" });
 
@@ -194,7 +201,7 @@ describe("ActiveItem", () => {
     });
 
     it("pauses the video when the popup is closed", async () => {
-        render(<ActiveItem />);
+        render(<ActiveArtwork />);
         fireEvent.load(screen.getByAltText(video.alt));
         await userEvent.click(
             await screen.findByRole("button", { name: "motion" }),

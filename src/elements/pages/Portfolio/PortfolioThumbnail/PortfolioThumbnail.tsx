@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import type { PortfolioItem } from "data/portfolioData";
+import type { ArtworkData } from "data/artworkData";
 import Image from "elements/components/Image/Image";
 import { thumbnailSize } from "styles/variables";
 
@@ -12,33 +12,33 @@ import {
 
 interface PortfolioThumbnailProps {
     index: number;
-    item: PortfolioItem;
+    artwork: ArtworkData;
     onSelect: (index: number) => void;
 }
 
-// memo: no re-render as long as item, index and onSelect stay the same.
+// memo: no re-render as long as artwork, index and onSelect stay the same.
 const PortfolioThumbnail = memo(
-    ({ index, item, onSelect }: PortfolioThumbnailProps) => (
+    ({ index, artwork, onSelect }: PortfolioThumbnailProps) => (
         <PortfolioFigure>
             <PortfolioButton
-                aria-label={`Show ${item.title}`}
+                aria-label={`Show ${artwork.title}`}
                 onClick={() => onSelect(index)}
             />
 
             <Image
-                alt={item.alt}
-                aspectRatio={item.aspectRatio}
+                alt={artwork.alt}
+                aspectRatio={artwork.aspectRatio}
                 fadeInOnLoad
                 fetchPriority={index === 0 ? "high" : undefined}
                 loading={index < 12 ? "eager" : "lazy"}
-                margin={item.image.thumbnailMargin}
+                margin={artwork.image.thumbnailMargin}
                 sizes={thumbnailSize}
-                src={item.image.src}
-                srcSet={item.image.srcSet}
+                src={artwork.image.src}
+                srcSet={artwork.image.srcSet}
                 width="100%"
             />
 
-            <PortfolioCaption>{`${item.title}, ${item.year} – ${item.type}`}</PortfolioCaption>
+            <PortfolioCaption>{`${artwork.title}, ${artwork.year} – ${artwork.type}`}</PortfolioCaption>
         </PortfolioFigure>
     ),
 );

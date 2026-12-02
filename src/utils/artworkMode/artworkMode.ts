@@ -1,19 +1,19 @@
-import type { PortfolioItem } from "data/portfolioData";
+import type { ArtworkData } from "data/artworkData";
 import { type ArtworkMode, artworkModes } from "hooks/useStore";
 
 // Depth needs parallax data and motion needs a video, still always works
-export const isModeSupported = (item: PortfolioItem, mode: ArtworkMode) =>
-    (mode !== "depth" || !!item.parallax) &&
-    (mode !== "motion" || !!item.video);
+export const isModeSupported = (artwork: ArtworkData, mode: ArtworkMode) =>
+    (mode !== "depth" || !!artwork.parallax) &&
+    (mode !== "motion" || !!artwork.video);
 
 /**
- * Returns the selected mode if the item supports it, otherwise the next lower supported mode.
+ * Returns the selected mode if the artwork supports it, otherwise the next lower supported mode.
  * Depth is skipped as a fallback only while the tilt permission has not been requested yet
  * (iOS can only ask within a click). Once granted or denied, depth works as a fallback.
  * Still always works.
  */
 export const getActiveMode = (
-    item: PortfolioItem,
+    artwork: ArtworkData,
     selectedMode: ArtworkMode,
     canAutoSelectDepth: boolean,
 ): ArtworkMode => {
@@ -24,7 +24,7 @@ export const getActiveMode = (
     return (
         candidates.find(
             (mode) =>
-                isModeSupported(item, mode) &&
+                isModeSupported(artwork, mode) &&
                 (mode !== "depth" ||
                     mode === selectedMode ||
                     canAutoSelectDepth),

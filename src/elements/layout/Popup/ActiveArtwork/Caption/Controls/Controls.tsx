@@ -3,19 +3,19 @@ import Text from "elements/components/Text/Text";
 
 import { ModeButton, MuteButton, StyledControls } from "./Controls.styles";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
-import { useActiveMode } from "hooks/useActiveMode";
+import { useArtworkMode } from "hooks/useArtworkMode";
 import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
 import { isModeSupported } from "utils/artworkMode/artworkMode";
-import { PortfolioItem } from "data/portfolioData";
+import { ArtworkData } from "data/artworkData";
 
 interface ControlsProps {
-    loadedItem: PortfolioItem;
+    loadedArtwork: ArtworkData;
 }
 
-const Controls = ({ loadedItem }: ControlsProps) => {
-    const activeMode = useActiveMode(loadedItem);
+const Controls = ({ loadedArtwork }: ControlsProps) => {
+    const activeMode = useArtworkMode(loadedArtwork);
     const setSelectedMode = useStore((state) => state.setSelectedMode);
     const isMuted = useStore((state) => state.isMuted);
     const setIsMuted = useStore((state) => state.setIsMuted);
@@ -42,7 +42,7 @@ const Controls = ({ loadedItem }: ControlsProps) => {
             {artworkModes.map((mode) => {
                 const isActive = activeMode === mode;
 
-                if (!isModeSupported(loadedItem, mode)) return null;
+                if (!isModeSupported(loadedArtwork, mode)) return null;
 
                 return (
                     <ModeButton
@@ -64,7 +64,7 @@ const Controls = ({ loadedItem }: ControlsProps) => {
 
             {activeMode === "motion" && (
                 <MuteButton
-                    aria-label={`${isMuted ? "Unmute" : "Mute"} ${loadedItem.title}`}
+                    aria-label={`${isMuted ? "Unmute" : "Mute"} ${loadedArtwork.title}`}
                     onClick={toggleMute}
                 >
                     <Icon
