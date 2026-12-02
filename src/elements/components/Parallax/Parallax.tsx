@@ -1,5 +1,5 @@
 import type { ParallaxData } from "data/artworkData";
-import { useParallax } from "hooks/useParallax/useParallax";
+import { useParallaxEffect } from "hooks/useParallaxEffect/useParallaxEffect";
 
 import { Canvas } from "./Parallax.styles";
 
@@ -10,7 +10,7 @@ interface ParallaxProps {
 }
 
 const Parallax = ({ image, isActive, parallax }: ParallaxProps) => {
-    const { canvasRef, isReady } = useParallax(image, parallax, isActive);
+    const { canvasRef, isReady } = useParallaxEffect(image, parallax, isActive);
 
     return <Canvas ref={canvasRef} aria-hidden="true" $isVisible={isReady} />;
 };

@@ -7,8 +7,8 @@ import { createParallaxRenderer } from "utils/parallaxRenderer/parallaxRenderer"
 import {
     getCanvasPixelRatio,
     getPointerTilt,
-    useParallax,
-} from "./useParallax";
+    useParallaxEffect,
+} from "./useParallaxEffect";
 
 vi.mock("utils/parallaxRenderer/parallaxRenderer", () => ({
     createParallaxRenderer: vi.fn(),
@@ -65,7 +65,7 @@ const mount = (
 ) => {
     const hook = renderHook(
         ({ active }: { active: boolean }) =>
-            useParallax(image, parallax, active),
+            useParallaxEffect(image, parallax, active),
         { initialProps: { active: isActive } },
     );
     const canvas = document.createElement("canvas");
@@ -81,7 +81,7 @@ const mount = (
     };
 };
 
-describe("useParallax", () => {
+describe("useParallaxEffect", () => {
     beforeEach(() => {
         vi.mocked(createParallaxRenderer).mockReturnValue(renderer);
         vi.stubGlobal("WebGLRenderingContext", class {});

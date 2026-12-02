@@ -2,18 +2,21 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { ParallaxData } from "data/artworkData";
-import { useParallax } from "hooks/useParallax/useParallax";
+import { useParallaxEffect } from "hooks/useParallaxEffect/useParallaxEffect";
 
 import Parallax from "./Parallax";
 
-vi.mock("hooks/useParallax/useParallax", () => ({
-    useParallax: vi.fn(),
+vi.mock("hooks/useParallaxEffect/useParallaxEffect", () => ({
+    useParallaxEffect: vi.fn(),
 }));
 
 const parallax: ParallaxData = { kind: "single", depthMap: "/depth.png" };
 
 const renderParallax = (isReady: boolean) => {
-    vi.mocked(useParallax).mockReturnValue({ canvasRef: vi.fn(), isReady });
+    vi.mocked(useParallaxEffect).mockReturnValue({
+        canvasRef: vi.fn(),
+        isReady,
+    });
 
     return render(<Parallax image="/image.jpg" isActive parallax={parallax} />);
 };
@@ -37,6 +40,10 @@ describe("Parallax", () => {
     it("passes image, parallax data and activity to the hook", () => {
         renderParallax(true);
 
-        expect(useParallax).toHaveBeenCalledWith("/image.jpg", parallax, true);
+        expect(useParallaxEffect).toHaveBeenCalledWith(
+            "/image.jpg",
+            parallax,
+            true,
+        );
     });
 });
