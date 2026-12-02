@@ -36,12 +36,6 @@ export const StyledActiveArtwork = styled.div`
         width: auto;
         padding: 1rem;
     }
-
-    @media ${queries.md} {
-        @media ${queries.portrait} {
-            padding: 1rem 8rem var(--space-slider) 8rem;
-        }
-    }
 `;
 
 export const Figure = styled.figure<{ $isArtworkRevealed: boolean }>`

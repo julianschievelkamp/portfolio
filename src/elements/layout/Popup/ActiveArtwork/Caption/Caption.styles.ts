@@ -1,7 +1,7 @@
 import { styled } from "styled-components";
 
 import Text from "elements/components/Text/Text";
-import { queries } from "styles/variables";
+import { colors, queries } from "styles/variables";
 
 export const StyledCaption = styled.figcaption`
     position: absolute;
@@ -12,7 +12,6 @@ export const StyledCaption = styled.figcaption`
 
     @media ${queries.portrait} {
         left: 0;
-        right: 0;
         // no transform in order to make fixed children work
         transform: none;
         display: flex;
@@ -21,13 +20,18 @@ export const StyledCaption = styled.figcaption`
 `;
 
 export const InfoWrapper = styled.div`
-    padding-left: 1rem;
+    border-top: 1px solid ${colors.tertiary};
+    padding-top: 0.5rem;
+    margin-left: 1rem;
 
     @media ${queries.portrait} {
+        border-top: none;
+        padding-top: 0;
+        margin-left: 0;
+
         position: fixed;
-        top: 1rem;
         left: 1rem;
-        padding-left: 0;
+        top: 1rem;
     }
 `;
 

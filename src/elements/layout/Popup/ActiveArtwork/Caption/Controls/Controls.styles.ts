@@ -7,27 +7,33 @@ import { colors, queries } from "styles/variables";
 export const StyledControls = styled.div`
     position: relative;
     display: flex;
-    padding-left: 0.5rem;
+    flex-direction: column;
+    margin: 0.5rem;
+    width: fit-content;
 
     @media ${queries.portrait} {
-        padding-left: 0;
-        margin-top: 0.5rem;
+        flex-direction: row;
     }
 `;
 
 export const ModeButton = styled(Button)`
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem;
+    padding: 0 0.5rem;
+    height: 2rem;
 
-    &:not(:first-child)::before {
-        content: "";
-        width: 1px;
-        height: 1rem;
-        background-color: ${colors.secondary};
-        transform: rotate(15deg);
-        position: absolute;
-        left: 0;
+    @media ${queries.portrait} {
+        height: 2.5rem;
+
+        &:not(:first-child)::before {
+            content: "";
+            width: 1px;
+            height: 1.25rem;
+            background-color: ${colors.tertiary};
+            transform: rotate(15deg);
+            position: absolute;
+            left: 0;
+        }
     }
 `;
 
@@ -50,9 +56,14 @@ export const ModeLabel = styled(Text)<{ $label: string }>`
 export const MuteButton = styled(Button)`
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem;
+    padding: 0 0.5rem;
 
     position: absolute;
     left: calc(100% - 0.5rem);
-    height: 100%;
+    bottom: 0;
+    height: 2rem;
+
+    @media ${queries.portrait} {
+        height: 2.5rem;
+    }
 `;

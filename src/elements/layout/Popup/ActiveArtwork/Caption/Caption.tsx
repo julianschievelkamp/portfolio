@@ -12,20 +12,16 @@ interface CaptionProps {
 const Caption = ({ loadedArtwork }: CaptionProps) => {
     return (
         <StyledCaption>
+            <Controls loadedArtwork={loadedArtwork} />
+
             <InfoWrapper>
-                <Title whiteSpace="nowrap">
+                <Title>
                     {loadedArtwork.title}, {loadedArtwork.year}
                 </Title>
-                <Text
-                    color={colors.secondary}
-                    fontSize="0.875rem"
-                    whiteSpace="nowrap"
-                >
+                <Text color={colors.secondary} fontSize="0.875rem">
                     {loadedArtwork.type}
                 </Text>
             </InfoWrapper>
-
-            <Controls loadedArtwork={loadedArtwork} />
         </StyledCaption>
     );
 };
