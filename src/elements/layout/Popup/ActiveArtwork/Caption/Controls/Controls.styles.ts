@@ -1,6 +1,7 @@
 import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
+import Text from "elements/components/Text/Text";
 import { colors, queries } from "styles/variables";
 
 export const StyledControls = styled.div`
@@ -27,6 +28,22 @@ export const ModeButton = styled(Button)`
         transform: rotate(15deg);
         position: absolute;
         left: 0;
+    }
+`;
+
+// Reserves the width of the bold label so the button doesn't shift when it becomes active
+export const ModeLabel = styled(Text)<{ $label: string }>`
+    display: inline-flex;
+    flex-direction: column;
+
+    &::after {
+        content: "${({ $label }) => $label}";
+        font-weight: bold;
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        user-select: none;
+        pointer-events: none;
     }
 `;
 

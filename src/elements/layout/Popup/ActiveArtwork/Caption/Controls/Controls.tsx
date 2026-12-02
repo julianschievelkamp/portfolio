@@ -1,7 +1,10 @@
 import Icon from "elements/components/Icon/Icon";
-import Text from "elements/components/Text/Text";
-
-import { ModeButton, MuteButton, StyledControls } from "./Controls.styles";
+import {
+    ModeButton,
+    ModeLabel,
+    MuteButton,
+    StyledControls,
+} from "./Controls.styles";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 import { useArtworkMode } from "hooks/useArtworkMode";
 import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
@@ -56,12 +59,13 @@ const Controls = ({ loadedArtwork }: ControlsProps) => {
                             padding="0 0.25rem 0 0"
                             size="1rem"
                         />
-                        <Text
+                        <ModeLabel
+                            $label={mode}
                             bold={isActive}
                             color={isActive ? "black" : colors.secondary}
                         >
                             {mode}
-                        </Text>
+                        </ModeLabel>
                     </ModeButton>
                 );
             })}

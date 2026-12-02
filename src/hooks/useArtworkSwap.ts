@@ -23,7 +23,6 @@ export const useArtworkSwap = (
     const popupOpen = useStore((state) => state.popupOpen);
 
     useEffect(() => {
-        // Listeners only exist while the popup is open
         if (!popupOpen) return;
 
         // Touch coordinates are only read in event handlers and need no rendering
@@ -64,10 +63,17 @@ export const useArtworkSwap = (
             }
         };
 
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        // Keys follow the swipe axis: vertical in mobile landscape, horizontal otherwise
+        const prevKey = isMobileLandscape ? "ArrowUp" : "ArrowLeft";
+        const nextKey = isMobileLandscape ? "ArrowDown" : "ArrowRight";
 
-            showRelative(e.key === "ArrowLeft" ? -1 : 1);
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key !== prevKey && e.key !== nextKey) return;
+
+            // Prevent the browser from scrolling with the arrow keys
+            e.preventDefault();
+
+            showRelative(e.key === prevKey ? -1 : 1);
 
             // Always focus the dialog after an image change via keyboard
             popupRef.current?.focus({ preventScroll: true });
