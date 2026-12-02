@@ -1,10 +1,10 @@
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import Headline from "elements/components/Headline/Headline";
 import Image from "elements/components/Image/Image";
 
 import { BadgesWrapper, StyledLink } from "./Badges.styles";
 
-const { headline, items } = languageData.about.badges;
+const { headline, items } = contentData.about.badges;
 
 const Badges = () => (
     <section>

@@ -8,8 +8,8 @@ import Sidebar from "./Sidebar";
 
 // Mobile layout so useAbsoluteOverlay is active and no window.matchMedia is needed
 vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
-vi.mock("data/languageData", () => ({
-    languageData: {
+vi.mock("data/contentData", () => ({
+    contentData: {
         title: "Site Title",
         sidebar: {
             intro: "Intro text",

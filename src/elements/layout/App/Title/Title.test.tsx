@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import Title from "./Title";
 
-vi.mock("data/languageData", () => ({
-    languageData: { title: "Site Title" },
+vi.mock("data/contentData", () => ({
+    contentData: { title: "Site Title" },
 }));
 
 describe("Title", () => {

@@ -1,4 +1,4 @@
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import Image from "elements/components/Image/Image";
 import Link from "elements/components/Link/Link";
 import Text from "elements/components/Text/Text";
@@ -6,7 +6,7 @@ import { colors } from "styles/variables";
 
 import { ImageLink, ImageWrapper, StyledSocial } from "./Social.styles";
 
-const { image, link, name, profile } = languageData.about.artist.social;
+const { image, link, name, profile } = contentData.about.artist.social;
 
 const Social = () => (
     <StyledSocial>

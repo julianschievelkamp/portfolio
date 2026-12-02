@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import { artworkData } from "data/artworkData";
 import Headline from "elements/components/Headline/Headline";
 import Popup from "elements/layout/Popup/Popup";
@@ -26,7 +26,7 @@ const Portfolio = () => {
         <>
             <PortfolioSection>
                 <Headline type="h2" visuallyHidden>
-                    {languageData.portfolio.headline}
+                    {contentData.portfolio.headline}
                 </Headline>
                 <PortfolioGrid>
                     {artworkData.map((artwork, index) => (

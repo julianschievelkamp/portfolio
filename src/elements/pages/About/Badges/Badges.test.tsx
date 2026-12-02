@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 
 import Badges from "./Badges";
 
-vi.mock("data/languageData", async () => {
+vi.mock("data/contentData", async () => {
     return {
-        languageData: {
+        contentData: {
             about: {
                 badges: {
                     headline: "FIRST PRIZE",
@@ -46,7 +46,7 @@ describe("Badges", () => {
     it("links every badge image with its alt text in a new tab", () => {
         render(<Badges />);
 
-        Object.values(languageData.about.badges.items).forEach((badge) => {
+        Object.values(contentData.about.badges.items).forEach((badge) => {
             const link = screen.getByRole("link", { name: badge.alt });
 
             expect(link).toHaveAttribute("href", badge.link);

@@ -1,6 +1,6 @@
 import { usePageContext } from "vike-react/usePageContext";
 
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import { siteName, siteUrl } from "data/siteData";
 import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
 import {
@@ -13,7 +13,7 @@ export const Head = () => {
     const canonicalUrl = `${siteUrl}${ensureTrailingSlash(urlPathname)}`;
     const structuredData = getStructuredData(
         urlPathname,
-        languageData.about.artist.image.src,
+        contentData.about.artist.image.src,
     );
 
     return (

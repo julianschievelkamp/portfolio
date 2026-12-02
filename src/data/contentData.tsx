@@ -5,7 +5,7 @@ import Profile from "assets/img/profile.jpg";
 import SelfPortrait from "assets/img/self_portrait.jpg";
 import Link from "elements/components/Link/Link";
 
-export const languageData = {
+export const contentData = {
     title: (
         <>
             Julian

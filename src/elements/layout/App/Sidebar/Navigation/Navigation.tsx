@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import { links, type Page, pages } from "data/navigationData";
 import Text from "elements/components/Text/Text";
 import { useStore } from "hooks/useStore";
@@ -29,7 +29,7 @@ const Navigation = ({ page }: NavigationProps) => {
                 margin="0 0 0.5rem 0"
                 toUpperCase
             >
-                {languageData.sidebar.work}
+                {contentData.sidebar.work}
             </Text>
             <NavList aria-labelledby="navigation-work" role="list">
                 {Object.values(pages).map(({ name, path }) => {
@@ -63,7 +63,7 @@ const Navigation = ({ page }: NavigationProps) => {
                 margin="0.5rem 0"
                 toUpperCase
             >
-                {languageData.sidebar.links}
+                {contentData.sidebar.links}
             </Text>
             <NavList aria-labelledby="navigation-links" role="list">
                 {Object.values(links).map(({ name, path }) => (

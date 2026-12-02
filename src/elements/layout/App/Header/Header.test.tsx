@@ -6,8 +6,8 @@ import { useStore } from "hooks/useStore";
 
 import Header from "./Header";
 
-vi.mock("data/languageData", () => ({
-    languageData: { title: "Site Title" },
+vi.mock("data/contentData", () => ({
+    contentData: { title: "Site Title" },
 }));
 // The icon is replaced so the chosen icon name can be verified
 vi.mock("elements/components/Icon/Icon", () => ({

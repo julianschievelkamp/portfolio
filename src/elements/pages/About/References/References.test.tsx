@@ -3,12 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 
 import References from "./References";
 
-vi.mock("data/languageData", async () => {
+vi.mock("data/contentData", async () => {
     // JSX inside a hoisted mock needs the runtime imported inside the factory
     const { Fragment, createElement } = await import("react");
 
     return {
-        languageData: {
+        contentData: {
             about: {
                 references: {
                     headline: "REFERENCES",

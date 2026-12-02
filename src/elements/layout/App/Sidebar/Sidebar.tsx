@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import type { Page } from "data/navigationData";
 import Text from "elements/components/Text/Text";
 import Navigation from "elements/layout/App/Sidebar/Navigation/Navigation";
@@ -51,7 +51,7 @@ const Sidebar = ({ page }: SidebarProps) => {
                 <ScrollContainer {...{ [SCROLL_ALLOWED_ATTRIBUTE]: "" }}>
                     <div>
                         <Text color={colors.secondary} fontSize="0.875rem">
-                            {languageData.sidebar.intro}
+                            {contentData.sidebar.intro}
                         </Text>
 
                         <Navigation page={page} />
@@ -59,7 +59,7 @@ const Sidebar = ({ page }: SidebarProps) => {
 
                     <footer>
                         <Text color={colors.secondary} fontSize="0.875rem">
-                            {languageData.sidebar.footer}
+                            {contentData.sidebar.footer}
                         </Text>
                     </footer>
                 </ScrollContainer>

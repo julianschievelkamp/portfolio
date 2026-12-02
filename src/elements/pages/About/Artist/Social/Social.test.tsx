@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import Social from "./Social";
 
-vi.mock("data/languageData", () => ({
-    languageData: {
+vi.mock("data/contentData", () => ({
+    contentData: {
         about: {
             artist: {
                 social: {

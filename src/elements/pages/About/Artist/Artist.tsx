@@ -1,4 +1,4 @@
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import Headline from "elements/components/Headline/Headline";
 import Image from "elements/components/Image/Image";
 import Text from "elements/components/Text/Text";
@@ -11,7 +11,7 @@ import {
 } from "./Artist.styles";
 import Social from "./Social/Social";
 
-const { headline, image, text } = languageData.about.artist;
+const { headline, image, text } = contentData.about.artist;
 
 const Artist = () => (
     <section>

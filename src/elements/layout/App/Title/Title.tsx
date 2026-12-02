@@ -1,4 +1,4 @@
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import Link from "elements/components/Link/Link";
 
 import { StyledTitle } from "./Title.styles";
@@ -11,7 +11,7 @@ interface TitleProps {
 const Title = ({ className, onClick }: TitleProps) => (
     <StyledTitle className={className}>
         <Link href="/" underline={false} onClick={onClick}>
-            {languageData.title}
+            {contentData.title}
         </Link>
     </StyledTitle>
 );

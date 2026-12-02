@@ -1,13 +1,13 @@
 import { Fragment } from "react";
 
-import { languageData } from "data/languageData";
+import { contentData } from "data/contentData";
 import Headline from "elements/components/Headline/Headline";
 import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
 
 import { ListWrapper, ReferencesWrapper } from "./References.styles";
 
-const { headline, sections } = languageData.about.references;
+const { headline, sections } = contentData.about.references;
 
 const References = () => (
     <section>
