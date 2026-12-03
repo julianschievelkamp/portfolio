@@ -86,7 +86,10 @@ export const Artwork = styled.div`
 
         @media ${queries.mobileLandscape} {
             max-height: calc(100dvh - var(--border-total) - 2rem);
-            max-width: calc(100vw - var(--border-total) - var(--space-total));
+            // additional 4rem for the controls, since they are beside the artwork on mobile landscape
+            max-width: calc(
+                100vw - var(--border-total) - var(--space-total) - 4rem
+            );
         }
     }
 
