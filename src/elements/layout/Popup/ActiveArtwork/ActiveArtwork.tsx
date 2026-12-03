@@ -1,8 +1,8 @@
 import Parallax from "elements/components/Parallax/Parallax";
 import Image from "elements/components/Image/Image";
 import Video from "elements/components/Video/Video";
-import { useArtworkMode } from "hooks/useArtworkMode";
-import { useArtworkLoad } from "hooks/useArtworkLoad";
+import { useArtworkMode } from "hooks/useArtworkMode/useArtworkMode";
+import { useArtworkLoad } from "hooks/useArtworkLoad/useArtworkLoad";
 import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
 

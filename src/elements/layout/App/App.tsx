@@ -6,8 +6,8 @@ import Header from "elements/layout/App/Header/Header";
 import Sidebar from "elements/layout/App/Sidebar/Sidebar";
 import { useDocumentAttribute } from "hooks/useDocumentAttribute";
 import { useMediaQuery } from "hooks/useMediaQuery";
-import { useResizeTransition } from "hooks/useResizeTransition";
-import { useScrollLock } from "hooks/useScrollLock";
+import { useResizeTransition } from "hooks/useResizeTransition/useResizeTransition";
+import { useScrollLock } from "hooks/useScrollLock/useScrollLock";
 import { useStore } from "hooks/useStore";
 import { useVisualViewport } from "hooks/useVisualViewport";
 import GlobalStyle, {

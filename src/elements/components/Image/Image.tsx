@@ -1,4 +1,4 @@
-import { useImageFadeIn } from "hooks/useImageFadeIn";
+import { useImageFadeIn } from "hooks/useImageFadeIn/useImageFadeIn";
 
 import { Fader, StyledImage } from "./Image.styles";
 

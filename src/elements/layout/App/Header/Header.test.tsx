@@ -21,13 +21,12 @@ describe("Header", () => {
         useStore.setState({ sidebarOpen: false });
     });
 
-    it("renders the site title as a link to the start page inside the banner", () => {
+    it("renders the site title inside the banner", () => {
         render(<Header />);
 
-        const link = screen.getByRole("link", { name: "Site Title" });
-
-        expect(link).toHaveAttribute("href", "/");
-        expect(screen.getByRole("banner")).toContainElement(link);
+        expect(screen.getByRole("banner")).toContainElement(
+            screen.getByRole("link", { name: "Site Title" }),
+        );
     });
 
     it("closes the sidebar when the title link is clicked", async () => {

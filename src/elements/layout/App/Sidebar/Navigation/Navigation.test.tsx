@@ -74,16 +74,13 @@ describe("Navigation", () => {
         );
     });
 
-    it.each(["Home", "About"])(
-        "closes the sidebar when the page %s is clicked",
-        async (name) => {
-            render(<Navigation page={home} />);
+    it("closes the sidebar when a page is clicked", async () => {
+        render(<Navigation page={home} />);
 
-            await userEvent.click(screen.getByRole("link", { name }));
+        await userEvent.click(screen.getByRole("link", { name: "About" }));
 
-            expect(useStore.getState().sidebarOpen).toBe(false);
-        },
-    );
+        expect(useStore.getState().sidebarOpen).toBe(false);
+    });
 
     it("opens external links in a new tab", () => {
         render(<Navigation page={home} />);

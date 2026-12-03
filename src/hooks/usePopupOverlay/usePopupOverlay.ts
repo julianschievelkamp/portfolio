@@ -1,8 +1,7 @@
 import { type RefObject, useEffect, useRef } from "react";
 
+import { useStore } from "hooks/useStore";
 import { TRANSITION_DEFAULT } from "styles/variables";
-
-import { useStore } from "./useStore";
 
 export const usePopupOverlay = (
     popupRef: RefObject<HTMLDialogElement | null>,

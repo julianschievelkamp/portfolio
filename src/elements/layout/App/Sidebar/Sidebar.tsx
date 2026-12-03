@@ -4,7 +4,7 @@ import { contentData } from "data/contentData";
 import type { Page } from "data/navigationData";
 import Text from "elements/components/Text/Text";
 import Navigation from "elements/layout/App/Sidebar/Navigation/Navigation";
-import { useSidebarOverlay } from "hooks/useSidebarOverlay";
+import { useSidebarOverlay } from "hooks/useSidebarOverlay/useSidebarOverlay";
 import { useStore } from "hooks/useStore";
 import { SCROLL_ALLOWED_ATTRIBUTE } from "styles/global";
 import { colors } from "styles/variables";

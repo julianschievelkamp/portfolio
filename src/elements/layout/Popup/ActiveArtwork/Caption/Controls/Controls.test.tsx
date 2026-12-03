@@ -1,15 +1,20 @@
-import { act, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ArtworkData } from "data/artworkData";
 import { artworkData as artworkFixtures } from "data/artworkFixtures";
+import { useArtworkMode } from "hooks/useArtworkMode/useArtworkMode";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
-import { useStore } from "hooks/useStore";
+import { type ArtworkMode, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 
 import Controls from "./Controls";
 
+// Which mode is active (defaults and fallbacks) is tested in useArtworkMode
+vi.mock("hooks/useArtworkMode/useArtworkMode", () => ({
+    useArtworkMode: vi.fn(),
+}));
 vi.mock("hooks/useTiltPermission", () => ({ useTiltPermission: vi.fn() }));
 vi.mock("hooks/useGaplessAudio/useGaplessAudio", () => ({
     unlockAudio: vi.fn(),
@@ -31,7 +36,9 @@ const withoutParallax = artworkFixtures.find(
 const renderControls = (
     artwork: ArtworkData | undefined,
     permission: ReturnType<typeof useTiltPermission>["permission"],
+    activeMode: ArtworkMode = "still",
 ) => {
+    vi.mocked(useArtworkMode).mockReturnValue(activeMode);
     vi.mocked(useTiltPermission).mockReturnValue({
         permission,
         requestPermission,
@@ -69,7 +76,7 @@ describe("Controls", () => {
 
     it("requests nothing for other modes", async () => {
         useStore.setState({ selectedMode: "depth" });
-        renderControls(withParallax, "required");
+        renderControls(withParallax, "required", "depth");
 
         await userEvent.click(screen.getByRole("button", { name: "still" }));
 
@@ -78,8 +85,7 @@ describe("Controls", () => {
     });
 
     it("marks the active mode as pressed", () => {
-        useStore.setState({ selectedMode: "depth" });
-        renderControls(withParallax, "granted");
+        renderControls(withParallax, "granted", "depth");
 
         expect(screen.getByRole("button", { name: "depth" })).toHaveAttribute(
             "aria-pressed",
@@ -88,26 +94,6 @@ describe("Controls", () => {
         expect(screen.getByRole("button", { name: "still" })).toHaveAttribute(
             "aria-pressed",
             "false",
-        );
-    });
-
-    it("starts in depth without a choice where no permission request is needed", () => {
-        useStore.setState({ selectedMode: null });
-        renderControls(withParallax, "granted");
-
-        expect(screen.getByRole("button", { name: "depth" })).toHaveAttribute(
-            "aria-pressed",
-            "true",
-        );
-    });
-
-    it("starts in still without a choice where depth needs a permission request", () => {
-        useStore.setState({ selectedMode: null });
-        renderControls(withParallax, "required");
-
-        expect(screen.getByRole("button", { name: "still" })).toHaveAttribute(
-            "aria-pressed",
-            "true",
         );
     });
 
@@ -125,58 +111,14 @@ describe("Controls", () => {
         ).toBeInTheDocument();
     });
 
-    it("falls back from motion to depth for artworks with parallax", () => {
-        useStore.setState({ selectedMode: "motion" });
-        renderControls(withParallax, "granted");
-
-        expect(screen.getByRole("button", { name: "depth" })).toHaveAttribute(
-            "aria-pressed",
-            "true",
-        );
-    });
-
-    it("falls back from motion to still where depth needs a permission request", () => {
-        useStore.setState({ selectedMode: "motion" });
-        renderControls(withParallax, "required");
-
-        expect(screen.getByRole("button", { name: "still" })).toHaveAttribute(
-            "aria-pressed",
-            "true",
-        );
-    });
-
-    it.each(["depth", "motion"] as const)(
-        "falls back from %s to still for artworks without parallax or video",
-        (mode) => {
-            useStore.setState({ selectedMode: mode });
-            renderControls(withoutParallax, "granted");
-
-            expect(
-                screen.getByRole("button", { name: "still" }),
-            ).toHaveAttribute("aria-pressed", "true");
-        },
-    );
-
-    it("restores the selected mode as soon as an artwork supports it again", () => {
-        useStore.setState({ selectedMode: "motion" });
-        const { rerender } = renderControls(withoutParallax, "granted");
-
-        if (!withVideo) throw new Error("Missing fixture");
-        rerender(<Controls loadedArtwork={withVideo} />);
-
-        expect(screen.getByRole("button", { name: "motion" })).toHaveAttribute(
-            "aria-pressed",
-            "true",
-        );
-        expect(useStore.getState().selectedMode).toBe("motion");
-    });
-
     it("shows the mute button only while motion is active", () => {
-        renderControls(withVideo, "granted");
+        const { rerender } = renderControls(withVideo, "granted");
         const label = `Unmute ${withVideo?.title}`;
         expect(screen.queryByLabelText(label)).not.toBeInTheDocument();
 
-        act(() => useStore.setState({ selectedMode: "motion" }));
+        vi.mocked(useArtworkMode).mockReturnValue("motion");
+        if (!withVideo) throw new Error("Missing fixture");
+        rerender(<Controls loadedArtwork={withVideo} />);
 
         expect(screen.getByLabelText(label)).toBeInTheDocument();
     });
@@ -188,8 +130,7 @@ describe("Controls", () => {
     });
 
     it("unmutes via the mute button and unlocks the audio in the click", async () => {
-        useStore.setState({ selectedMode: "motion" });
-        renderControls(withVideo, "granted");
+        renderControls(withVideo, "granted", "motion");
         expect(screen.getByTestId("volumeOff")).toBeInTheDocument();
 
         await userEvent.click(
@@ -202,8 +143,8 @@ describe("Controls", () => {
     });
 
     it("mutes via the mute button", async () => {
-        useStore.setState({ selectedMode: "motion", isMuted: false });
-        renderControls(withVideo, "granted");
+        useStore.setState({ isMuted: false });
+        renderControls(withVideo, "granted", "motion");
 
         await userEvent.click(
             screen.getByRole("button", { name: `Mute ${withVideo?.title}` }),

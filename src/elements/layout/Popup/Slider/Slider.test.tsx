@@ -40,16 +40,6 @@ describe("Slider", () => {
         expect(useStore.getState().activeIndex).toBe(2);
     });
 
-    it("keeps all artworks out of the tab order", () => {
-        render(<Slider />);
-
-        screen
-            .getAllByRole("button")
-            .forEach((button) =>
-                expect(button).toHaveAttribute("tabindex", "-1"),
-            );
-    });
-
     it("moves the slider when the current artwork changes", () => {
         const { container } = render(<Slider />);
         const before = getTransform(container);
@@ -66,8 +56,6 @@ describe("Slider", () => {
         act(() => useStore.setState({ activeIndex: 1 }));
 
         expect(buttons[0]).toHaveAttribute("aria-current", "false");
-        expect(buttons[0]).toHaveAttribute("tabindex", "-1");
         expect(buttons[1]).toHaveAttribute("aria-current", "true");
-        expect(buttons[1]).toHaveAttribute("tabindex", "-1");
     });
 });

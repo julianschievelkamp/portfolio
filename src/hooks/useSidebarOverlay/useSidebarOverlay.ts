@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { useStore } from "./useStore";
+import { useStore } from "hooks/useStore";
 
 export const useSidebarOverlay = () => {
     const sidebarOpen = useStore((state) => state.sidebarOpen);

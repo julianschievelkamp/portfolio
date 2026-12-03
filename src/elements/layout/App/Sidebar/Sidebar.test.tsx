@@ -6,6 +6,11 @@ import { useStore } from "hooks/useStore";
 
 import Sidebar from "./Sidebar";
 
+// Closing via Escape is tested in useSidebarOverlay
+vi.mock("hooks/useSidebarOverlay/useSidebarOverlay", () => ({
+    useSidebarOverlay: vi.fn(),
+}));
+
 // Mobile layout so useAbsoluteOverlay is active and no window.matchMedia is needed
 vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
 vi.mock("data/contentData", () => ({
@@ -87,35 +92,5 @@ describe("Sidebar", () => {
         expect(
             screen.getByRole("navigation", { name: "Navigation" }),
         ).toBeInTheDocument();
-    });
-
-    it("closes the sidebar with Escape and returns focus to the toggle", async () => {
-        render(
-            <>
-                <button id="sidebar-toggle">Toggle</button>
-                <Sidebar page={page} />
-            </>,
-        );
-
-        await userEvent.keyboard("{Escape}");
-
-        expect(useStore.getState().sidebarOpen).toBe(false);
-        expect(screen.getByRole("button", { name: "Toggle" })).toHaveFocus();
-    });
-
-    it("ignores Escape while the sidebar is closed", async () => {
-        useStore.setState({ sidebarOpen: false });
-        render(
-            <>
-                <button id="sidebar-toggle">Toggle</button>
-                <Sidebar page={page} />
-            </>,
-        );
-
-        await userEvent.keyboard("{Escape}");
-
-        expect(
-            screen.getByRole("button", { name: "Toggle" }),
-        ).not.toHaveFocus();
     });
 });

@@ -56,13 +56,15 @@ describe("SliderThumbnail", () => {
         );
     });
 
-    it("is never part of the tab order", () => {
-        renderThumbnail(true);
-        expect(screen.getByRole("button")).toHaveAttribute("tabindex", "-1");
-    });
+    it.each([true, false])(
+        "is never part of the tab order (active: %s)",
+        (isActive) => {
+            renderThumbnail(isActive);
 
-    it("stays out of the tab order while inactive", () => {
-        renderThumbnail(false);
-        expect(screen.getByRole("button")).toHaveAttribute("tabindex", "-1");
-    });
+            expect(screen.getByRole("button")).toHaveAttribute(
+                "tabindex",
+                "-1",
+            );
+        },
+    );
 });

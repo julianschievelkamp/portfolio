@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-import { useVideoPlayback } from "hooks/useVideoPlayback";
+import { useVideoPlayback } from "hooks/useVideoPlayback/useVideoPlayback";
 
 import { StyledVideo } from "./Video.styles";
 

@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 
 import Icon from "elements/components/Icon/Icon";
-import { useArtworkSwap } from "hooks/useArtworkSwap";
-import { usePopupOverlay } from "hooks/usePopupOverlay";
+import { useArtworkSwap } from "hooks/useArtworkSwap/useArtworkSwap";
+import { usePopupOverlay } from "hooks/usePopupOverlay/usePopupOverlay";
 import { useStore } from "hooks/useStore";
 
 import ActiveArtwork from "./ActiveArtwork/ActiveArtwork";

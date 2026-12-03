@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 import { artworkData } from "data/artworkData";
-import { useArtworkNeighbors } from "hooks/useArtworkNeighbors";
-import { useArtworkPreload } from "hooks/useArtworkPreload";
+import { useArtworkNeighbors } from "hooks/useArtworkNeighbors/useArtworkNeighbors";
+import { useArtworkPreload } from "hooks/useArtworkPreload/useArtworkPreload";
 import { useStore } from "hooks/useStore";
 
 export const useArtworkLoad = () => {

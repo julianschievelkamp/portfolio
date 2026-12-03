@@ -1,7 +1,23 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { useImageFadeIn } from "hooks/useImageFadeIn/useImageFadeIn";
 
 import Image from "./Image";
+
+// When the image counts as loaded is tested in useImageFadeIn
+vi.mock("hooks/useImageFadeIn/useImageFadeIn", () => ({
+    useImageFadeIn: vi.fn(),
+}));
+
+const markLoaded = vi.fn();
+
+const mockFadeIn = (isLoaded: boolean) =>
+    vi.mocked(useImageFadeIn).mockReturnValue({
+        imageRef: vi.fn(),
+        isLoaded,
+        markLoaded,
+    });
 
 // The fader fades out via background-color; jsdom reports "transparent" as rgba(0, 0, 0, 0)
 const isFadingOut = (element: Element | null) =>
@@ -9,6 +25,11 @@ const isFadingOut = (element: Element | null) =>
     getComputedStyle(element).backgroundColor === "rgba(0, 0, 0, 0)";
 
 describe("Image", () => {
+    beforeEach(() => {
+        markLoaded.mockClear();
+        mockFadeIn(false);
+    });
+
     it("renders an image with src and alt", () => {
         render(<Image alt="Abstract painting" src="/art.jpg" />);
 
@@ -57,12 +78,19 @@ describe("Image", () => {
         );
     });
 
-    it("calls onLoad after the load event", () => {
+    it("passes the src to the fade-in hook", () => {
+        render(<Image alt="Art" src="/a.jpg" />);
+
+        expect(useImageFadeIn).toHaveBeenCalledWith("/a.jpg");
+    });
+
+    it("marks the image as loaded and calls onLoad after the load event", () => {
         const onLoad = vi.fn();
         render(<Image alt="Art" src="/a.jpg" onLoad={onLoad} />);
 
         fireEvent.load(screen.getByRole("img"));
 
+        expect(markLoaded).toHaveBeenCalledTimes(1);
         expect(onLoad).toHaveBeenCalledTimes(1);
     });
 
@@ -75,17 +103,25 @@ describe("Image", () => {
         expect(onError).toHaveBeenCalledTimes(1);
     });
 
-    it("covers the image with a fader until it is loaded when fadeInOnLoad is set", () => {
+    it("covers the image with a fader while it is loading when fadeInOnLoad is set", () => {
         const { container } = render(
             <Image alt="Art" fadeInOnLoad src="/a.jpg" />,
         );
         const fader = container.querySelector('[aria-hidden="true"]');
+
         expect(fader).toBeInTheDocument();
         expect(isFadingOut(fader)).toBe(false);
+    });
 
-        fireEvent.load(screen.getByRole("img"));
+    it("fades the fader out once the image is loaded", () => {
+        mockFadeIn(true);
+        const { container } = render(
+            <Image alt="Art" fadeInOnLoad src="/a.jpg" />,
+        );
 
-        expect(isFadingOut(fader)).toBe(true);
+        expect(
+            isFadingOut(container.querySelector('[aria-hidden="true"]')),
+        ).toBe(true);
     });
 
     it("renders no fader without fadeInOnLoad", () => {
@@ -94,22 +130,5 @@ describe("Image", () => {
         expect(
             container.querySelector('[aria-hidden="true"]'),
         ).not.toBeInTheDocument();
-    });
-
-    it("fades out the fader immediately when the image is already complete on mount", () => {
-        // jsdom does not load images, so "complete" is simulated for this test
-        const completeSpy = vi
-            .spyOn(HTMLImageElement.prototype, "complete", "get")
-            .mockReturnValue(true);
-
-        const { container } = render(
-            <Image alt="Art" fadeInOnLoad src="/a.jpg" />,
-        );
-
-        expect(
-            isFadingOut(container.querySelector('[aria-hidden="true"]')),
-        ).toBe(true);
-
-        completeSpy.mockRestore();
     });
 });

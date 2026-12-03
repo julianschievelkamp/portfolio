@@ -1,0 +1,213 @@
+import { act, fireEvent, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { useVideoPlayback } from "./useVideoPlayback";
+
+// The audio logic is tested in useGaplessAudio, here only the connection to the video matters
+const audio = vi.hoisted(() => ({
+    prepare: vi.fn(),
+    start: vi.fn(),
+    stop: vi.fn(),
+    isPlaying: vi.fn(),
+}));
+vi.mock("hooks/useGaplessAudio/useGaplessAudio", () => ({
+    useGaplessAudio: () => audio,
+}));
+
+interface PlaybackOptions {
+    audioSrc: string;
+    isActive: boolean;
+    isMuted: boolean;
+}
+
+describe("useVideoPlayback", () => {
+    let video: HTMLVideoElement;
+
+    const renderPlayback = (options: Partial<PlaybackOptions> = {}) => {
+        const videoRef = { current: video };
+
+        return renderHook(
+            (props: PlaybackOptions) => useVideoPlayback(videoRef, props),
+            {
+                initialProps: {
+                    audioSrc: "/clip.ogg",
+                    isActive: true,
+                    isMuted: true,
+                    ...options,
+                },
+            },
+        );
+    };
+
+    beforeEach(() => {
+        video = document.createElement("video");
+        document.body.appendChild(video);
+
+        audio.prepare.mockReset().mockResolvedValue(null);
+        audio.start.mockReset().mockResolvedValue(undefined);
+        audio.stop.mockReset();
+        audio.isPlaying.mockReset().mockReturnValue(false);
+
+        // jsdom does not implement play/pause, so the playback state is simulated
+        let isPaused = true;
+        vi.spyOn(
+            HTMLMediaElement.prototype,
+            "paused",
+            "get",
+        ).mockImplementation(() => isPaused);
+        vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(
+            function (this: HTMLMediaElement) {
+                isPaused = false;
+                // Like in the browser, play() fires the "play" and "playing" events
+                this.dispatchEvent(new Event("play"));
+                this.dispatchEvent(new Event("playing"));
+                return Promise.resolve();
+            },
+        );
+        vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(
+            function (this: HTMLMediaElement) {
+                isPaused = true;
+                // Like in the browser, pause() fires the "pause" event
+                this.dispatchEvent(new Event("pause"));
+            },
+        );
+    });
+
+    afterEach(() => {
+        video.remove();
+    });
+
+    describe("video", () => {
+        it("starts the video automatically while active", () => {
+            const { result } = renderPlayback();
+
+            expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+            expect(result.current.hasStarted).toBe(true);
+        });
+
+        it("does not start the video while inactive", () => {
+            const { result } = renderPlayback({ isActive: false });
+
+            expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
+            expect(result.current.hasStarted).toBe(false);
+        });
+
+        it("starts the video once it becomes active", () => {
+            const { rerender } = renderPlayback({ isActive: false });
+
+            rerender({ audioSrc: "/clip.ogg", isActive: true, isMuted: true });
+
+            expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+        });
+
+        it("pauses the video when it becomes inactive", () => {
+            const { rerender } = renderPlayback();
+
+            rerender({ audioSrc: "/clip.ogg", isActive: false, isMuted: true });
+
+            expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledTimes(1);
+        });
+
+        it("reports the start only once the video is actually playing", () => {
+            // Simulates a video that has not loaded enough data yet: only "play" fires
+            vi.mocked(HTMLMediaElement.prototype.play).mockImplementation(
+                function (this: HTMLMediaElement) {
+                    this.dispatchEvent(new Event("play"));
+                    return Promise.resolve();
+                },
+            );
+            const { result } = renderPlayback();
+            expect(result.current.hasStarted).toBe(false);
+
+            act(() => {
+                video.dispatchEvent(new Event("playing"));
+            });
+
+            expect(result.current.hasStarted).toBe(true);
+        });
+
+        it("pauses a running video and resumes a paused one on toggle", () => {
+            const { result } = renderPlayback();
+
+            act(() => result.current.toggleVideo());
+            expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledTimes(1);
+            expect(video.paused).toBe(true);
+
+            act(() => result.current.toggleVideo());
+            expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
+            expect(video.paused).toBe(false);
+        });
+    });
+
+    describe("audio", () => {
+        it("does not start the audio while muted", () => {
+            renderPlayback();
+
+            fireEvent(video, new Event("playing"));
+
+            expect(audio.start).not.toHaveBeenCalled();
+        });
+
+        it("starts the audio together with an autoplaying video when unmuted", () => {
+            renderPlayback({ isMuted: false });
+
+            expect(audio.start).toHaveBeenCalled();
+        });
+
+        it("starts the audio at the video position when unmuted during playback", () => {
+            const { rerender } = renderPlayback();
+            video.currentTime = 5;
+
+            rerender({ audioSrc: "/clip.ogg", isActive: true, isMuted: false });
+
+            expect(audio.start).toHaveBeenCalledTimes(1);
+            expect(audio.start.mock.calls[0][0]()).toBe(5);
+        });
+
+        it("stops the audio when it is muted", () => {
+            const { rerender } = renderPlayback({ isMuted: false });
+            audio.stop.mockClear();
+
+            rerender({ audioSrc: "/clip.ogg", isActive: true, isMuted: true });
+
+            expect(audio.stop).toHaveBeenCalledTimes(1);
+        });
+
+        it("does not restart a running audio loop when the video loops", () => {
+            renderPlayback({ isMuted: false });
+            audio.start.mockClear();
+            audio.isPlaying.mockReturnValue(true);
+
+            fireEvent(video, new Event("playing"));
+
+            expect(audio.start).not.toHaveBeenCalled();
+        });
+
+        it("stops the audio when the video is paused", () => {
+            const { result } = renderPlayback({ isMuted: false });
+            audio.stop.mockClear();
+
+            act(() => result.current.toggleVideo());
+
+            expect(audio.stop).toHaveBeenCalledTimes(1);
+        });
+
+        it("prepares the audio when resuming an unmuted video", () => {
+            const { result } = renderPlayback({ isMuted: false });
+            act(() => result.current.toggleVideo());
+
+            act(() => result.current.toggleVideo());
+
+            expect(audio.prepare).toHaveBeenCalledTimes(1);
+        });
+
+        it("does not prepare the audio when resuming a muted video", () => {
+            const { result } = renderPlayback();
+            act(() => result.current.toggleVideo());
+
+            act(() => result.current.toggleVideo());
+
+            expect(audio.prepare).not.toHaveBeenCalled();
+        });
+    });
+});

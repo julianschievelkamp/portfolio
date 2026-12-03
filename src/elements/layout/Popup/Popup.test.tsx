@@ -1,13 +1,19 @@
 import { act, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { useArtworkSwap } from "hooks/useArtworkSwap/useArtworkSwap";
+import { usePopupOverlay } from "hooks/usePopupOverlay/usePopupOverlay";
 import { useStore } from "hooks/useStore";
 
 import Popup from "./Popup";
 
-vi.mock("hooks/useArtworkSwap", () => ({ useArtworkSwap: vi.fn() }));
-vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
-vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
+// Opening, closing and swapping are tested in their hooks
+vi.mock("hooks/useArtworkSwap/useArtworkSwap", () => ({
+    useArtworkSwap: vi.fn(),
+}));
+vi.mock("hooks/usePopupOverlay/usePopupOverlay", () => ({
+    usePopupOverlay: vi.fn(),
+}));
 vi.mock("./Slider/Slider", () => ({
     default: () => <div data-testid="slider" />,
 }));
@@ -16,21 +22,26 @@ vi.mock("./ActiveArtwork/ActiveArtwork", () => ({
 }));
 
 describe("Popup", () => {
-    afterEach(() => {
-        vi.useRealTimers();
-    });
-
     beforeEach(() => {
-        vi.useFakeTimers();
         useStore.setState({ popupOpen: true });
     });
 
-    it("renders a named modal dialog while open", () => {
+    it("renders a named dialog", () => {
         render(<Popup />);
+        // The dialog is only opened by usePopupOverlay
+        document.querySelector("dialog")?.showModal();
 
         expect(
             screen.getByRole("dialog", { name: "Popup" }),
         ).toBeInTheDocument();
+    });
+
+    it("connects the dialog to the overlay and swap hooks", () => {
+        render(<Popup />);
+        const dialog = document.querySelector("dialog");
+
+        expect(usePopupOverlay).toHaveBeenCalledWith({ current: dialog });
+        expect(useArtworkSwap).toHaveBeenCalledWith({ current: dialog });
     });
 
     it("renders the slider only after the popup was opened once", () => {
@@ -46,26 +57,6 @@ describe("Popup", () => {
         expect(screen.getByTestId("slider")).toBeInTheDocument();
     });
 
-    it("opens and closes the native dialog with the store state", () => {
-        useStore.setState({ popupOpen: false });
-        render(<Popup />);
-        const dialog = document.querySelector("dialog") as HTMLDialogElement;
-
-        expect(dialog.open).toBe(false);
-
-        act(() => useStore.setState({ popupOpen: true }));
-        expect(dialog.open).toBe(true);
-
-        act(() => useStore.setState({ popupOpen: false }));
-        // Only closes after the fade-out transition
-        expect(dialog.open).toBe(true);
-
-        act(() => {
-            vi.advanceTimersByTime(300);
-        });
-        expect(dialog.open).toBe(false);
-    });
-
     it("closes through the store on ESC instead of closing immediately", () => {
         render(<Popup />);
         const dialog = document.querySelector("dialog") as HTMLDialogElement;
@@ -77,12 +68,12 @@ describe("Popup", () => {
 
         expect(event.defaultPrevented).toBe(true);
         expect(useStore.getState().popupOpen).toBe(false);
-        expect(dialog.open).toBe(true);
     });
 
     it("updates the store when the dialog closes itself, e.g. via ESC", () => {
         render(<Popup />);
         const dialog = document.querySelector("dialog") as HTMLDialogElement;
+        dialog.showModal();
 
         act(() => dialog.close());
 

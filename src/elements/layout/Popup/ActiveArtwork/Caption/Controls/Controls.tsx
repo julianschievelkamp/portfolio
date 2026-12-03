@@ -6,7 +6,7 @@ import {
     StyledControls,
 } from "./Controls.styles";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
-import { useArtworkMode } from "hooks/useArtworkMode";
+import { useArtworkMode } from "hooks/useArtworkMode/useArtworkMode";
 import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";

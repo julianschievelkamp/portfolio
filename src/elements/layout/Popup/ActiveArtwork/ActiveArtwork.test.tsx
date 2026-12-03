@@ -1,216 +1,161 @@
-import {
-    act,
-    fireEvent,
-    render,
-    screen,
-    waitFor,
-} from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { ArtworkData } from "data/artworkData";
 import { artworkData } from "data/artworkFixtures";
+import type { ArtworkMode } from "hooks/useStore";
+import { useArtworkLoad } from "hooks/useArtworkLoad/useArtworkLoad";
+import { useArtworkMode } from "hooks/useArtworkMode/useArtworkMode";
 import { useStore } from "hooks/useStore";
 
 import ActiveArtwork from "./ActiveArtwork";
 
-vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
-vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => true }));
+// Loading, reveal and mode logic are tested in their hooks
+vi.mock("hooks/useArtworkLoad/useArtworkLoad", () => ({
+    useArtworkLoad: vi.fn(),
+}));
+vi.mock("hooks/useArtworkMode/useArtworkMode", () => ({
+    useArtworkMode: vi.fn(),
+}));
+vi.mock("elements/components/Parallax/Parallax", () => ({
+    default: ({ isActive }: { isActive: boolean }) => (
+        <canvas data-testid="parallax" data-active={isActive} />
+    ),
+}));
+vi.mock("elements/components/Video/Video", () => ({
+    default: ({
+        ariaLabel,
+        isActive,
+    }: {
+        ariaLabel: string;
+        isActive: boolean;
+    }) => <video aria-label={ariaLabel} data-active={isActive} />,
+}));
 
-const [photo, video] = artworkData;
+const [photo, video, withParallax] = artworkData;
 
-const getVideo = () => screen.queryByLabelText(video.title) as HTMLVideoElement;
+const setLoadedImage = vi.fn();
+
+const renderArtwork = (
+    loadedArtwork: ArtworkData | undefined,
+    { isArtworkRevealed = true, mode = "still" as ArtworkMode } = {},
+) => {
+    vi.mocked(useArtworkLoad).mockReturnValue({
+        loadedArtwork,
+        isArtworkRevealed,
+        setLoadedImage,
+    });
+    vi.mocked(useArtworkMode).mockReturnValue(mode);
+
+    return render(<ActiveArtwork />);
+};
+
 const getInnerWrapper = (container: HTMLElement) =>
     container.firstElementChild?.firstElementChild as HTMLElement;
 
 describe("ActiveArtwork", () => {
     beforeEach(() => {
-        useStore.setState({
-            activeIndex: 1,
-            popupOpen: true,
-            selectedMode: "still",
-            isMuted: true,
-        });
-        let isPaused = true;
-        vi.spyOn(
-            HTMLMediaElement.prototype,
-            "paused",
-            "get",
-        ).mockImplementation(() => isPaused);
-        vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => {
-            isPaused = false;
-            // Like in the browser, play() fires the "play" and "playing" events
-            act(() => {
-                getVideo()?.dispatchEvent(new Event("play"));
-                getVideo()?.dispatchEvent(new Event("playing"));
-            });
-            return Promise.resolve();
-        });
-        vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(
-            function (this: HTMLMediaElement) {
-                isPaused = true;
-                // Like in the browser, pause() fires the "pause" event
-                act(() => {
-                    this.dispatchEvent(new Event("pause"));
-                });
-            },
-        );
+        setLoadedImage.mockClear();
+        useStore.setState({ popupOpen: true, isMuted: true });
     });
 
-    it("renders the image of the active artwork with its title as alt text", () => {
-        render(<ActiveArtwork />);
+    it("renders nothing while no artwork is loaded", () => {
+        const { container } = renderArtwork(undefined);
 
-        expect(screen.getByAltText(video.alt)).toHaveAttribute(
-            "src",
-            video.image.src,
-        );
+        expect(container).toBeEmptyDOMElement();
     });
 
-    it("renders the video of an artwork with video", () => {
-        render(<ActiveArtwork />);
-
-        expect(getVideo()).toBeInTheDocument();
-        expect(getVideo().querySelector("source")).toHaveAttribute(
-            "src",
-            video.video?.src,
-        );
-    });
-
-    it("renders no video for an artwork without video", () => {
-        useStore.setState({ activeIndex: 0 });
-        render(<ActiveArtwork />);
-
-        expect(screen.getByAltText(photo.alt)).toBeInTheDocument();
-        expect(screen.queryByLabelText(video.title)).not.toBeInTheDocument();
-    });
-
-    it("keeps the previous image until the new one is preloaded", async () => {
-        useStore.setState({ activeIndex: 0 });
-        render(<ActiveArtwork />);
-
-        act(() => useStore.setState({ activeIndex: 1 }));
+    it("renders the image of the loaded artwork with its alt text", () => {
+        renderArtwork(photo);
 
         expect(screen.getByAltText(photo.alt)).toHaveAttribute(
             "src",
             photo.image.src,
         );
-        expect(getVideo()).not.toBeInTheDocument();
+    });
 
-        const newImage = await screen.findByAltText(video.alt);
+    it("renders the video only for artworks with video", () => {
+        const { unmount } = renderArtwork(video);
+        expect(screen.getByLabelText(video.title)).toBeInTheDocument();
+        unmount();
 
-        expect(newImage).toHaveAttribute("src", video.image.src);
-        expect(getVideo()).toBeInTheDocument();
+        renderArtwork(photo);
+        expect(screen.queryByLabelText(video.title)).not.toBeInTheDocument();
     });
 
     it("renders the depth effect only for artworks with parallax data", () => {
-        useStore.setState({ activeIndex: 2 });
-        const { container, rerender } = render(<ActiveArtwork />);
+        const { unmount } = renderArtwork(withParallax);
+        expect(screen.getByTestId("parallax")).toBeInTheDocument();
+        unmount();
 
-        expect(container.querySelector("canvas")).toBeInTheDocument();
+        renderArtwork(photo);
+        expect(screen.queryByTestId("parallax")).not.toBeInTheDocument();
+    });
 
-        useStore.setState({ activeIndex: 0 });
-        rerender(<ActiveArtwork />);
+    it("is invisible until the artwork is revealed", () => {
+        const { container } = renderArtwork(photo, {
+            isArtworkRevealed: false,
+        });
 
-        return waitFor(() =>
-            expect(container.querySelector("canvas")).not.toBeInTheDocument(),
+        expect(getInnerWrapper(container)).toHaveStyle({ opacity: "0" });
+        expect(getInnerWrapper(container)).not.toBeVisible();
+    });
+
+    it("is visible once the artwork is revealed", () => {
+        const { container } = renderArtwork(photo);
+
+        expect(getInnerWrapper(container)).toHaveStyle({ opacity: "1" });
+        expect(getInnerWrapper(container)).toBeVisible();
+    });
+
+    it.each(["load", "error"] as const)(
+        "reports the image as loaded on the %s event",
+        (event) => {
+            renderArtwork(photo);
+
+            fireEvent[event](screen.getByAltText(photo.alt));
+
+            expect(setLoadedImage).toHaveBeenCalledWith(photo.image.src);
+        },
+    );
+
+    it("activates the video only in motion mode while the popup is open", () => {
+        const { unmount } = renderArtwork(video, { mode: "motion" });
+        expect(screen.getByLabelText(video.title)).toHaveAttribute(
+            "data-active",
+            "true",
+        );
+        unmount();
+
+        useStore.setState({ popupOpen: false });
+        renderArtwork(video, { mode: "motion" });
+        expect(screen.getByLabelText(video.title)).toHaveAttribute(
+            "data-active",
+            "false",
         );
     });
 
-    it("renders nothing while no artwork is selected", () => {
-        useStore.setState({ activeIndex: -1 });
-        const { container } = render(<ActiveArtwork />);
+    it("keeps the video inactive in other modes", () => {
+        renderArtwork(video, { mode: "still" });
 
-        expect(container).toBeEmptyDOMElement();
+        expect(screen.getByLabelText(video.title)).toHaveAttribute(
+            "data-active",
+            "false",
+        );
     });
 
-    it("is invisible until the selected image has loaded", async () => {
-        const { container } = render(<ActiveArtwork />);
-        const activeArtwork = getInnerWrapper(container);
-        expect(activeArtwork).toHaveStyle({ opacity: "0" });
-        expect(activeArtwork).not.toBeVisible();
-
-        fireEvent.load(screen.getByAltText(video.alt));
-
-        await waitFor(() =>
-            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
+    it("activates the depth effect only in depth mode while the popup is open", () => {
+        const { unmount } = renderArtwork(withParallax, { mode: "depth" });
+        expect(screen.getByTestId("parallax")).toHaveAttribute(
+            "data-active",
+            "true",
         );
-        expect(activeArtwork).toBeVisible();
-    });
+        unmount();
 
-    it("fades in even if the image fails to load", async () => {
-        const { container } = render(<ActiveArtwork />);
-        const activeArtwork = getInnerWrapper(container);
-
-        fireEvent.error(screen.getByAltText(video.alt));
-
-        await waitFor(() =>
-            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
+        renderArtwork(withParallax, { mode: "still" });
+        expect(screen.getByTestId("parallax")).toHaveAttribute(
+            "data-active",
+            "false",
         );
-        expect(activeArtwork).toBeVisible();
-    });
-
-    it("fades in again every time the popup is opened", async () => {
-        const { container } = render(<ActiveArtwork />);
-        const activeArtwork = getInnerWrapper(container);
-        fireEvent.load(screen.getByAltText(video.alt));
-        await waitFor(() =>
-            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
-        );
-
-        act(() => useStore.setState({ popupOpen: false }));
-        expect(activeArtwork).toHaveStyle({ opacity: "0" });
-        expect(activeArtwork).not.toBeVisible();
-
-        // The image is already loaded, so there is no further load event
-        act(() => useStore.setState({ popupOpen: true }));
-        expect(activeArtwork).toHaveStyle({ opacity: "0" });
-        expect(activeArtwork).not.toBeVisible();
-        await waitFor(() =>
-            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
-        );
-        expect(activeArtwork).toBeVisible();
-    });
-
-    it("stays visible while navigating between artworks", async () => {
-        const { container } = render(<ActiveArtwork />);
-        const activeArtwork = getInnerWrapper(container);
-        fireEvent.load(screen.getByAltText(video.alt));
-        await waitFor(() =>
-            expect(activeArtwork).toHaveStyle({ opacity: "1" }),
-        );
-
-        act(() => useStore.setState({ activeIndex: 2 }));
-
-        expect(activeArtwork).toHaveStyle({ opacity: "1" });
-        expect(screen.getByAltText(video.alt)).toBeInTheDocument();
-    });
-
-    it("starts the video automatically in motion mode and pauses it in another mode", async () => {
-        render(<ActiveArtwork />);
-        fireEvent.load(screen.getByAltText(video.alt));
-        expect(getVideo()).toHaveStyle({ opacity: "0" });
-
-        await userEvent.click(
-            await screen.findByRole("button", { name: "motion" }),
-        );
-        expect(getVideo()).toHaveStyle({ opacity: "1" });
-        expect(getVideo().paused).toBe(false);
-
-        await userEvent.click(screen.getByRole("button", { name: "still" }));
-        expect(getVideo()).toHaveStyle({ opacity: "0" });
-        expect(getVideo().paused).toBe(true);
-    });
-
-    it("pauses the video when the popup is closed", async () => {
-        render(<ActiveArtwork />);
-        fireEvent.load(screen.getByAltText(video.alt));
-        await userEvent.click(
-            await screen.findByRole("button", { name: "motion" }),
-        );
-        expect(getVideo().paused).toBe(false);
-
-        act(() => useStore.setState({ popupOpen: false }));
-
-        expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
-        expect(getVideo().paused).toBe(true);
     });
 });

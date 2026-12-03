@@ -1,10 +1,9 @@
 import { type RefObject, useEffect } from "react";
 
+import { useMediaQuery } from "hooks/useMediaQuery";
+import { useStore } from "hooks/useStore";
 import { queries } from "styles/variables";
 import { isViewportZoomed } from "utils/isViewportZoomed";
-
-import { useMediaQuery } from "./useMediaQuery";
-import { useStore } from "./useStore";
 
 const MIN_SWIPE_DISTANCE = 50;
 
