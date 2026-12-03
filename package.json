@@ -2,6 +2,7 @@
     "name": "portfolio",
     "private": true,
     "version": "0.0.0",
+    "license": "UNLICENSED",
     "homepage": "https://www.julianschievelkamp.com/",
     "type": "module",
     "scripts": {
