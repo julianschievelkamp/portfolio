@@ -76,7 +76,7 @@ const Controls = ({ loadedArtwork }: ControlsProps) => {
                     onClick={toggleMute}
                 >
                     <Icon
-                        color={isMuted ? colors.secondary : "black"}
+                        color="black"
                         name={isMuted ? "volumeOff" : "volumeUp"}
                         size="1.25rem"
                     />

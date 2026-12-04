@@ -21,12 +21,12 @@ export const StyledCaption = styled.figcaption`
 
 export const InfoWrapper = styled.div`
     border-top: 1px solid ${colors.tertiary};
-    padding-top: 0.5rem;
+    padding: 0.5rem 0;
     margin-left: 1rem;
 
     @media ${queries.portrait} {
         border-top: none;
-        padding-top: 0;
+        padding: 0;
         margin-left: 0;
         margin-right: 5rem;
 
