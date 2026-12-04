@@ -79,6 +79,4 @@ The site is deployed to GitHub Pages with `yarn deploy`. The custom domain is co
 
 ## License
 
-All images, videos and other artworks as well as the source code of this website are © Julian Schievelkamp. All rights reserved.
-
-The repository is public for viewing purposes only. No license is granted to copy, modify, distribute or reuse any of its content, in whole or in part, without prior written permission.
+All rights reserved. See [LICENSE](LICENSE) for details.
