@@ -48,7 +48,10 @@ import DNA1BackDepth from "assets/artworks/dna_1/dna_1_back_depth.png";
 import DNA1Thumbnail from "assets/artworks/dna_1/dna_1_thumbnail.jpg";
 
 import DNA2 from "assets/artworks/dna_2/dna_2.jpg";
-import DNA2Depth from "assets/artworks/dna_2/dna_2_depth.png";
+import DNA2Front from "assets/artworks/dna_2/dna_2_front.png";
+import DNA2FrontDepth from "assets/artworks/dna_2/dna_2_front_depth.png";
+import DNA2Back from "assets/artworks/dna_2/dna_2_back.jpg";
+import DNA2BackDepth from "assets/artworks/dna_2/dna_2_back_depth.png";
 import DNA2Thumbnail from "assets/artworks/dna_2/dna_2_thumbnail.jpg";
 
 import Doppler from "assets/artworks/doppler/doppler.jpg";
@@ -470,8 +473,11 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${DNA2Thumbnail} 600w, ${DNA2} 1200w`,
         },
         parallax: {
-            kind: "single",
-            depthMap: DNA2Depth,
+            kind: "layers",
+            background: DNA2Back,
+            backgroundDepthMap: DNA2BackDepth,
+            foreground: DNA2Front,
+            foregroundDepthMap: DNA2FrontDepth,
         },
         title: "DNA (XY) II",
         type: "digital photograph",
