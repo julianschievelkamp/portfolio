@@ -41,7 +41,10 @@ import DanielaDepth from "assets/artworks/daniela/daniela_depth.png";
 import DanielaThumbnail from "assets/artworks/daniela/daniela_thumbnail.jpg";
 
 import DNA1 from "assets/artworks/dna_1/dna_1.jpg";
-import DNA1Depth from "assets/artworks/dna_1/dna_1_depth.png";
+import DNA1Front from "assets/artworks/dna_1/dna_1_front.png";
+import DNA1FrontDepth from "assets/artworks/dna_1/dna_1_front_depth.png";
+import DNA1Back from "assets/artworks/dna_1/dna_1_back.jpg";
+import DNA1BackDepth from "assets/artworks/dna_1/dna_1_back_depth.png";
 import DNA1Thumbnail from "assets/artworks/dna_1/dna_1_thumbnail.jpg";
 
 import DNA2 from "assets/artworks/dna_2/dna_2.jpg";
@@ -449,8 +452,11 @@ export const artworkData: ArtworkData[] = [
         },
         parallax: {
             focus: 0.75,
-            kind: "single",
-            depthMap: DNA1Depth,
+            kind: "layers",
+            background: DNA1Back,
+            backgroundDepthMap: DNA1BackDepth,
+            foreground: DNA1Front,
+            foregroundDepthMap: DNA1FrontDepth,
         },
         title: "DNA (XY) I",
         type: "digital photograph",
