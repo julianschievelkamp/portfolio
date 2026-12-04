@@ -8,8 +8,11 @@ import AndromedaThumbnail from "assets/artworks/andromeda/andromeda_thumbnail.jp
 import AndromedaVideo from "assets/artworks/andromeda/andromeda.mp4";
 import AndromedaAudio from "assets/artworks/andromeda/andromeda.ogg";
 
-import Apophenia from "assets/artworks/apophenia/apophenia.jpg";
-import ApopheniaDepth from "assets/artworks/apophenia/apophenia_depth.png";
+import Apophenia from "assets/artworks/Apophenia/apophenia.jpg";
+import ApopheniaFront from "assets/artworks/apophenia/apophenia_front.png";
+import ApopheniaFrontDepth from "assets/artworks/apophenia/apophenia_front_depth.png";
+import ApopheniaBack from "assets/artworks/apophenia/apophenia_back.jpg";
+import ApopheniaBackDepth from "assets/artworks/apophenia/apophenia_back_depth.png";
 import ApopheniaThumbnail from "assets/artworks/apophenia/apophenia_thumbnail.jpg";
 
 import Aura from "assets/artworks/aura/aura.jpg";
@@ -408,8 +411,11 @@ export const artworkData: ArtworkData[] = [
         parallax: {
             focus: 0.75,
             strength: 0.02,
-            kind: "single",
-            depthMap: ApopheniaDepth,
+            kind: "layers",
+            background: ApopheniaBack,
+            backgroundDepthMap: ApopheniaBackDepth,
+            foreground: ApopheniaFront,
+            foregroundDepthMap: ApopheniaFrontDepth,
         },
         title: "APOPHENIA",
         type: "digital photograph",
@@ -459,7 +465,6 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${DNA1Thumbnail} 600w, ${DNA1} 1200w`,
         },
         parallax: {
-            focus: 0.75,
             kind: "layers",
             background: DNA1Back,
             backgroundDepthMap: DNA1BackDepth,
