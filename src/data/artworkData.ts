@@ -19,7 +19,10 @@ import AuraVideo from "assets/artworks/aura/aura.mp4";
 import AuraAudio from "assets/artworks/aura/aura.ogg";
 
 import Bianca from "assets/artworks/bianca/bianca.jpg";
-import BiancaDepth from "assets/artworks/bianca/bianca_depth.png";
+import BiancaFront from "assets/artworks/bianca/bianca_front.png";
+import BiancaFrontDepth from "assets/artworks/bianca/bianca_front_depth.png";
+import BiancaBack from "assets/artworks/bianca/bianca_back.jpg";
+import BiancaBackDepth from "assets/artworks/bianca/bianca_back_depth.png";
 import BiancaThumbnail from "assets/artworks/bianca/bianca_thumbnail.jpg";
 
 import Consciousness from "assets/artworks/consciousness/consciousness.jpg";
@@ -421,9 +424,11 @@ export const artworkData: ArtworkData[] = [
             thumbnailMargin: "-12% 0 0",
         },
         parallax: {
-            strength: 0.02,
-            kind: "single",
-            depthMap: BiancaDepth,
+            kind: "layers",
+            background: BiancaBack,
+            backgroundDepthMap: BiancaBackDepth,
+            foreground: BiancaFront,
+            foregroundDepthMap: BiancaFrontDepth,
         },
         title: "BIANCA",
         type: "digital photograph",
@@ -473,6 +478,8 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${DNA2Thumbnail} 600w, ${DNA2} 1200w`,
         },
         parallax: {
+            focus: 1,
+            strength: 0.02,
             kind: "layers",
             background: DNA2Back,
             backgroundDepthMap: DNA2BackDepth,
