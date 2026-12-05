@@ -61,7 +61,10 @@ import DNA2BackDepth from "assets/artworks/dna_2/dna_2_back_depth.png";
 import DNA2Thumbnail from "assets/artworks/dna_2/dna_2_thumbnail.jpg";
 
 import Doppler from "assets/artworks/doppler/doppler.jpg";
-import DopplerDepth from "assets/artworks/doppler/doppler_depth.png";
+import DopplerFront from "assets/artworks/doppler/doppler_front.png";
+import DopplerFrontDepth from "assets/artworks/doppler/doppler_front_depth.png";
+import DopplerBack from "assets/artworks/doppler/doppler_back.jpg";
+import DopplerBackDepth from "assets/artworks/doppler/doppler_back_depth.png";
 import DopplerThumbnail from "assets/artworks/doppler/doppler_thumbnail.jpg";
 import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
 import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
@@ -298,9 +301,12 @@ export const artworkData: ArtworkData[] = [
         },
         parallax: {
             focus: 1,
-            strength: 0.01,
-            kind: "single",
-            depthMap: DopplerDepth,
+            strength: 0.02,
+            kind: "layers",
+            background: DopplerBack,
+            backgroundDepthMap: DopplerBackDepth,
+            foreground: DopplerFront,
+            foregroundDepthMap: DopplerFrontDepth,
         },
         title: "DOPPLER I",
         type: "digital artwork",
