@@ -169,7 +169,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${DadaYagaThumbnail} 600w, ${DadaYaga} 1200w`,
         },
         parallax: {
-            focus: 0.75,
+            focus: 0.8,
             strength: 0.02,
             kind: "single",
             depthMap: DadaYagaDepth,
@@ -202,7 +202,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
         },
         parallax: {
-            focus: 0.25,
+            focus: 0.3,
             kind: "single",
             depthMap: Versus1Depth,
         },
@@ -234,7 +234,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${ViscosityThumbnail} 600w, ${Viscosity} 1200w`,
         },
         parallax: {
-            focus: 0.25,
+            focus: 0.3,
             kind: "single",
             depthMap: ViscosityDepth,
         },
@@ -284,7 +284,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
         },
         parallax: {
-            focus: 0.75,
+            focus: 0.8,
             kind: "single",
             depthMap: ACuriousThingDepth,
         },
@@ -300,7 +300,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${DopplerThumbnail} 600w, ${Doppler} 1200w`,
         },
         parallax: {
-            focus: 1,
+            focus: 0.9,
             strength: 0.015,
             kind: "layers",
             background: DopplerBack,
@@ -321,7 +321,6 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
         },
         parallax: {
-            focus: 0.25,
             kind: "single",
             depthMap: KiyoshiDepth,
         },
@@ -370,7 +369,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
         },
         parallax: {
-            focus: 0.25,
+            focus: 0.3,
             kind: "single",
             depthMap: ConsciousnessDepth,
         },
@@ -387,7 +386,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
         },
         parallax: {
-            focus: 0.75,
+            focus: 0.8,
             strength: 0.01,
             kind: "single",
             depthMap: Maya1Depth,
@@ -404,7 +403,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
         },
         parallax: {
-            focus: 0.75,
+            focus: 0.8,
             strength: 0.01,
             kind: "single",
             depthMap: Maya2Depth,
@@ -421,7 +420,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${ApopheniaThumbnail} 600w, ${Apophenia} 1200w`,
         },
         parallax: {
-            focus: 0.75,
+            focus: 0.7,
             strength: 0.02,
             kind: "layers",
             background: ApopheniaBack,
@@ -495,7 +494,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${DNA2Thumbnail} 600w, ${DNA2} 1200w`,
         },
         parallax: {
-            focus: 1,
+            focus: 0.9,
             strength: 0.02,
             kind: "layers",
             background: DNA2Back,
