@@ -87,7 +87,10 @@ import MimikryDepth from "assets/artworks/mimikry/mimikry_depth.png";
 import MimikryThumbnail from "assets/artworks/mimikry/mimikry_thumbnail.jpg";
 
 import TranscendingEgo from "assets/artworks/transcending_ego/transcending_ego.jpg";
-import TranscendingEgoDepth from "assets/artworks/transcending_ego/transcending_ego_depth.png";
+import TranscendingEgoFront from "assets/artworks/transcending_ego/transcending_ego_front.png";
+import TranscendingEgoFrontDepth from "assets/artworks/transcending_ego/transcending_ego_front_depth.png";
+import TranscendingEgoBack from "assets/artworks/transcending_ego/transcending_ego_back.jpg";
+import TranscendingEgoBackDepth from "assets/artworks/transcending_ego/transcending_ego_back_depth.png";
 import TranscendingEgoThumbnail from "assets/artworks/transcending_ego/transcending_ego_thumbnail.jpg";
 
 import Versus1 from "assets/artworks/versus_1/versus_1.jpg";
@@ -343,9 +346,11 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${TranscendingEgoThumbnail} 600w, ${TranscendingEgo} 1200w`,
         },
         parallax: {
-            focus: 0.75,
-            kind: "single",
-            depthMap: TranscendingEgoDepth,
+            kind: "layers",
+            background: TranscendingEgoBack,
+            backgroundDepthMap: TranscendingEgoBackDepth,
+            foreground: TranscendingEgoFront,
+            foregroundDepthMap: TranscendingEgoFrontDepth,
         },
         title: "TRANSCENDING EGO",
         type: "digital photograph",
