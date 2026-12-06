@@ -1,5 +1,8 @@
 import ACuriousThing from "assets/artworks/a_curious_thing/a_curious_thing.jpg";
-import ACuriousThingDepth from "assets/artworks/a_curious_thing/a_curious_thing_depth.png";
+import ACuriousThingFront from "assets/artworks/a_curious_thing/a_curious_thing_front.png";
+import ACuriousThingFrontDepth from "assets/artworks/a_curious_thing/a_curious_thing_front_depth.png";
+import ACuriousThingBack from "assets/artworks/a_curious_thing/a_curious_thing_back.jpg";
+import ACuriousThingBackDepth from "assets/artworks/a_curious_thing/a_curious_thing_back_depth.png";
 import ACuriousThingThumbnail from "assets/artworks/a_curious_thing/a_curious_thing_thumbnail.jpg";
 
 import Andromeda from "assets/artworks/andromeda/andromeda.jpg";
@@ -286,8 +289,11 @@ export const artworkData: ArtworkData[] = [
         parallax: {
             focus: 1,
             strength: 0.02,
-            kind: "single",
-            depthMap: ACuriousThingDepth,
+            kind: "layers",
+            background: ACuriousThingBack,
+            backgroundDepthMap: ACuriousThingBackDepth,
+            foreground: ACuriousThingFront,
+            foregroundDepthMap: ACuriousThingFrontDepth,
         },
         title: "A CURIOUS THING",
         type: "digital photograph",
