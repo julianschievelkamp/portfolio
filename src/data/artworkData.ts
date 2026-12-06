@@ -284,7 +284,8 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
         },
         parallax: {
-            focus: 0.8,
+            focus: 1,
+            strength: 0.02,
             kind: "single",
             depthMap: ACuriousThingDepth,
         },
