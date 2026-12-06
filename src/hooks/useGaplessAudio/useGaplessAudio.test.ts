@@ -151,19 +151,52 @@ describe("useGaplessAudio", () => {
         expect(secondOffset).toBe(0);
     });
 
-    it("fades in on start and out on stop to avoid clicks", async () => {
+    it("fades in on start and out on stop slowly by default", async () => {
         const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
         await act(() => result.current.start(() => 0));
 
-        expect(gainSet).toHaveBeenCalledWith(0, expect.any(Number));
-        expect(gainRamp).toHaveBeenCalledWith(1, expect.any(Number));
+        expect(gainSet).toHaveBeenCalledWith(0, 0);
+        expect(gainRamp).toHaveBeenCalledWith(1, 0.3);
 
         sourceStop.mockClear();
         act(() => result.current.stop());
 
-        expect(gainRamp).toHaveBeenLastCalledWith(0, expect.any(Number));
-        expect(sourceStop).toHaveBeenCalledWith(expect.any(Number));
+        expect(gainRamp).toHaveBeenLastCalledWith(0, 0.3);
+        expect(sourceStop).toHaveBeenCalledWith(0.3);
         expect(result.current.isPlaying()).toBe(false);
+    });
+
+    it("fades in slowly on every start, not only the first", async () => {
+        const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
+        await act(() => result.current.start(() => 0));
+        act(() => result.current.stop());
+        gainRamp.mockClear();
+
+        await act(() => result.current.start(() => 0));
+
+        expect(gainRamp).toHaveBeenCalledWith(1, 0.3);
+    });
+
+    it("fades in and out quickly with a short fade", async () => {
+        const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
+        await act(() => result.current.start(() => 0, "short"));
+
+        expect(gainRamp).toHaveBeenCalledWith(1, 0.02);
+
+        sourceStop.mockClear();
+        act(() => result.current.stop("short"));
+
+        expect(gainRamp).toHaveBeenLastCalledWith(0, 0.02);
+        expect(sourceStop).toHaveBeenCalledWith(0.02);
+    });
+
+    it("does not fade in past the end of the file", async () => {
+        const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
+
+        // Only 0.25 s remain until the end of the file
+        await act(() => result.current.start(() => BUFFER_DURATION - 0.25));
+
+        expect(gainRamp).toHaveBeenCalledWith(1, 0.25);
     });
 
     it("keeps scheduling passes while playing", async () => {

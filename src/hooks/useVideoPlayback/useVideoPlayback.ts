@@ -1,6 +1,9 @@
-import { type RefObject, useEffect, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 
-import { useGaplessAudio } from "hooks/useGaplessAudio/useGaplessAudio";
+import {
+    type AudioFade,
+    useGaplessAudio,
+} from "hooks/useGaplessAudio/useGaplessAudio";
 
 interface VideoPlaybackOptions {
     audioSrc: string;
@@ -13,16 +16,24 @@ export const useVideoPlayback = (
     { audioSrc, isActive, isMuted }: VideoPlaybackOptions,
 ) => {
     const [hasStarted, setHasStarted] = useState(false);
+    // Last mute state applied to the audio, read by the event listeners
+    const isMutedRef = useRef(isMuted);
+    // Fade for the next "playing" or "pause" event: short after a click, otherwise long
+    const nextFadeRef = useRef<AudioFade>("long");
 
     const { isPlaying, prepare, start, stop } = useGaplessAudio(audioSrc);
 
     const toggleVideo = () => {
+        nextFadeRef.current = "short";
+
         if (videoRef.current?.paused) {
             // Unlocks the AudioContext in the click; audio only starts on the "playing" event
             if (!isMuted) prepare();
 
             // If the browser rejects playback, the video simply stays paused
-            videoRef.current.play().catch(() => undefined);
+            videoRef.current.play().catch(() => {
+                nextFadeRef.current = "long";
+            });
         } else {
             videoRef.current?.pause();
         }
@@ -58,30 +69,58 @@ export const useVideoPlayback = (
     }, [isActive, videoRef]);
 
     // The audio starts at the video position and then loops independently.
+    // Without a click (autoplay, closing the popup, unmount) it fades in and out slowly.
     useEffect(() => {
         const video = videoRef.current;
 
-        if (!video || isMuted) return;
+        if (!video) return;
+
+        const takeNextFade = () => {
+            const fade = nextFadeRef.current;
+            nextFadeRef.current = "long";
+            return fade;
+        };
 
         // The video loop triggers "playing" again, but a running audio loop stays untouched
-        const startAudio = () => {
-            if (!isPlaying()) {
-                start(() => video.currentTime);
+        const handlePlaying = () => {
+            const fade = takeNextFade();
+
+            if (!isMutedRef.current && !isPlaying()) {
+                start(() => video.currentTime, fade);
             }
         };
 
-        // Unmuting while the video is already running starts the audio right away
-        if (!video.paused) startAudio();
+        const handlePause = () => stop(takeNextFade());
 
-        video.addEventListener("playing", startAudio);
-        video.addEventListener("pause", stop);
+        // An already running, unmuted video (e.g. after autoplay) starts the audio right away
+        if (!video.paused && !isMutedRef.current) {
+            start(() => video.currentTime);
+        }
+
+        video.addEventListener("playing", handlePlaying);
+        video.addEventListener("pause", handlePause);
 
         return () => {
-            video.removeEventListener("playing", startAudio);
-            video.removeEventListener("pause", stop);
+            video.removeEventListener("playing", handlePlaying);
+            video.removeEventListener("pause", handlePause);
             stop();
         };
-    }, [videoRef, audioSrc, isMuted, start, stop, isPlaying]);
+    }, [videoRef, audioSrc, start, stop, isPlaying]);
+
+    // Muting and unmuting by the user fades the audio quickly
+    useEffect(() => {
+        const video = videoRef.current;
+
+        if (!video || isMutedRef.current === isMuted) return;
+
+        isMutedRef.current = isMuted;
+
+        if (isMuted) {
+            stop("short");
+        } else if (!video.paused) {
+            start(() => video.currentTime, "short");
+        }
+    }, [videoRef, isMuted, start, stop]);
 
     return { toggleVideo, hasStarted };
 };

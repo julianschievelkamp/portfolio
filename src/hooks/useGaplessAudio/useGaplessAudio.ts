@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef } from "react";
 
-// Short fade-in and fade-out in seconds so start and stop in the middle of the wave do not click
-const FADE_IN_SECONDS = 0.02;
-const FADE_OUT_SECONDS = 0.03;
-// Longer fade-in on the very first start by the user in seconds
-const INITIAL_FADE_IN_SECONDS = 1;
+// "short" only avoids clicks when starting or stopping in the middle of the wave,
+// "long" gently blends the audio in and out
+export type AudioFade = "short" | "long";
+
+// Duration of the fade-in and fade-out in seconds
+const FADE_SECONDS: Record<AudioFade, number> = {
+    short: 0.02,
+    long: 0.3,
+};
 // Duration of the crossfade between the end and start of the loop in seconds (adjustable for testing)
 const CROSSFADE_SECONDS = 0.1;
 // How far ahead runs are scheduled and how often rescheduling happens
@@ -70,10 +74,8 @@ export const useGaplessAudio = (src?: string) => {
     const playingRef = useRef<PlayingLoop | null>(null);
     // Incremented on every start/stop so outdated asynchronous starts are discarded
     const requestRef = useRef(0);
-    // Remembers whether the sound has already been started once (only the first start fades in slowly)
-    const hasStartedRef = useRef(false);
 
-    const stop = useCallback(() => {
+    const stop = useCallback((fade: AudioFade = "long") => {
         requestRef.current += 1;
 
         const context = contextRef.current;
@@ -83,7 +85,7 @@ export const useGaplessAudio = (src?: string) => {
         clearInterval(playing.timer);
 
         const now = context.currentTime;
-        const stopTime = now + FADE_OUT_SECONDS;
+        const stopTime = now + FADE_SECONDS[fade];
 
         // All runs fade out on detached references, a new start is possible immediately
         playing.voices.forEach(({ gain, source }) => {
@@ -119,8 +121,8 @@ export const useGaplessAudio = (src?: string) => {
     // Starts the loop at the position supplied by the caller (seconds).
     // The position is only read after loading so audio and video stay in sync.
     const start = useCallback(
-        async (getOffset: () => number) => {
-            stop();
+        async (getOffset: () => number, fade: AudioFade = "long") => {
+            stop(fade);
             const request = requestRef.current;
 
             const buffer = await prepare();
@@ -136,10 +138,7 @@ export const useGaplessAudio = (src?: string) => {
             const voices = new Set<PlayingSource>();
             let nextStart = context.currentTime;
             let nextOffset = getOffset() % buffer.duration;
-            let nextFadeIn = hasStartedRef.current
-                ? FADE_IN_SECONDS
-                : INITIAL_FADE_IN_SECONDS;
-            hasStartedRef.current = true;
+            let nextFadeIn = FADE_SECONDS[fade];
 
             // Schedules a run from the offset. Its end fades out while the next one fades in.
             const scheduleVoice = () => {
@@ -147,9 +146,11 @@ export const useGaplessAudio = (src?: string) => {
                 const crossfade = Math.min(CROSSFADE_SECONDS, remaining);
                 const startTime = nextStart;
                 const endTime = startTime + remaining;
+                // Starting shortly before the end of the file must not fade in past the end
+                const fadeIn = Math.min(nextFadeIn, remaining);
                 const fadeOutStart = Math.max(
                     endTime - crossfade,
-                    startTime + nextFadeIn,
+                    startTime + fadeIn,
                 );
 
                 const source = context.createBufferSource();
@@ -157,7 +158,7 @@ export const useGaplessAudio = (src?: string) => {
 
                 const gain = context.createGain();
                 gain.gain.setValueAtTime(0, startTime);
-                gain.gain.linearRampToValueAtTime(1, startTime + nextFadeIn);
+                gain.gain.linearRampToValueAtTime(1, startTime + fadeIn);
                 gain.gain.setValueAtTime(1, fadeOutStart);
                 gain.gain.linearRampToValueAtTime(0, endTime);
 

@@ -148,13 +148,25 @@ describe("useVideoPlayback", () => {
             expect(audio.start).not.toHaveBeenCalled();
         });
 
-        it("starts the audio together with an autoplaying video when unmuted", () => {
+        it("starts the audio with a long fade together with an autoplaying video when unmuted", () => {
             renderPlayback({ isMuted: false });
 
-            expect(audio.start).toHaveBeenCalled();
+            expect(audio.start).toHaveBeenCalledTimes(1);
+            expect(audio.start.mock.calls[0][1]).toBeUndefined();
         });
 
-        it("starts the audio at the video position when unmuted during playback", () => {
+        it("starts the audio with a long fade once an unmuted video plays by itself", () => {
+            renderPlayback({ isActive: false, isMuted: false });
+
+            fireEvent(video, new Event("playing"));
+
+            expect(audio.start).toHaveBeenCalledWith(
+                expect.any(Function),
+                "long",
+            );
+        });
+
+        it("starts the audio quickly at the video position when unmuted during playback", () => {
             const { rerender } = renderPlayback();
             video.currentTime = 5;
 
@@ -162,15 +174,51 @@ describe("useVideoPlayback", () => {
 
             expect(audio.start).toHaveBeenCalledTimes(1);
             expect(audio.start.mock.calls[0][0]()).toBe(5);
+            expect(audio.start.mock.calls[0][1]).toBe("short");
         });
 
-        it("stops the audio when it is muted", () => {
+        it("does not start the audio when unmuted while the video is paused", () => {
+            const { rerender } = renderPlayback({ isActive: false });
+
+            rerender({
+                audioSrc: "/clip.ogg",
+                isActive: false,
+                isMuted: false,
+            });
+
+            expect(audio.start).not.toHaveBeenCalled();
+        });
+
+        it("stops the audio quickly when it is muted", () => {
             const { rerender } = renderPlayback({ isMuted: false });
             audio.stop.mockClear();
 
             rerender({ audioSrc: "/clip.ogg", isActive: true, isMuted: true });
 
             expect(audio.stop).toHaveBeenCalledTimes(1);
+            expect(audio.stop).toHaveBeenCalledWith("short");
+        });
+
+        it("stops the audio with a long fade when the video becomes inactive", () => {
+            const { rerender } = renderPlayback({ isMuted: false });
+            audio.stop.mockClear();
+
+            rerender({
+                audioSrc: "/clip.ogg",
+                isActive: false,
+                isMuted: false,
+            });
+
+            expect(audio.stop).toHaveBeenCalledWith("long");
+        });
+
+        it("stops the audio with a long fade on unmount", () => {
+            const { unmount } = renderPlayback({ isMuted: false });
+            audio.stop.mockClear();
+
+            unmount();
+
+            expect(audio.stop).toHaveBeenCalledWith();
         });
 
         it("does not restart a running audio loop when the video loops", () => {
@@ -183,13 +231,38 @@ describe("useVideoPlayback", () => {
             expect(audio.start).not.toHaveBeenCalled();
         });
 
-        it("stops the audio when the video is paused", () => {
+        it("stops the audio quickly when the video is paused by click", () => {
             const { result } = renderPlayback({ isMuted: false });
             audio.stop.mockClear();
 
             act(() => result.current.toggleVideo());
 
             expect(audio.stop).toHaveBeenCalledTimes(1);
+            expect(audio.stop).toHaveBeenCalledWith("short");
+        });
+
+        it("starts the audio quickly when the video is resumed by click", () => {
+            const { result } = renderPlayback({ isMuted: false });
+            act(() => result.current.toggleVideo());
+            audio.start.mockClear();
+
+            act(() => result.current.toggleVideo());
+
+            expect(audio.start).toHaveBeenCalledWith(
+                expect.any(Function),
+                "short",
+            );
+        });
+
+        it("uses a long fade again after a click was handled", () => {
+            const { result } = renderPlayback({ isMuted: false });
+            act(() => result.current.toggleVideo());
+            act(() => result.current.toggleVideo());
+            audio.stop.mockClear();
+
+            act(() => video.pause());
+
+            expect(audio.stop).toHaveBeenCalledWith("long");
         });
 
         it("prepares the audio when resuming an unmuted video", () => {
