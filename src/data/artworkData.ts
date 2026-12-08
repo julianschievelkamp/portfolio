@@ -73,7 +73,10 @@ import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
 import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
 
 import Epilogue from "assets/artworks/epilogue/epilogue.jpg";
-import EpilogueDepth from "assets/artworks/epilogue/epilogue_depth.png";
+import EpilogueFront from "assets/artworks/epilogue/epilogue_front.png";
+import EpilogueFrontDepth from "assets/artworks/epilogue/epilogue_front_depth.png";
+import EpilogueBack from "assets/artworks/epilogue/epilogue_back.jpg";
+import EpilogueBackDepth from "assets/artworks/epilogue/epilogue_back_depth.png";
 import EpilogueThumbnail from "assets/artworks/epilogue/epilogue_thumbnail.jpg";
 
 import Kiyoshi from "assets/artworks/kiyoshi/kiyoshi.jpg";
@@ -542,8 +545,11 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${EpilogueThumbnail} 600w, ${Epilogue} 1200w`,
         },
         parallax: {
-            kind: "single",
-            depthMap: EpilogueDepth,
+            kind: "layers",
+            background: EpilogueBack,
+            backgroundDepthMap: EpilogueBackDepth,
+            foreground: EpilogueFront,
+            foregroundDepthMap: EpilogueFrontDepth,
         },
         title: "EPILOGUE",
         type: "analog photograph",
