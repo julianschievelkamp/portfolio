@@ -85,7 +85,10 @@ import Maya1Depth from "assets/artworks/maya_1/maya_1_depth.png";
 import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 
 import Maya2 from "assets/artworks/maya_2/maya_2.jpg";
-import Maya2Depth from "assets/artworks/maya_2/maya_2_depth.png";
+import Maya2Front from "assets/artworks/maya_2/maya_2_front.png";
+import Maya2FrontDepth from "assets/artworks/maya_2/maya_2_front_depth.png";
+import Maya2Back from "assets/artworks/maya_2/maya_2_back.jpg";
+import Maya2BackDepth from "assets/artworks/maya_2/maya_2_back_depth.png";
 import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
 
 import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
@@ -410,10 +413,12 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
         },
         parallax: {
-            focus: 0.8,
             strength: 0.01,
-            kind: "single",
-            depthMap: Maya2Depth,
+            kind: "layers",
+            background: Maya2Back,
+            backgroundDepthMap: Maya2BackDepth,
+            foreground: Maya2Front,
+            foregroundDepthMap: Maya2FrontDepth,
         },
         title: "MAYA II",
         type: "digital photograph",
