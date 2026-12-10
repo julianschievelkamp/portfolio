@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { ParallaxData } from "data/artworkData";
+import { DRIFT_AMPLITUDE } from "utils/loopMotion/loopMotion";
 import {
-    createParallaxRenderer,
-    type ParallaxLayer,
-} from "utils/parallaxRenderer/parallaxRenderer";
+    DEFAULT_FOCUS,
+    DEFAULT_STRENGTH,
+    loadLayers,
+} from "utils/parallaxLayers/parallaxLayers";
+import { createParallaxRenderer } from "utils/parallaxRenderer/parallaxRenderer";
 import { subscribeToTilt, type Tilt } from "utils/deviceTilt/deviceTilt";
-
-export const DEFAULT_FOCUS = 0.5;
-export const DEFAULT_STRENGTH = 0.03;
 
 // Without mouse or tilt input for this long, the image drifts slowly on its own
 const IDLE_DELAY = 1500;
@@ -65,42 +65,6 @@ export const getCanvasPixelRatio = ({
     );
 };
 
-const loadImage = (src: string) =>
-    new Promise<HTMLImageElement>((resolve, reject) => {
-        const image = new Image();
-        image.decoding = "async";
-        image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error(`Could not load ${src}`));
-        image.src = src;
-    });
-
-const loadLayers = async (
-    image: string,
-    parallax: ParallaxData,
-): Promise<ParallaxLayer[]> => {
-    if (parallax.kind === "single") {
-        const [source, depthMap] = await Promise.all([
-            loadImage(image),
-            loadImage(parallax.depthMap),
-        ]);
-
-        return [{ image: source, depth: depthMap }];
-    }
-
-    const [background, backgroundDepth, foreground, foregroundDepth] =
-        await Promise.all([
-            loadImage(parallax.background),
-            loadImage(parallax.backgroundDepthMap),
-            loadImage(parallax.foreground),
-            loadImage(parallax.foregroundDepthMap),
-        ]);
-
-    return [
-        { image: background, depth: backgroundDepth },
-        { image: foreground, depth: foregroundDepth },
-    ];
-};
-
 const clamp = (value: number, min: number, max: number) =>
     Math.min(Math.max(value, min), max);
 
@@ -133,8 +97,8 @@ const mix = (from: Tilt, to: Tilt, amount: number): Tilt => ({
 });
 
 const getIdleDrift = (time: number): Tilt => ({
-    x: Math.sin(time * 0.0006) * 0.6,
-    y: Math.cos(time * 0.00045) * 0.35,
+    x: Math.sin(time * 0.0006) * DRIFT_AMPLITUDE.x,
+    y: Math.cos(time * 0.00045) * DRIFT_AMPLITUDE.y,
 });
 
 // Renders the parallax effect into the canvas. Follows the mouse on desktop and the tilt
