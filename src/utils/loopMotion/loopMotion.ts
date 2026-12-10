@@ -4,7 +4,7 @@ import type { Tilt } from "utils/deviceTilt/deviceTilt";
 export const DRIFT_AMPLITUDE: Tilt = { x: 0.6, y: 0.35 };
 
 // Rounds around the ellipse per loop
-const ROUNDS = 1;
+const ROUNDS = 2;
 
 // Viewing direction for one frame of the loop, at constant speed around the ellipse. The
 // frame after the last one would be the first again, so the video loops without a seam.
