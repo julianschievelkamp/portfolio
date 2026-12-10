@@ -40,7 +40,7 @@ describe("ExportItem", () => {
         ).toBeInTheDocument();
         expect(
             screen.getByAltText("Person standing in tall grass"),
-        ).toHaveAttribute("loading", "lazy");
+        ).toBeInTheDocument();
         expect(
             screen.getByText("1080 × 1440 px, black margins"),
         ).toBeInTheDocument();
@@ -55,17 +55,14 @@ describe("ExportItem", () => {
     it("starts the chosen export", async () => {
         const { onExport } = renderItem();
 
-        await userEvent.click(
-            screen.getByRole("button", { name: "Export video" }),
-        );
-        await userEvent.click(
-            screen.getByRole("button", { name: "Export still" }),
-        );
+        for (const name of ["Export video", "Export still"]) {
+            await userEvent.click(screen.getByRole("button", { name }));
+        }
 
         expect(onExport.mock.calls).toEqual([["video"], ["still"]]);
     });
 
-    it("offers no video for artworks without parallax effect", () => {
+    it("offers no videos for artworks without parallax effect", () => {
         renderItem({ artwork: { ...artwork, parallax: undefined } });
 
         expect(

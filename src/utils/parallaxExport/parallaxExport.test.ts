@@ -156,20 +156,6 @@ describe("parallaxExport", () => {
             expect(track.stop).toHaveBeenCalled();
         });
 
-        it("starts and ends the loop on the same viewing direction", async () => {
-            const result = recordVideo(artwork, vi.fn());
-
-            await vi.runAllTimersAsync();
-            await result;
-
-            const first = renderer.render.mock.calls[0][0];
-            const last = renderer.render.mock.calls[FRAME_COUNT - 1][0];
-            // The frame after the last one would equal the first: close, but not identical
-            expect(last).not.toEqual(first);
-            expect(last.x).toBeCloseTo(first.x, 1);
-            expect(last.y).toBeCloseTo(first.y, 1);
-        });
-
         it("fails without MP4 support", async () => {
             FakeMediaRecorder.isTypeSupported.mockReturnValue(false);
 

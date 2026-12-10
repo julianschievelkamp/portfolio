@@ -30,7 +30,7 @@ const Export = () => {
 
     return (
         <StyledExport>
-            <Headline>Instagram Export</Headline>
+            <Headline>Instagram export</Headline>
             <Text margin="0 0 1rem" textAlign="center">
                 Videos loop for {LOOP_DURATION / 1000} seconds and are recorded
                 in real time. Keep this tab visible until the download starts.
