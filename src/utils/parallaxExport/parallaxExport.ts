@@ -5,7 +5,7 @@ import {
     parseAspectRatio,
 } from "utils/exportLayout/exportLayout";
 import { pickVideoMimeType } from "utils/exportFile/exportFile";
-import { getLoopTilt } from "utils/loopMotion/loopMotion";
+import { createLoopMotion } from "utils/loopMotion/loopMotion";
 import {
     DEFAULT_FOCUS,
     DEFAULT_STRENGTH,
@@ -133,6 +133,8 @@ export const recordVideo = async (
         // fires it once the first frame arrives, which would wait forever
         recorder.start();
 
+        // A new random movement for every video
+        const getLoopTilt = createLoopMotion();
         const start = performance.now();
 
         for (let frame = 0; frame < FRAME_COUNT; frame++) {
