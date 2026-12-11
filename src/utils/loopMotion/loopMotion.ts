@@ -1,7 +1,7 @@
 import type { Tilt } from "utils/deviceTilt/deviceTilt";
 
 // Largest viewing direction of the slow drift without mouse or tilt input, per axis
-export const DRIFT_AMPLITUDE: Tilt = { x: 0.75, y: 0.5 };
+export const DRIFT_AMPLITUDE: Tilt = { x: 0.6, y: 0.35 };
 // Largest viewing direction of the exported loop, per axis. Close to the full movement
 // that tilting reaches, but short of it, since nobody holds the phone at its limit.
 export const LOOP_AMPLITUDE: Tilt = { x: 0.9, y: 0.9 };
@@ -10,7 +10,7 @@ export const LOOP_AMPLITUDE: Tilt = { x: 0.9, y: 0.9 };
 // only, so every swing ends where it started and the video loops without a seam.
 const HARMONICS = [1, 2, 3, 4];
 // Near the center the effect is barely visible. Within this share of the amplitude...
-export const CENTER_RADIUS = 0.35;
+export const CENTER_RADIUS = 0.25;
 // ...the movement may spend at most this share of the loop
 export const MAX_CENTER_SHARE = 0.05;
 // Random movements tried until one avoids the center, the best one is used otherwise
