@@ -12,8 +12,11 @@ import { subscribeToTilt, type Tilt } from "utils/deviceTilt/deviceTilt";
 
 // Without mouse or tilt input for this long, the image drifts slowly on its own
 const IDLE_DELAY = 1500;
-// Share of the remaining distance covered per frame, smooths the movement
-const SMOOTHING = 0.08;
+// Share of the remaining distance covered per frame (at 60 fps), smooths the movement.
+const SMOOTHING = 0.15;
+const TILT_SMOOTHING = 0.1;
+// Frame duration the smoothing values refer to, so the speed is the same at any frame rate
+const REFERENCE_FRAME = 1000 / 60;
 // Duration of the soft transition whenever the image switches between following the
 // input and drifting on its own, e.g. when the mouse leaves or enters the browser window
 const TRANSITION_DURATION = 1000;
@@ -140,6 +143,7 @@ export const useParallaxEffect = (
             let target = CENTER;
             let current = CENTER;
             let lastInput = -Infinity;
+            let lastFrame: number | null = null;
             let hasPointer = false;
             let unsubscribeTilt: (() => void) | null = null;
             // Zoom from 0 (matches the regular image) to 1 (full effect)
@@ -251,6 +255,7 @@ export const useParallaxEffect = (
             const stop = () => {
                 cancelAnimationFrame(frame);
                 frame = 0;
+                lastFrame = null;
                 window.removeEventListener("pointermove", handlePointerMove);
                 window.removeEventListener("pointerout", handlePointerOut);
                 unsubscribeTilt?.();
@@ -266,10 +271,18 @@ export const useParallaxEffect = (
                 zoom = zoomFrom + (zoomTo - zoomFrom) * easeOut(zoomProgress);
 
                 const goal = getGoal(time);
-                current = {
-                    x: current.x + (goal.x - current.x) * SMOOTHING,
-                    y: current.y + (goal.y - current.y) * SMOOTHING,
-                };
+                const isFollowingTilt = mode === "follow" && !hasPointer;
+                // Elapsed time in reference frames, the very first frame counts as one
+                const frames =
+                    lastFrame === null
+                        ? 1
+                        : (time - lastFrame) / REFERENCE_FRAME;
+                lastFrame = time;
+                const amount =
+                    1 -
+                    (1 - (isFollowingTilt ? TILT_SMOOTHING : SMOOTHING)) **
+                        frames;
+                current = mix(current, goal, amount);
                 draw();
 
                 // Zoomed out completely: the canvas now matches the image and can hide

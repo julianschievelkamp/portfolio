@@ -161,9 +161,9 @@ describe("deviceTilt", () => {
         subscribeToTilt(listener);
 
         tiltDevice(90, 0, 0);
-        tiltDevice(87, 0, 0);
+        tiltDevice(88, 0, 0);
 
-        expect(listener.mock.lastCall?.[0].y).toBeCloseTo(-0.6, 1);
+        expect(listener.mock.lastCall?.[0].y).toBeCloseTo(-0.5, 1);
     });
 
     it("recenters quickly when the device is held in a new position", () => {
@@ -178,7 +178,7 @@ describe("deviceTilt", () => {
         expect(listener.mock.lastCall?.[0].y).toBeCloseTo(0, 1);
 
         // Tilting now works relative to the upright position
-        tiltDevice(87, 0);
+        tiltDevice(88, 0);
         expect(listener.mock.lastCall?.[0].y).toBeLessThan(-0.4);
     });
 
@@ -188,7 +188,7 @@ describe("deviceTilt", () => {
         subscribeToTilt(listener);
 
         tiltDevice(40, 0);
-        for (let event = 0; event < 600; event += 1) tiltDevice(40, 4);
+        for (let event = 0; event < 600; event += 1) tiltDevice(40, 3.2);
 
         expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.8);
     });
@@ -215,9 +215,9 @@ describe("deviceTilt", () => {
 
         // Tilting the top edge (beta) moves the image sideways in landscape
         tiltDevice(40, 0);
-        tiltDevice(43, 0);
+        tiltDevice(42, 0);
 
-        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.6, 1);
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.5, 1);
         expect(listener.mock.lastCall?.[0].y).toBeCloseTo(0);
     });
 
@@ -238,9 +238,9 @@ describe("deviceTilt", () => {
 
         // Held in portrait: tilting the side edges (gamma) moves the image sideways
         tiltDevice(40, 0);
-        tiltDevice(40, 3);
+        tiltDevice(40, 2);
 
-        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.6, 1);
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.5, 1);
         expect(listener.mock.lastCall?.[0].y).toBeCloseTo(0);
     });
 

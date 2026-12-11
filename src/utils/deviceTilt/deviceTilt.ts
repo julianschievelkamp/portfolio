@@ -18,14 +18,14 @@ type OrientationEventConstructor = typeof DeviceOrientationEvent & {
 
 // Tilt angle in degrees that corresponds to the full movement. Phones are tilted only
 // slightly in practice, so a small angle already reaches the full movement.
-const MAX_ANGLE = 5;
+const MAX_ANGLE = 4;
 // Rotation in degrees beyond which the device counts as held differently (e.g. switched
 // from lying flat to upright). The rest position then quickly catches up with it.
 const RECENTER_ANGLE = 45;
 // Catching up ends once the rest position is this close (in degrees)
-const RECENTER_DONE_ANGLE = 0.25;
+const RECENTER_DONE_ANGLE = 0.1;
 // Share of the remaining distance caught up per sensor event while catching up
-const RECENTER_SPEED = 0.1;
+const RECENTER_SPEED = 0.12;
 
 const DEG_TO_RAD = Math.PI / 180;
 const RAD_TO_DEG = 180 / Math.PI;
