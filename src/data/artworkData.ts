@@ -244,6 +244,7 @@ export const artworkData: ArtworkData[] = [
         },
         parallax: {
             focus: 0.3,
+            strength: 0.02,
             kind: "single",
             depthMap: ViscosityDepth,
         },
