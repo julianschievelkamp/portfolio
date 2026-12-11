@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+    MAX_EVENT_GAP,
+    RETURN_HALF_LIFE,
     getTiltPermission,
     requestTiltPermission,
     resetDeviceTilt,
@@ -31,12 +33,18 @@ const tiltDevice = (beta: number, gamma: number, alpha = 0) => {
 };
 
 describe("deviceTilt", () => {
+    // Sensor events arrive at this time, so a test controls how much time passes
+    let now = 0;
+
     beforeEach(() => {
         resetDeviceTilt();
         mockTouchDevice(true);
+        now = 0;
+        vi.spyOn(performance, "now").mockImplementation(() => now);
     });
 
     afterEach(() => {
+        vi.restoreAllMocks();
         resetDeviceTilt();
         vi.unstubAllGlobals();
     });
@@ -182,15 +190,47 @@ describe("deviceTilt", () => {
         expect(listener.mock.lastCall?.[0].y).toBeLessThan(-0.4);
     });
 
-    it("keeps a held tilt within the tilt range", () => {
+    it("glides back to the center while a tilt is held", () => {
         vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
         const listener = vi.fn();
         subscribeToTilt(listener);
 
         tiltDevice(40, 0);
-        for (let event = 0; event < 600; event += 1) tiltDevice(40, 3.2);
-
+        tiltDevice(40, 3.2);
         expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.8);
+
+        // Held for one half-life at 60 events per second: halfway back to the center
+        for (
+            let event = 0;
+            event < (RETURN_HALF_LIFE / 1000) * 60;
+            event += 1
+        ) {
+            now += 1000 / 60;
+            tiltDevice(40, 3.2);
+        }
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0.4, 1);
+
+        // Held much longer: centered
+        for (let event = 0; event < 1200; event += 1) {
+            now += 1000 / 60;
+            tiltDevice(40, 3.2);
+        }
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(0, 1);
+    });
+
+    it("does not jump to the center after a pause between sensor events", () => {
+        vi.stubGlobal("DeviceOrientationEvent", FakeOrientationEvent);
+        const listener = vi.fn();
+        subscribeToTilt(listener);
+
+        tiltDevice(40, 0);
+        now += 10_000;
+        tiltDevice(40, 3.2);
+
+        // Only the longest counted gap passes, not the whole pause
+        expect(listener.mock.lastCall?.[0].x).toBeCloseTo(
+            0.8 * 0.5 ** (MAX_EVENT_GAP / RETURN_HALF_LIFE),
+        );
     });
 
     it("stays at the edge when tilted beyond the range and reacts when tilted back", () => {

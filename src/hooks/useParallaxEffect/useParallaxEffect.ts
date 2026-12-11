@@ -13,8 +13,8 @@ import { subscribeToTilt, type Tilt } from "utils/deviceTilt/deviceTilt";
 // Without mouse or tilt input for this long, the image drifts slowly on its own
 const IDLE_DELAY = 1500;
 // Share of the remaining distance covered per frame (at 60 fps), smooths the movement.
-const SMOOTHING = 0.15;
-const TILT_SMOOTHING = 0.1;
+const SMOOTHING = 0.16;
+const TILT_SMOOTHING = 0.12;
 // Frame duration the smoothing values refer to, so the speed is the same at any frame rate
 const REFERENCE_FRAME = 1000 / 60;
 // Duration of the soft transition whenever the image switches between following the

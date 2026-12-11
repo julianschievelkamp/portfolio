@@ -26,6 +26,11 @@ const RECENTER_ANGLE = 45;
 const RECENTER_DONE_ANGLE = 0.1;
 // Share of the remaining distance caught up per sensor event while catching up
 const RECENTER_SPEED = 0.12;
+// Time in ms after which a held tilt has returned halfway to the center. Like the native
+// effect, the image reacts to movement and then glides back, so the artwork rests centered.
+export const RETURN_HALF_LIFE = 1000;
+// Longest gap between two sensor events that still counts, so a pause causes no jump
+export const MAX_EVENT_GAP = 100;
 
 const DEG_TO_RAD = Math.PI / 180;
 const RAD_TO_DEG = 180 / Math.PI;
@@ -42,6 +47,7 @@ interface Quaternion {
 let permission: TiltPermission | null = null;
 let baseline: Quaternion | null = null;
 let isRecentering = false;
+let lastEventTime: number | null = null;
 let isListening = false;
 
 const permissionListeners = new Set<() => void>();
@@ -152,18 +158,21 @@ const getRelativeAngles = (from: Quaternion, to: Quaternion) => {
 };
 
 // Share of the rest position's distance to the current orientation it covers per sensor event.
-// Within the tilt range it stays put, so a held tilt keeps its effect. Tilted further, it is
-// pulled along just enough that the image stays at the edge and reacts right away when tilted
-// back. A clearly different way of holding the device is caught up until the image is
-// centered again, so tilting works from the new position right away.
-const getBaselineDrift = (angle: number) => {
+// It always follows slowly, so a held tilt glides back to the center over time. Tilted beyond
+// the range, it is pulled along at least enough that the image stays at the edge and reacts
+// right away when tilted back. A clearly different way of holding the device is caught up
+// until the image is centered again, so tilting works from the new position right away.
+const getBaselineDrift = (angle: number, elapsed: number) => {
     if (angle > RECENTER_ANGLE) isRecentering = true;
     if (angle < RECENTER_DONE_ANGLE) isRecentering = false;
 
     if (isRecentering) return RECENTER_SPEED;
-    if (angle > MAX_ANGLE) return (1 - MAX_ANGLE / angle) * RECENTER_SPEED;
 
-    return 0;
+    const returnDrift = 1 - 0.5 ** (elapsed / RETURN_HALF_LIFE);
+    const edgeDrift =
+        angle > MAX_ANGLE ? (1 - MAX_ANGLE / angle) * RECENTER_SPEED : 0;
+
+    return Math.max(returnDrift, edgeDrift);
 };
 
 // Swaps the axes so "left" and "up" stay the same in landscape and upside down
@@ -185,11 +194,18 @@ const handleOrientation = (event: DeviceOrientationEvent) => {
         event.gamma,
     );
 
+    const now = performance.now();
+    const elapsed = Math.min(now - (lastEventTime ?? now), MAX_EVENT_GAP);
+    lastEventTime = now;
+
     baseline ??= orientation;
     baseline = approach(
         baseline,
         orientation,
-        getBaselineDrift(getRelativeAngles(baseline, orientation).total),
+        getBaselineDrift(
+            getRelativeAngles(baseline, orientation).total,
+            elapsed,
+        ),
     );
 
     const { beta, gamma } = getRelativeAngles(baseline, orientation);
@@ -210,6 +226,7 @@ const updateListening = () => {
     isListening = shouldListen;
     baseline = null;
     isRecentering = false;
+    lastEventTime = null;
 
     if (shouldListen) {
         window.addEventListener("deviceorientation", handleOrientation);
