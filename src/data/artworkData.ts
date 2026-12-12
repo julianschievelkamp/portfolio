@@ -80,7 +80,10 @@ import EpilogueBackDepth from "assets/artworks/epilogue/epilogue_back_depth.png"
 import EpilogueThumbnail from "assets/artworks/epilogue/epilogue_thumbnail.jpg";
 
 import Kiyoshi from "assets/artworks/kiyoshi/kiyoshi.jpg";
-import KiyoshiDepth from "assets/artworks/kiyoshi/kiyoshi_depth.png";
+import KiyoshiFront from "assets/artworks/kiyoshi/kiyoshi_front.png";
+import KiyoshiFrontDepth from "assets/artworks/kiyoshi/kiyoshi_front_depth.png";
+import KiyoshiBack from "assets/artworks/kiyoshi/kiyoshi_back.jpg";
+import KiyoshiBackDepth from "assets/artworks/kiyoshi/kiyoshi_back_depth.png";
 import KiyoshiThumbnail from "assets/artworks/kiyoshi/kiyoshi_thumbnail.jpg";
 
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
@@ -336,8 +339,11 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
         },
         parallax: {
-            kind: "single",
-            depthMap: KiyoshiDepth,
+            kind: "layers",
+            background: KiyoshiBack,
+            backgroundDepthMap: KiyoshiBackDepth,
+            foreground: KiyoshiFront,
+            foregroundDepthMap: KiyoshiFrontDepth,
         },
         title: "KIYOSHI",
         type: "digital artwork",
