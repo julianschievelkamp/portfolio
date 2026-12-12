@@ -339,6 +339,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
         },
         parallax: {
+            strength: 0.04,
             kind: "layers",
             background: KiyoshiBack,
             backgroundDepthMap: KiyoshiBackDepth,
