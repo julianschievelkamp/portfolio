@@ -109,7 +109,10 @@ import TranscendingEgoBackDepth from "assets/artworks/transcending_ego/transcend
 import TranscendingEgoThumbnail from "assets/artworks/transcending_ego/transcending_ego_thumbnail.jpg";
 
 import Versus1 from "assets/artworks/versus_1/versus_1.jpg";
-import Versus1Depth from "assets/artworks/versus_1/versus_1_depth.png";
+import Versus1Front from "assets/artworks/versus_1/versus_1_front.png";
+import Versus1FrontDepth from "assets/artworks/versus_1/versus_1_front_depth.png";
+import Versus1Back from "assets/artworks/versus_1/versus_1_back.jpg";
+import Versus1BackDepth from "assets/artworks/versus_1/versus_1_back_depth.png";
 import Versus1Thumbnail from "assets/artworks/versus_1/versus_1_thumbnail.jpg";
 import Versus1Video from "assets/artworks/versus_1/versus_1.mp4";
 import Versus1Audio from "assets/artworks/versus_1/versus_1.ogg";
@@ -214,10 +217,11 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${Versus1Thumbnail} 600w, ${Versus1} 1200w`,
         },
         parallax: {
-            focus: 0.3,
-            strength: 0.04,
-            kind: "single",
-            depthMap: Versus1Depth,
+            kind: "layers",
+            background: Versus1Back,
+            backgroundDepthMap: Versus1BackDepth,
+            foreground: Versus1Front,
+            foregroundDepthMap: Versus1FrontDepth,
         },
         title: "VERSUS I",
         type: "analog photograph",
