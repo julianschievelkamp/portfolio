@@ -236,7 +236,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${Versus2Thumbnail} 600w, ${Versus2} 1200w`,
         },
         parallax: {
-            strength: 0.02,
+            strength: 0.025,
             kind: "single",
             depthMap: Versus2Depth,
         },
