@@ -281,21 +281,6 @@ export const artworkData: ArtworkData[] = [
         year: "2019",
     },
     {
-        alt: "Figure in a teddy bear costume walking through sand dunes, a faint rainbow in the sky.",
-        aspectRatio: "1/1",
-        image: {
-            src: Mimikry,
-            srcSet: `${MimikryThumbnail} 600w, ${Mimikry} 1200w`,
-        },
-        parallax: {
-            kind: "single",
-            depthMap: MimikryDepth,
-        },
-        title: "MIMIKRY",
-        type: "analog photograph",
-        year: "2018",
-    },
-    {
         alt: "Silver-clad figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
         aspectRatio: "1/1",
         image: {
@@ -335,6 +320,21 @@ export const artworkData: ArtworkData[] = [
         type: "digital artwork",
         video: { src: DopplerVideo, audioSrc: DopplerAudio },
         year: "2021",
+    },
+    {
+        alt: "Figure in a teddy bear costume walking through sand dunes, a faint rainbow in the sky.",
+        aspectRatio: "1/1",
+        image: {
+            src: Mimikry,
+            srcSet: `${MimikryThumbnail} 600w, ${Mimikry} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: MimikryDepth,
+        },
+        title: "MIMIKRY",
+        type: "analog photograph",
+        year: "2018",
     },
     {
         alt: "Figure from behind in a sculptural camouflage garment with horn shapes, a red apple falling beside them.",
