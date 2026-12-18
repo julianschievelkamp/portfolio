@@ -98,7 +98,10 @@ import Maya2BackDepth from "assets/artworks/maya_2/maya_2_back_depth.png";
 import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
 
 import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
-import MimikryDepth from "assets/artworks/mimikry/mimikry_depth.png";
+import MimikryFront from "assets/artworks/mimikry/mimikry_front.png";
+import MimikryFrontDepth from "assets/artworks/mimikry/mimikry_front_depth.png";
+import MimikryBack from "assets/artworks/mimikry/mimikry_back.jpg";
+import MimikryBackDepth from "assets/artworks/mimikry/mimikry_back_depth.png";
 import MimikryThumbnail from "assets/artworks/mimikry/mimikry_thumbnail.jpg";
 
 import TranscendingEgo from "assets/artworks/transcending_ego/transcending_ego.jpg";
@@ -329,8 +332,11 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${MimikryThumbnail} 600w, ${Mimikry} 1200w`,
         },
         parallax: {
-            kind: "single",
-            depthMap: MimikryDepth,
+            kind: "layers",
+            background: MimikryBack,
+            backgroundDepthMap: MimikryBackDepth,
+            foreground: MimikryFront,
+            foregroundDepthMap: MimikryFrontDepth,
         },
         title: "MIMIKRY",
         type: "analog photograph",
