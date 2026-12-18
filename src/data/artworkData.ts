@@ -87,7 +87,6 @@ import KiyoshiBackDepth from "assets/artworks/kiyoshi/kiyoshi_back_depth.png";
 import KiyoshiThumbnail from "assets/artworks/kiyoshi/kiyoshi_thumbnail.jpg";
 
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
-import Maya1Depth from "assets/artworks/maya_1/maya_1_depth.png";
 import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 
 import Maya2 from "assets/artworks/maya_2/maya_2.jpg";
@@ -417,12 +416,6 @@ export const artworkData: ArtworkData[] = [
         image: {
             src: Maya1,
             srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
-        },
-        parallax: {
-            focus: 0.8,
-            strength: 0.01,
-            kind: "single",
-            depthMap: Maya1Depth,
         },
         title: "MAYA I",
         type: "digital photograph",
