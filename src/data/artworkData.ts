@@ -32,7 +32,6 @@ import BiancaBackDepth from "assets/artworks/bianca/bianca_back_depth.png";
 import BiancaThumbnail from "assets/artworks/bianca/bianca_thumbnail.jpg";
 
 import Consciousness from "assets/artworks/consciousness/consciousness.jpg";
-import ConsciousnessDepth from "assets/artworks/consciousness/consciousness_depth.png";
 import ConsciousnessThumbnail from "assets/artworks/consciousness/consciousness_thumbnail.jpg";
 import ConsciousnessVideo from "assets/artworks/consciousness/consciousness.mp4";
 import ConsciousnessAudio from "assets/artworks/consciousness/consciousness.ogg";
@@ -399,11 +398,6 @@ export const artworkData: ArtworkData[] = [
         image: {
             src: Consciousness,
             srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
-        },
-        parallax: {
-            focus: 0.3,
-            kind: "single",
-            depthMap: ConsciousnessDepth,
         },
         title: "CONSCIOUSNESS",
         type: "digital photograph",
