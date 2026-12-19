@@ -165,13 +165,29 @@ export type ImageData = {
     thumbnailMargin?: string;
 };
 
+export type PrintSize = {
+    // Dimensions of the print in centimeters
+    width: number;
+    height: number;
+    // Final price in euros
+    price: number;
+    // Number of prints in the limited edition of this size
+    edition: number;
+};
+
+export type PrintData = {
+    sizes: PrintSize[];
+};
+
 export type ArtworkData = {
     alt: string;
     aspectRatio: string;
     parallax?: ParallaxData;
     image: ImageData;
+    // Artworks without print data cannot be requested as a print
+    print?: PrintData;
     title: string;
-    type: "analog photograph" | "digital photograph" | "digital artwork";
+    type: "analog photo" | "digital photo" | "digital render";
     video?: VideoData;
     year: string;
 };
@@ -190,8 +206,16 @@ export const artworkData: ArtworkData[] = [
             kind: "single",
             depthMap: DadaYagaDepth,
         },
+        // TODO: Placeholder values, replace with real sizes, prices and editions
+        print: {
+            sizes: [
+                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 50, height: 50, price: 320, edition: 10 },
+                { width: 70, height: 70, price: 540, edition: 5 },
+            ],
+        },
         title: "DADA YAGA",
-        type: "analog photograph",
+        type: "analog photo",
         year: "2018",
     },
     {
@@ -206,7 +230,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: AndromedaDepth,
         },
         title: "ANDROMEDA",
-        type: "analog photograph",
+        type: "analog photo",
         video: { src: AndromedaVideo, audioSrc: AndromedaAudio },
         year: "2018",
     },
@@ -225,7 +249,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: Versus1FrontDepth,
         },
         title: "VERSUS I",
-        type: "analog photograph",
+        type: "analog photo",
         video: { src: Versus1Video, audioSrc: Versus1Audio },
         year: "2018",
     },
@@ -242,7 +266,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: Versus2Depth,
         },
         title: "VERSUS II",
-        type: "analog photograph",
+        type: "analog photo",
         year: "2018",
     },
     {
@@ -259,7 +283,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: ViscosityDepth,
         },
         title: "VISCOSITY",
-        type: "digital artwork",
+        type: "digital render",
         video: { src: ViscosityVideo, audioSrc: ViscosityAudio },
         year: "2021",
     },
@@ -277,7 +301,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: AuraDepth,
         },
         title: "AURA",
-        type: "analog photograph",
+        type: "analog photo",
         video: { src: AuraVideo, audioSrc: AuraAudio },
         year: "2019",
     },
@@ -298,7 +322,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: ACuriousThingFrontDepth,
         },
         title: "A CURIOUS THING",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2017",
     },
     {
@@ -318,7 +342,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DopplerFrontDepth,
         },
         title: "DOPPLER I",
-        type: "digital artwork",
+        type: "digital render",
         video: { src: DopplerVideo, audioSrc: DopplerAudio },
         year: "2021",
     },
@@ -337,7 +361,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: MimikryFrontDepth,
         },
         title: "MIMIKRY",
-        type: "analog photograph",
+        type: "analog photo",
         year: "2018",
     },
     {
@@ -356,7 +380,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: KiyoshiFrontDepth,
         },
         title: "KIYOSHI",
-        type: "digital artwork",
+        type: "digital render",
         year: "2022",
     },
     {
@@ -371,7 +395,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: XVIIDepth,
         },
         title: "XVII",
-        type: "digital artwork",
+        type: "digital render",
         year: "2022",
     },
     {
@@ -389,7 +413,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: TranscendingEgoFrontDepth,
         },
         title: "TRANSCENDING EGO",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2017",
     },
     {
@@ -400,7 +424,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
         },
         title: "CONSCIOUSNESS",
-        type: "digital photograph",
+        type: "digital photo",
         video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
         year: "2017",
     },
@@ -412,7 +436,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
         },
         title: "MAYA I",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2017",
     },
     {
@@ -431,7 +455,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: Maya2FrontDepth,
         },
         title: "MAYA II",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2017",
     },
     {
@@ -450,8 +474,16 @@ export const artworkData: ArtworkData[] = [
             foreground: ApopheniaFront,
             foregroundDepthMap: ApopheniaFrontDepth,
         },
+        // TODO: Placeholder values, replace with real sizes, prices and editions
+        print: {
+            sizes: [
+                { width: 30, height: 43, price: 180, edition: 25 },
+                { width: 42, height: 61, price: 320, edition: 10 },
+                { width: 60, height: 87, price: 540, edition: 5 },
+            ],
+        },
         title: "APOPHENIA",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2016",
     },
     {
@@ -470,7 +502,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: BiancaFrontDepth,
         },
         title: "BIANCA",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2016",
     },
     {
@@ -487,7 +519,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: CoriolisDepth,
         },
         title: "CORIOLIS",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2017",
     },
     {
@@ -504,8 +536,16 @@ export const artworkData: ArtworkData[] = [
             foreground: DNA1Front,
             foregroundDepthMap: DNA1FrontDepth,
         },
+        // TODO: Placeholder values, replace with real sizes, prices and editions
+        print: {
+            sizes: [
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 60, height: 90, price: 540, edition: 5 },
+            ],
+        },
         title: "DNA (XY) I",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2017",
     },
     {
@@ -525,7 +565,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DNA2FrontDepth,
         },
         title: "DNA (XY) II",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2017",
     },
     {
@@ -541,7 +581,7 @@ export const artworkData: ArtworkData[] = [
             thumbnailMargin: "-6% 0 0",
         },
         title: "DANIELA",
-        type: "analog photograph",
+        type: "analog photo",
         year: "2016",
     },
     {
@@ -559,7 +599,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: EpilogueFrontDepth,
         },
         title: "EPILOGUE",
-        type: "analog photograph",
+        type: "analog photo",
         year: "2018",
     },
 ];

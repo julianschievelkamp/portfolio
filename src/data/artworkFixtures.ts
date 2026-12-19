@@ -9,7 +9,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: "first-300.jpg 300w, first-600.jpg 600w",
         },
         title: "First Photo",
-        type: "analog photograph",
+        type: "analog photo",
         year: "2020",
     },
     {
@@ -20,7 +20,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: "second-300.jpg 300w",
         },
         title: "Second Artwork",
-        type: "digital artwork",
+        type: "digital render",
         video: { src: "second.mp4", audioSrc: "second.ogg" },
         year: "2021",
     },
@@ -28,12 +28,18 @@ export const artworkData: ArtworkData[] = [
         alt: "Portrait of a person in profile against a plain wall.",
         aspectRatio: "2/3",
         parallax: { kind: "single", depthMap: "third-depth.png" },
+        print: {
+            sizes: [
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+            ],
+        },
         image: {
             src: "third.jpg",
             srcSet: "third-300.jpg 300w",
         },
         title: "Third Photo",
-        type: "digital photograph",
+        type: "digital photo",
         year: "2022",
     },
 ];

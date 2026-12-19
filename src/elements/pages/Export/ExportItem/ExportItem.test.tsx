@@ -12,7 +12,7 @@ const artwork: ArtworkData = {
     image: { src: "/image.jpg", srcSet: "/image.jpg 1200w" },
     parallax: { kind: "single", depthMap: "/depth.png" },
     title: "MAYA II",
-    type: "analog photograph",
+    type: "analog photo",
     year: "2020",
 };
 

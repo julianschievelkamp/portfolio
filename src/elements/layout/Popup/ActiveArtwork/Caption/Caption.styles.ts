@@ -1,7 +1,7 @@
 import { styled } from "styled-components";
 
 import Text from "elements/components/Text/Text";
-import { colors, queries, visuallyHidden } from "styles/variables";
+import { colors, queries } from "styles/variables";
 
 export const StyledCaption = styled.figcaption`
     position: absolute;
@@ -33,10 +33,6 @@ export const InfoWrapper = styled.div`
         position: fixed;
         left: 1rem;
         top: 1rem;
-    }
-
-    @media ${queries.mobileLandscape} {
-        ${visuallyHidden}
     }
 `;
 
