@@ -18,13 +18,6 @@ export const ReferencesWrapper = styled.div`
 
     @media ${queries.xl} {
         grid-template-columns: 1fr 2fr 1fr 2fr;
-    }
-`;
-
-export const ListWrapper = styled.div`
-    padding: 0 0 0 1rem;
-
-    @media ${queries.sm} {
-        padding: 0;
+        grid-gap: 1rem;
     }
 `;

@@ -2,7 +2,7 @@ import { styled } from "styled-components";
 
 export const StyledList = styled.ul<{ $margin: string }>`
     margin: 0;
-    padding-left: 1rem;
+    padding-left: 2rem;
     margin: ${({ $margin }) => $margin};
 `;
 

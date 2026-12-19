@@ -5,7 +5,7 @@ import Headline from "elements/components/Headline/Headline";
 import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
 
-import { ListWrapper, ReferencesWrapper } from "./References.styles";
+import { ReferencesWrapper } from "./References.styles";
 
 const { headline, sections } = contentData.about.references;
 
@@ -17,7 +17,7 @@ const References = () => (
                 <Fragment key={index}>
                     <Text>{title}</Text>
 
-                    <ListWrapper>
+                    <div>
                         {lists.map((items, index) => (
                             <List
                                 key={index}
@@ -29,7 +29,7 @@ const References = () => (
                                 }
                             />
                         ))}
-                    </ListWrapper>
+                    </div>
                 </Fragment>
             ))}
         </ReferencesWrapper>

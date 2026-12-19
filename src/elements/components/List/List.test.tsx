@@ -12,6 +12,18 @@ describe("List", () => {
         expect(screen.getByText("Two")).toBeInTheDocument();
     });
 
+    it("renders an unordered list by default", () => {
+        render(<List items={["One"]} />);
+
+        expect(screen.getByRole("list").tagName).toBe("UL");
+    });
+
+    it("renders an ordered list if requested", () => {
+        render(<List items={["One"]} ordered />);
+
+        expect(screen.getByRole("list").tagName).toBe("OL");
+    });
+
     it("renders no items for an empty list", () => {
         render(<List items={[]} />);
 

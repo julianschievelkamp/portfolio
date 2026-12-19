@@ -9,7 +9,6 @@ import {
     PortraitFigure,
     TextWrapper,
 } from "./Artist.styles";
-import Social from "./Social/Social";
 
 const { headline, image, text } = contentData.about.artist;
 
@@ -37,8 +36,6 @@ const Artist = () => (
                         {paragraph}
                     </Text>
                 ))}
-
-                <Social />
             </TextWrapper>
         </ArtistWrapper>
     </section>

@@ -1,7 +1,6 @@
 import Badge1 from "assets/img/badge1.png";
 import Badge2 from "assets/img/badge2.jpg";
 import Badge3 from "assets/img/badge3.png";
-import Profile from "assets/img/profile.jpg";
 import SelfPortrait from "assets/img/self_portrait.jpg";
 import { printFacts } from "data/printData";
 import Link from "elements/components/Link/Link";
@@ -74,19 +73,16 @@ export const contentData = {
                     >
                         email
                     </Link>{" "}
-                    or social media.
+                    or{" "}
+                    <Link
+                        href="https://www.instagram.com/julianschievelkamp/"
+                        target="_blank"
+                    >
+                        Instagram
+                    </Link>
+                    .
                 </i>,
             ],
-            social: {
-                image: {
-                    alt: "Instagram Profile",
-                    aspectRatio: "1/1",
-                    src: Profile,
-                },
-                link: "https://www.instagram.com/julianschievelkamp/",
-                name: "Julian Schievelkamp",
-                profile: "@julianschievelkamp",
-            },
         },
         references: {
             headline: "Selected References",

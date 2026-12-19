@@ -21,8 +21,3 @@ export const SectionHeadline = styled.h2`
     line-height: 1.5;
     color: black;
 `;
-
-export const List = styled.ul`
-    margin: 0 0 1rem;
-    padding-left: 1.25rem;
-`;

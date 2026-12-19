@@ -1,8 +1,9 @@
 import { type ReactNode, useId } from "react";
 
+import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
 
-import { List, SectionHeadline, StyledTextPage } from "./TextPage.styles";
+import { SectionHeadline, StyledTextPage } from "./TextPage.styles";
 
 interface TextPageSection {
     headline: string;
@@ -38,13 +39,11 @@ const TextPage = ({ lang, sections }: TextPageProps) => {
                         ))}
 
                         {items && (
-                            <List as={ordered ? "ol" : "ul"}>
-                                {items.map((item) => (
-                                    <li key={item}>
-                                        <Text>{item}</Text>
-                                    </li>
-                                ))}
-                            </List>
+                            <List
+                                items={items}
+                                margin="0 0 1rem"
+                                ordered={ordered}
+                            />
                         )}
                     </section>
                 );
