@@ -12,6 +12,7 @@ interface State {
     selectedMode: ArtworkMode | null;
     isMuted: boolean;
     popupOpen: boolean;
+    printRequestOpen: boolean;
     sidebarOpen: boolean;
 }
 
@@ -20,6 +21,7 @@ interface Actions {
     setSelectedMode: (mode: ArtworkMode) => void;
     setIsMuted: (isMuted: boolean) => void;
     setPopupOpen: (open: boolean) => void;
+    setPrintRequestOpen: (open: boolean) => void;
     setSidebarOpen: (open: boolean) => void;
 }
 
@@ -28,16 +30,29 @@ export const useStore = create<State & Actions>((set) => ({
     selectedMode: null,
     isMuted: true,
     popupOpen: false,
+    printRequestOpen: false,
     sidebarOpen: false,
 
+    // The print request always belongs to the active artwork, so it closes on every change
     setActiveIndex: (index) =>
-        set({ activeIndex: wrapIndex(index, artworkData.length) }),
+        set({
+            activeIndex: wrapIndex(index, artworkData.length),
+            printRequestOpen: false,
+        }),
 
     setSelectedMode: (mode) => set({ selectedMode: mode }),
 
     setIsMuted: (isMuted) => set({ isMuted }),
 
-    setPopupOpen: (open) => set({ popupOpen: open }),
+    // The print request only exists inside the popup
+    setPopupOpen: (open) =>
+        set(
+            open
+                ? { popupOpen: true }
+                : { popupOpen: false, printRequestOpen: false },
+        ),
+
+    setPrintRequestOpen: (open) => set({ printRequestOpen: open }),
 
     setSidebarOpen: (open) => set({ sidebarOpen: open }),
 }));

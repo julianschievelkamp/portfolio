@@ -23,4 +23,19 @@ describe("Caption", () => {
 
         expect(screen.getByText(photo.type)).toBeInTheDocument();
     });
+
+    it("offers a print request only for artworks with print data", () => {
+        const printable = artworkData.find((artwork) => artwork.print);
+        if (!printable) throw new Error("Missing fixture");
+
+        const { rerender } = renderCaption();
+        expect(
+            screen.queryByRole("button", { name: /^print from/ }),
+        ).not.toBeInTheDocument();
+
+        rerender(<Caption loadedArtwork={printable} />);
+        expect(
+            screen.getByRole("button", { name: /^print from/ }),
+        ).toBeInTheDocument();
+    });
 });

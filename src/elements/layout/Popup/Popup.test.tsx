@@ -20,6 +20,9 @@ vi.mock("./Slider/Slider", () => ({
 vi.mock("./ActiveArtwork/ActiveArtwork", () => ({
     default: () => <div data-testid="active-artwork" />,
 }));
+vi.mock("./PrintRequest/PrintRequest", () => ({
+    default: () => <div data-testid="print-request" />,
+}));
 
 describe("Popup", () => {
     beforeEach(() => {
@@ -55,6 +58,17 @@ describe("Popup", () => {
 
         act(() => useStore.setState({ popupOpen: false }));
         expect(screen.getByTestId("slider")).toBeInTheDocument();
+    });
+
+    it("renders the print request beside the dialog once it was opened", () => {
+        useStore.setState({ popupOpen: false });
+        render(<Popup />);
+
+        expect(screen.queryByTestId("print-request")).not.toBeInTheDocument();
+
+        act(() => useStore.setState({ popupOpen: true }));
+        const printRequest = screen.getByTestId("print-request");
+        expect(printRequest.closest("dialog")).toBeNull();
     });
 
     it("closes through the store on ESC instead of closing immediately", () => {

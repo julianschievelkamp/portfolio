@@ -20,9 +20,11 @@ export const useArtworkSwap = (
 ) => {
     const isMobileLandscape = useMediaQuery(queries.mobileLandscape);
     const popupOpen = useStore((state) => state.popupOpen);
+    const printRequestOpen = useStore((state) => state.printRequestOpen);
 
     useEffect(() => {
-        if (!popupOpen) return;
+        // The print request needs the arrow keys for its size options and inputs
+        if (!popupOpen || printRequestOpen) return;
 
         // Touch coordinates are only read in event handlers and need no rendering
         let touchStart: number | null = null;
@@ -95,5 +97,5 @@ export const useArtworkSwap = (
             document.removeEventListener("touchmove", onTouchMove);
             document.removeEventListener("touchend", onTouchEnd);
         };
-    }, [popupOpen, isMobileLandscape, popupRef]);
+    }, [popupOpen, printRequestOpen, isMobileLandscape, popupRef]);
 };

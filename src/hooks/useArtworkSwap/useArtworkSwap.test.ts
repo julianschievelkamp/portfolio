@@ -33,7 +33,11 @@ describe("useArtworkSwap", () => {
 
     beforeEach(() => {
         dialog = document.createElement("dialog");
-        useStore.setState({ activeIndex: 1, popupOpen: true });
+        useStore.setState({
+            activeIndex: 1,
+            popupOpen: true,
+            printRequestOpen: false,
+        });
         vi.mocked(useMediaQuery).mockReturnValue(false);
         vi.mocked(isViewportZoomed).mockReturnValue(false);
     });
@@ -150,6 +154,17 @@ describe("useArtworkSwap", () => {
         fireEvent.keyDown(document, { key: "ArrowRight" });
         swipe(300, 200);
 
+        expect(getIndex()).toBe(1);
+    });
+
+    it("does nothing while the print request is open", () => {
+        useStore.setState({ printRequestOpen: true });
+        renderSwap();
+
+        const notPrevented = fireEvent.keyDown(document, { key: "ArrowRight" });
+        swipe(300, 200);
+
+        expect(notPrevented).toBe(true);
         expect(getIndex()).toBe(1);
     });
 

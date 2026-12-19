@@ -6,6 +6,7 @@ import { usePopupOverlay } from "hooks/usePopupOverlay/usePopupOverlay";
 import { useStore } from "hooks/useStore";
 
 import ActiveArtwork from "./ActiveArtwork/ActiveArtwork";
+import PrintRequest from "./PrintRequest/PrintRequest";
 import {
     Background,
     CloseArea,
@@ -20,7 +21,7 @@ const Popup = () => {
 
     const [hasBeenOpened, setHasBeenOpened] = useState(popupOpen);
 
-    // Render the slider only once the popup has been opened for the first time
+    // Render slider and print request only once the popup has been opened for the first time
     if (popupOpen && !hasBeenOpened) {
         setHasBeenOpened(true);
     }
@@ -61,6 +62,8 @@ const Popup = () => {
 
                 {hasBeenOpened && <Slider />}
             </StyledPopup>
+
+            {hasBeenOpened && <PrintRequest />}
         </>
     );
 };

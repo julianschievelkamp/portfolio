@@ -36,6 +36,19 @@ export const InfoWrapper = styled.div`
     }
 `;
 
+// Print link below the type, in portrait on the same line to save height
+export const TypeLine = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @media ${queries.portrait} {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+`;
+
 export const Title = styled(Text)`
     font-family: "PlayfairDisplay", sans-serif;
     font-weight: 900;
