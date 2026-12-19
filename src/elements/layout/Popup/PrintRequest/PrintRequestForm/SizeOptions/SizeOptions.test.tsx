@@ -15,6 +15,7 @@ const renderOptions = (selectedIndex: number | null = null) => {
     const onSelect = vi.fn();
     render(
         <SizeOptions
+            name="size"
             selectedIndex={selectedIndex}
             sizes={sizes}
             onSelect={onSelect}
@@ -36,7 +37,10 @@ describe("SizeOptions", () => {
 
         const radios = screen.getAllByRole("radio");
         expect(radios).toHaveLength(2);
-        radios.forEach((radio) => expect(radio).toBeRequired());
+        radios.forEach((radio) => {
+            expect(radio).toBeRequired();
+            expect(radio).toHaveAttribute("name", "size");
+        });
 
         expect(
             screen.getByRole("radio", {

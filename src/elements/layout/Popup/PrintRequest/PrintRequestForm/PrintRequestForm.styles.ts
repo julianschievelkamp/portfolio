@@ -1,7 +1,7 @@
 import { css, styled } from "styled-components";
 
 import Text from "elements/components/Text/Text";
-import { colors, queries, transition } from "styles/variables";
+import { colors, queries, transition, visuallyHidden } from "styles/variables";
 
 const text = css`
     font-family: "Poppins", sans-serif;
@@ -111,6 +111,10 @@ export const SubmitButton = styled.button`
     cursor: pointer;
     transition: color ${transition.default};
 
+    &[aria-disabled="true"] {
+        cursor: progress;
+    }
+
     @media ${queries.hover} {
         &:hover {
             color: ${colors.highlight};
@@ -123,4 +127,15 @@ export const SubmitButton = styled.button`
         outline: 2px solid black;
         outline-offset: 2px;
     }
+`;
+
+// Not display: none, so that bots still find and fill the field
+export const Honeypot = styled.div`
+    ${visuallyHidden}
+`;
+
+export const ErrorMessage = styled.p`
+    ${text}
+    font-size: 0.875rem;
+    margin: 0;
 `;

@@ -1,11 +1,22 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { artworkData } from "data/artworkFixtures";
 import { pages } from "data/navigationData";
+import { contactEmail } from "data/siteData";
+import type { PrintRequestStatus } from "hooks/usePrintRequestForm/usePrintRequestForm";
 
 import PrintRequestForm from "./PrintRequestForm";
+
+const formState = vi.hoisted(() => ({
+    status: "idle" as PrintRequestStatus,
+    submit: vi.fn((event: Event) => event.preventDefault()),
+}));
+
+vi.mock("hooks/usePrintRequestForm/usePrintRequestForm", () => ({
+    usePrintRequestForm: () => formState,
+}));
 
 const artwork = artworkData.find(({ print }) => print);
 if (!artwork?.print) throw new Error("Missing fixture");
@@ -17,6 +28,11 @@ const renderForm = () =>
     );
 
 describe("PrintRequestForm", () => {
+    beforeEach(() => {
+        formState.status = "idle";
+        formState.submit.mockClear();
+    });
+
     it("renders the heading with the given id for the dialog name", () => {
         renderForm();
 
@@ -60,6 +76,104 @@ describe("PrintRequestForm", () => {
         expect(
             screen.getByRole("textbox", { name: "Message (optional)" }),
         ).not.toBeRequired();
+    });
+
+    it("names the fields as the form service expects", () => {
+        renderForm();
+
+        expect(screen.getByRole("textbox", { name: "Name" })).toHaveAttribute(
+            "name",
+            "fi-sender-fullName",
+        );
+        expect(screen.getByRole("textbox", { name: "Email" })).toHaveAttribute(
+            "name",
+            "fi-sender-email",
+        );
+        expect(
+            screen.getByRole("textbox", { name: "Message (optional)" }),
+        ).toHaveAttribute("name", "fi-text-message");
+        screen
+            .getAllByRole("radio")
+            .forEach((radio) =>
+                expect(radio).toHaveAttribute("name", "fi-radio-size"),
+            );
+    });
+
+    it("sends artwork and price of the chosen size along", async () => {
+        const { container } = renderForm();
+        const hiddenValue = (name: string) =>
+            container
+                .querySelector(`input[name="${name}"]`)
+                ?.getAttribute("value");
+
+        expect(hiddenValue("fi-text-artwork")).toBe(
+            `${artwork.title}, ${artwork.year}`,
+        );
+        expect(hiddenValue("fi-text-price")).toBe("");
+
+        await userEvent.click(screen.getAllByRole("radio")[1]);
+
+        expect(hiddenValue("fi-text-price")).toBe("€320");
+    });
+
+    it("hides the spam trap from people", () => {
+        const { container } = renderForm();
+        const trap = container.querySelector('input[name="_gotcha"]');
+
+        expect(trap).toHaveAttribute("tabindex", "-1");
+        expect(trap?.closest('[aria-hidden="true"]')).not.toBeNull();
+    });
+
+    it("submits through the form hook", async () => {
+        renderForm();
+        await userEvent.click(screen.getAllByRole("radio")[0]);
+        await userEvent.type(
+            screen.getByRole("textbox", { name: "Name" }),
+            "Jane",
+        );
+        await userEvent.type(
+            screen.getByRole("textbox", { name: "Email" }),
+            "jane@example.com",
+        );
+
+        await userEvent.click(
+            screen.getByRole("button", { name: "Send request" }),
+        );
+
+        expect(formState.submit).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows that the request is being sent", () => {
+        formState.status = "sending";
+        renderForm();
+
+        expect(
+            screen.getByRole("button", { name: "Sending…" }),
+        ).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("replaces the fields with a confirmation after sending", () => {
+        formState.status = "success";
+        renderForm();
+
+        expect(screen.getByRole("status")).toBeInTheDocument();
+        expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+        expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
+    it("offers an email fallback when sending failed", () => {
+        formState.status = "error";
+        renderForm();
+
+        expect(screen.getByRole("alert")).toHaveTextContent(
+            "Your request could not be sent.",
+        );
+        expect(
+            screen.getByRole("link", { name: contactEmail }),
+        ).toHaveAttribute(
+            "href",
+            expect.stringContaining(`mailto:${contactEmail}?subject=`),
+        );
     });
 
     it("links privacy policy and prints page in a new tab", () => {

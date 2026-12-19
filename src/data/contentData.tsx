@@ -310,11 +310,12 @@ export const contentData = {
             ],
         },
     ],
-    // TODO: Replace the placeholders with a complete privacy policy (e.g. from a generator)
+    // Update when a service is added, removed or changes its terms
     privacy: [
         {
             headline: "1. Verantwortlicher",
             paragraphs: [
+                "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:",
                 <>
                     Julian Schievelkamp
                     <br />
@@ -332,22 +333,86 @@ export const contentData = {
             ],
         },
         {
-            headline: "2. Hosting",
+            headline: "2. Überblick",
             paragraphs: [
-                "Platzhalter: Angaben zum Hosting der Website und zu den Server-Logfiles.",
+                "Diese Website ist ein Portfolio. Sie setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste und bindet keine Inhalte fremder Anbieter ein. Schriften, Bilder und Videos werden vom Server dieser Website geladen.",
+                "Personenbezogene Daten werden nur verarbeitet, wenn Sie die Website aufrufen (Abschnitt 3), einen Druck anfragen (Abschnitt 4) oder mir eine E-Mail schreiben (Abschnitt 5).",
             ],
         },
         {
-            headline: "3. Anfragen zu Drucken",
+            headline: "3. Hosting",
             paragraphs: [
-                "Platzhalter: Angaben zum Anfrageformular und zum eingesetzten Formular-Dienst, zu Zweck, Rechtsgrundlage und Speicherdauer.",
+                "Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.",
+                "Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, um die Seiten auszuliefern und den Dienst vor Missbrauch zu schützen. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite, die zuvor besuchte Seite sowie Angaben zu Browser und Betriebssystem.",
+                "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.",
+                <>
+                    Dabei können Daten in die USA übermittelt werden. GitHub ist
+                    nach dem EU-U.S. Data Privacy Framework zertifiziert, für
+                    das ein Angemessenheitsbeschluss der EU-Kommission besteht
+                    (Art. 45 DSGVO). Weitere Informationen finden Sie in der{" "}
+                    <Link
+                        href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+                        target="_blank"
+                    >
+                        Datenschutzerklärung von GitHub
+                    </Link>
+                    .
+                </>,
             ],
         },
         {
-            headline: "4. Ihre Rechte",
+            headline: "4. Anfragen zu Drucken",
             paragraphs: [
-                "Platzhalter: Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerderecht bei einer Aufsichtsbehörde.",
+                "Wenn Sie über das Formular einen Druck anfragen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, das Werk, die gewählte Größe und, falls angegeben, Ihre Nachricht. Ich nutze diese Daten ausschließlich, um Ihre Anfrage zu beantworten und einen möglichen Kauf abzuwickeln.",
+                "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Anfrage der Anbahnung eines Vertrags dient. Name und E-Mail-Adresse sind erforderlich, damit ich Ihnen antworten kann.",
+                "Für das Formular nutze ich den Dienst Forminit der UXPLUS LTD, 86–90 Paul Street, London EC2A 4NE, Vereinigtes Königreich. Forminit speichert Ihre Anfrage in meinem Auftrag auf Servern von Amazon Web Services in Irland und benachrichtigt mich per E-Mail. Mit Forminit besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.",
+                "Zusätzlich erfasst Forminit zu jeder Anfrage technische Daten: den Zeitpunkt, Ihre IP-Adresse und die daraus abgeleitete ungefähre Herkunft, Gerätetyp, Betriebssystem, Browser und die Seite, von der das Formular gesendet wurde. Diese Daten dienen auch dazu, Spam zu erkennen. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt im Schutz vor missbräuchlichen Anfragen.",
+                <>
+                    Für das Vereinigte Königreich besteht ein
+                    Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).
+                    Weitere Informationen finden Sie in der{" "}
+                    <Link
+                        href="https://forminit.com/privacy-policy/"
+                        target="_blank"
+                    >
+                        Datenschutzerklärung von Forminit
+                    </Link>
+                    .
+                </>,
+                "Ich lösche Ihre Anfrage, sobald sie abschließend bearbeitet ist, spätestens jedoch sechs Monate nach der letzten Nachricht. Kommt ein Kauf zustande, bewahre ich die dafür nötigen Angaben so lange auf, wie gesetzliche Aufbewahrungspflichten es verlangen, in der Regel sechs bis zehn Jahre.",
             ],
+        },
+        {
+            headline: "5. Kontakt per E-Mail",
+            paragraphs: [
+                "Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre E-Mail-Adresse, Ihren Namen, falls angegeben, und den Inhalt Ihrer Nachricht, um Ihr Anliegen zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen möglichen Vertrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Anfragen beantworten zu können.",
+                "Ich lösche Ihre Nachricht, sobald Ihr Anliegen erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.",
+            ],
+        },
+        {
+            headline: "6. Bewegungssensor",
+            paragraphs: [
+                "Auf Smartphones und Tablets kann die Website den Bewegungssensor Ihres Geräts nutzen, um Bilder beim Neigen leicht zu bewegen. Manche Geräte fragen Sie vorher um Erlaubnis. Die Sensordaten werden ausschließlich auf Ihrem Gerät verarbeitet und weder gespeichert noch übertragen.",
+            ],
+        },
+        {
+            headline: "7. Ihre Rechte",
+            paragraphs: [
+                "Sie haben das Recht auf Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), auf Löschung (Art. 17 DSGVO), auf Einschränkung der Verarbeitung (Art. 18 DSGVO) und auf Datenübertragbarkeit (Art. 20 DSGVO).",
+                "Soweit eine Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO beruht, können Sie ihr aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).",
+                "Wenden Sie sich dazu einfach per E-Mail an mich. Die Adresse finden Sie in Abschnitt 1.",
+                <>
+                    Außerdem können Sie sich bei einer
+                    Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für
+                    mich zuständig ist die Landesbeauftragte für Datenschutz und
+                    Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße
+                    2–4, 40213 Düsseldorf.
+                </>,
+            ],
+        },
+        {
+            headline: "8. Stand",
+            paragraphs: ["Dezember 2026"],
         },
     ],
     impressum: [

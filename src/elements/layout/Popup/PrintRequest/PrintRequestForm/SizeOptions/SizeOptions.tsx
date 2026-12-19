@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 import type { PrintSize } from "data/artworkData";
 import { formatPrice, formatSize } from "utils/printPrice/printPrice";
 
@@ -15,44 +13,45 @@ import {
 } from "./SizeOptions.styles";
 
 interface SizeOptionsProps {
+    // Field name of the radio group in the submitted form
+    name: string;
     selectedIndex: number | null;
     sizes: PrintSize[];
     onSelect: (index: number) => void;
 }
 
-const SizeOptions = ({ selectedIndex, sizes, onSelect }: SizeOptionsProps) => {
-    const groupName = useId();
+const SizeOptions = ({
+    name,
+    selectedIndex,
+    sizes,
+    onSelect,
+}: SizeOptionsProps) => (
+    <StyledSizeOptions>
+        <Legend>Size</Legend>
 
-    return (
-        <StyledSizeOptions>
-            <Legend>Size</Legend>
+        <OptionGrid>
+            {sizes.map((size, index) => {
+                const label = formatSize(size);
+                const isSelected = selectedIndex === index;
 
-            <OptionGrid>
-                {sizes.map((size, index) => {
-                    const label = formatSize(size);
-                    const isSelected = selectedIndex === index;
-
-                    return (
-                        <Option key={label} $isSelected={isSelected}>
-                            <RadioInput
-                                checked={isSelected}
-                                name={groupName}
-                                required
-                                type="radio"
-                                value={label}
-                                onChange={() => onSelect(index)}
-                            />
-                            <OptionSize>{label}</OptionSize>
-                            <OptionPrice>{formatPrice(size.price)}</OptionPrice>
-                            <OptionEdition>
-                                edition of {size.edition}
-                            </OptionEdition>
-                        </Option>
-                    );
-                })}
-            </OptionGrid>
-        </StyledSizeOptions>
-    );
-};
+                return (
+                    <Option key={label} $isSelected={isSelected}>
+                        <RadioInput
+                            checked={isSelected}
+                            name={name}
+                            required
+                            type="radio"
+                            value={label}
+                            onChange={() => onSelect(index)}
+                        />
+                        <OptionSize>{label}</OptionSize>
+                        <OptionPrice>{formatPrice(size.price)}</OptionPrice>
+                        <OptionEdition>edition of {size.edition}</OptionEdition>
+                    </Option>
+                );
+            })}
+        </OptionGrid>
+    </StyledSizeOptions>
+);
 
 export default SizeOptions;
