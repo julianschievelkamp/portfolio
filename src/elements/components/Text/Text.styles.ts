@@ -7,6 +7,7 @@ export const StyledText = styled.p<{
     $bold?: boolean;
     $color?: string;
     $fontSize?: string;
+    $lineHeight?: CSSProperties["lineHeight"];
     $margin?: string;
     $textAlign?: CSSProperties["textAlign"];
     $toUpperCase?: boolean;
@@ -20,7 +21,7 @@ export const StyledText = styled.p<{
     text-transform: ${({ $toUpperCase }) =>
         $toUpperCase ? "uppercase" : "none"};
     white-space: ${({ $whiteSpace }) => $whiteSpace};
-    line-height: 1.5;
+    line-height: ${({ $lineHeight }) => $lineHeight};
     transition: color ${transition.default};
     font-family: "Poppins", sans-serif;
 `;

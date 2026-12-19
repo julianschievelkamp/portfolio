@@ -37,7 +37,7 @@ export const StyledPrintRequestForm = styled.form`
     min-width: 0;
 
     @media ${queries.md} {
-        padding: 2.25rem 2.5rem;
+        padding: 2rem;
     }
 `;
 

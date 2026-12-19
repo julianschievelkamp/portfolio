@@ -58,11 +58,7 @@ const PrintRequestForm = ({
                     {artwork.title}, {artwork.year}
                 </MobileOnly>
                 {status !== "success" && (
-                    <Text
-                        color={colors.secondary}
-                        fontSize="0.875rem"
-                        margin="0.5rem 0 0"
-                    >
+                    <Text color={colors.secondary} fontSize="0.875rem">
                         Choose a size and I&apos;ll get back to you with
                         availability and shipping costs. No payment yet.
                     </Text>

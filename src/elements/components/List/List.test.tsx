@@ -24,6 +24,32 @@ describe("List", () => {
         expect(screen.getByRole("list").tagName).toBe("OL");
     });
 
+    it("shows list markers by default", () => {
+        render(<List items={["One"]} />);
+
+        expect(screen.getByRole("list")).not.toHaveStyle({
+            listStyleType: "none",
+        });
+    });
+
+    it("hides list markers if requested", () => {
+        render(<List items={["One"]} listStyleNone />);
+
+        expect(screen.getByRole("list")).toHaveStyle({
+            listStyleType: "none",
+            paddingLeft: "0",
+        });
+    });
+
+    it("passes font size and line height to its items", () => {
+        render(<List fontSize="2rem" items={["One"]} lineHeight={2} />);
+
+        expect(screen.getByText("One")).toHaveStyle({
+            fontSize: "32px",
+            lineHeight: "2",
+        });
+    });
+
     it("renders no items for an empty list", () => {
         render(<List items={[]} />);
 

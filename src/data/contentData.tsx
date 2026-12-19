@@ -4,6 +4,7 @@ import Badge3 from "assets/img/badge3.png";
 import SelfPortrait from "assets/img/self_portrait.jpg";
 import { printFacts } from "data/printData";
 import Link from "elements/components/Link/Link";
+import { pages } from "./navigationData";
 
 export const contentData = {
     title: (
@@ -64,9 +65,13 @@ export const contentData = {
                     YellowKorner galleries around the world.
                 </>,
                 <i>
-                    If one of his images stays with you: fine art prints are
-                    available in various formats and sizes. For collaborations,
-                    commissions or just to say hello, reach out via{" "}
+                    If one of his images stays with you:{" "}
+                    <Link href={pages.prints.path} target="_blank">
+                        fine art prints
+                    </Link>{" "}
+                    are available in various formats and sizes. For
+                    collaborations, commissions or just to say hello, reach out
+                    via{" "}
                     <Link
                         href="mailto:mail@julianschievelkamp.com"
                         target="_blank"

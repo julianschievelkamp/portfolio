@@ -9,6 +9,7 @@ interface TextProps {
     color?: string;
     fontSize?: string;
     id?: string;
+    lineHeight?: CSSProperties["lineHeight"];
     margin?: string;
     textAlign?: CSSProperties["textAlign"];
     toUpperCase?: boolean;
@@ -22,6 +23,7 @@ const Text = ({
     color,
     fontSize = "1rem",
     id,
+    lineHeight = 1.5,
     margin = "0",
     textAlign,
     toUpperCase = false,
@@ -33,6 +35,7 @@ const Text = ({
         $color={color}
         $fontSize={fontSize}
         id={id}
+        $lineHeight={lineHeight}
         $margin={margin}
         $textAlign={textAlign}
         $toUpperCase={toUpperCase}

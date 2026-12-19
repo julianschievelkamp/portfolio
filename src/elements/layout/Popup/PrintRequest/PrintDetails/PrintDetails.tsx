@@ -3,13 +3,12 @@ import { pages } from "data/navigationData";
 import { printFacts } from "data/printData";
 import Image from "elements/components/Image/Image";
 import Link from "elements/components/Link/Link";
+import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
-import { colors } from "styles/variables";
+import { colors, thumbnailSize } from "styles/variables";
 
 import {
     DetailsTitle,
-    FactList,
-    PrintsLink,
     StyledPrintDetails,
     Thumbnail,
 } from "./PrintDetails.styles";
@@ -26,7 +25,7 @@ const PrintDetails = ({ artwork }: PrintDetailsProps) => (
                 alt={artwork.alt}
                 aspectRatio={artwork.aspectRatio}
                 loading="lazy"
-                sizes="10rem"
+                sizes={thumbnailSize}
                 src={artwork.image.src}
                 srcSet={artwork.image.srcSet}
                 width="100%"
@@ -34,7 +33,7 @@ const PrintDetails = ({ artwork }: PrintDetailsProps) => (
         </Thumbnail>
 
         <div>
-            <DetailsTitle fontSize="1.125rem">
+            <DetailsTitle>
                 {artwork.title}, {artwork.year}
             </DetailsTitle>
             <Text color={colors.secondary} fontSize="0.875rem">
@@ -42,20 +41,18 @@ const PrintDetails = ({ artwork }: PrintDetailsProps) => (
             </Text>
         </div>
 
-        <FactList>
-            {printFacts.map((fact) => (
-                <li key={fact}>
-                    <Text fontSize="0.875rem">{fact}</Text>
-                </li>
-            ))}
-        </FactList>
+        <List
+            fontSize="0.875rem"
+            items={printFacts}
+            lineHeight={2}
+            listStyleNone
+        />
 
-        {/* Opens in a new tab so the form keeps its input */}
-        <PrintsLink fontSize="0.875rem">
+        <Text fontSize="0.875rem" margin="auto 0 0 0">
             <Link href={pages.prints.path} target="_blank">
                 Paper, framing & shipping
             </Link>
-        </PrintsLink>
+        </Text>
     </StyledPrintDetails>
 );
 

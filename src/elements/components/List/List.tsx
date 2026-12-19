@@ -1,21 +1,37 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import Text from "elements/components/Text/Text";
 
 import { ListItem, StyledList } from "./List.styles";
 
 interface ListProps {
+    fontSize?: string;
     items: ReactNode[];
+    lineHeight?: CSSProperties["lineHeight"];
+    listStyleNone?: boolean;
     margin?: string;
     ordered?: boolean;
 }
 
-const List = ({ items, margin = "0", ordered = false }: ListProps) => (
-    <StyledList as={ordered ? "ol" : "ul"} $margin={margin}>
+const List = ({
+    fontSize,
+    items,
+    lineHeight,
+    listStyleNone = false,
+    margin = "0",
+    ordered = false,
+}: ListProps) => (
+    <StyledList
+        as={ordered ? "ol" : "ul"}
+        $listStyleNone={listStyleNone}
+        $margin={margin}
+    >
         {items.map((item, index) => {
             return (
                 <ListItem key={index}>
-                    <Text>{item}</Text>
+                    <Text fontSize={fontSize} lineHeight={lineHeight}>
+                        {item}
+                    </Text>
                 </ListItem>
             );
         })}
