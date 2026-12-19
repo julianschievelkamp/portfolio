@@ -8,7 +8,9 @@ const { headline, items } = contentData.about.badges;
 
 const Badges = () => (
     <section>
-        <Headline type="h2">{headline}</Headline>
+        <Headline type="h2" variant="divider">
+            {headline}
+        </Headline>
         <BadgesWrapper>
             {Object.keys(items).map((key) => {
                 const badge = items[key as keyof typeof items];

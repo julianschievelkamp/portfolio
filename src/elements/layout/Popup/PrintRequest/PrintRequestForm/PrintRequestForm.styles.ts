@@ -41,20 +41,6 @@ export const StyledPrintRequestForm = styled.form`
     }
 `;
 
-// Leaves room for the close button in the corner
-export const Heading = styled.h2`
-    font-family: "PlayfairDisplay", sans-serif;
-    font-weight: 900;
-    font-size: 1.5rem;
-    line-height: 1.25;
-    margin: 0;
-    padding-right: 3rem;
-
-    @media ${queries.md} {
-        font-size: 1.75rem;
-    }
-`;
-
 // Content that the details column shows from md on (artwork name, link to the prints page)
 export const MobileOnly = styled(Text)`
     @media ${queries.md} {

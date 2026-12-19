@@ -28,7 +28,7 @@ export const InfoWrapper = styled.div`
         border-top: none;
         padding: 0;
         margin-left: 0;
-        margin-right: 5rem;
+        margin-right: 4rem;
 
         position: fixed;
         left: 1rem;
@@ -41,11 +41,13 @@ export const TypeLine = styled.div`
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.5rem;
 
     @media ${queries.portrait} {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
+        gap: 0;
     }
 `;
 

@@ -11,13 +11,3 @@ export const StyledTextPage = styled.section`
         padding: 4rem;
     }
 `;
-
-// Looks like bold body text
-export const SectionHeadline = styled.h2`
-    margin: 0 0 1rem;
-    font-family: "Poppins", sans-serif;
-    font-weight: bold;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: black;
-`;

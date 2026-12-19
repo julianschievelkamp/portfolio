@@ -1,9 +1,10 @@
 import { type ReactNode, useId } from "react";
 
+import Headline from "elements/components/Headline/Headline";
 import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
 
-import { SectionHeadline, StyledTextPage } from "./TextPage.styles";
+import { StyledTextPage } from "./TextPage.styles";
 
 interface TextPageSection {
     headline: string;
@@ -28,9 +29,9 @@ const TextPage = ({ lang, sections }: TextPageProps) => {
 
                 return (
                     <section key={headline} aria-labelledby={headlineId}>
-                        <SectionHeadline id={headlineId}>
+                        <Headline id={headlineId} type="h2" variant="poppins">
                             {headline}
-                        </SectionHeadline>
+                        </Headline>
 
                         {paragraphs?.map((paragraph, paragraphIndex) => (
                             <Text key={paragraphIndex} margin="0 0 1rem 0">

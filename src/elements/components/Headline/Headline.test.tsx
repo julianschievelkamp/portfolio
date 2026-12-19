@@ -20,6 +20,39 @@ describe("Headline", () => {
         ).toBeInTheDocument();
     });
 
+    it("uses the Playfair Display font without extra styles by default", () => {
+        const { container } = render(<Headline>Title</Headline>);
+
+        expect(container.firstElementChild).toHaveStyle({
+            fontWeight: "900",
+        });
+        expect(container.firstElementChild).not.toHaveStyle({
+            textTransform: "uppercase",
+        });
+    });
+
+    it("renders an uppercase headline with the divider variant", () => {
+        const { container } = render(
+            <Headline variant="divider">Title</Headline>,
+        );
+
+        expect(container.firstElementChild).toHaveStyle({
+            textTransform: "uppercase",
+            display: "flex",
+        });
+    });
+
+    it("looks like bold body text with the poppins variant", () => {
+        const { container } = render(
+            <Headline variant="poppins">Title</Headline>,
+        );
+
+        expect(container.firstElementChild).toHaveStyle({
+            fontFamily: '"Poppins", sans-serif',
+            textTransform: "none",
+        });
+    });
+
     it("hides visually but stays in the accessibility tree when visuallyHidden is set", () => {
         const { container, rerender } = render(<Headline>Title</Headline>);
 

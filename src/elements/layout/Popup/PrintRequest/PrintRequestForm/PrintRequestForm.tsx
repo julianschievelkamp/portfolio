@@ -18,7 +18,6 @@ import {
     Field,
     FieldLabel,
     Fields,
-    Heading,
     Honeypot,
     Input,
     MobileOnly,
@@ -29,6 +28,7 @@ import {
 } from "./PrintRequestForm.styles";
 import PrintRequestSuccess from "./PrintRequestSuccess/PrintRequestSuccess";
 import SizeOptions from "./SizeOptions/SizeOptions";
+import Headline from "elements/components/Headline/Headline";
 
 interface PrintRequestFormProps {
     artwork: ArtworkData;
@@ -51,7 +51,9 @@ const PrintRequestForm = ({
     return (
         <StyledPrintRequestForm aria-busy={isSending} onSubmit={submit}>
             <header>
-                <Heading id={titleId}>Request a print</Heading>
+                <Headline id={titleId} type="h2">
+                    Request a print
+                </Headline>
                 <MobileOnly color={colors.secondary} fontSize="0.875rem">
                     {artwork.title}, {artwork.year}
                 </MobileOnly>

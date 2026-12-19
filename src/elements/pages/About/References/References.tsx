@@ -11,7 +11,9 @@ const { headline, sections } = contentData.about.references;
 
 const References = () => (
     <section>
-        <Headline type="h2">{headline}</Headline>
+        <Headline type="h2" variant="divider">
+            {headline}
+        </Headline>
         <ReferencesWrapper>
             {sections.map(({ lists, title }, index) => (
                 <Fragment key={index}>
