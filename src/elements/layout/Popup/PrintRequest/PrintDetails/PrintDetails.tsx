@@ -1,12 +1,15 @@
 import type { ArtworkData } from "data/artworkData";
+import { pages } from "data/navigationData";
 import { printFacts } from "data/printData";
 import Image from "elements/components/Image/Image";
+import Link from "elements/components/Link/Link";
 import Text from "elements/components/Text/Text";
 import { colors } from "styles/variables";
 
 import {
     DetailsTitle,
     FactList,
+    PrintsLink,
     StyledPrintDetails,
     Thumbnail,
 } from "./PrintDetails.styles";
@@ -46,6 +49,13 @@ const PrintDetails = ({ artwork }: PrintDetailsProps) => (
                 </li>
             ))}
         </FactList>
+
+        {/* Opens in a new tab so the form keeps its input */}
+        <PrintsLink fontSize="0.875rem">
+            <Link href={pages.prints.path} target="_blank">
+                Paper, framing & shipping
+            </Link>
+        </PrintsLink>
     </StyledPrintDetails>
 );
 

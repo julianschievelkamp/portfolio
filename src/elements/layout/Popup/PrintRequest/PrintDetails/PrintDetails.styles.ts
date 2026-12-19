@@ -27,6 +27,11 @@ export const DetailsTitle = styled(Text)`
     line-height: 1.3;
 `;
 
+// Sits at the bottom of the column
+export const PrintsLink = styled(Text)`
+    margin-top: auto;
+`;
+
 export const FactList = styled.ul`
     display: flex;
     flex-direction: column;

@@ -1,6 +1,8 @@
 import { useState } from "react";
 
 import type { ArtworkData, PrintData } from "data/artworkData";
+import { pages } from "data/navigationData";
+import Link from "elements/components/Link/Link";
 import Text from "elements/components/Text/Text";
 import { colors } from "styles/variables";
 
@@ -10,10 +12,10 @@ import {
     Fields,
     Heading,
     Input,
+    MobileOnly,
     Optional,
     StyledPrintRequestForm,
     SubmitButton,
-    Subline,
     TextArea,
 } from "./PrintRequestForm.styles";
 import SizeOptions from "./SizeOptions/SizeOptions";
@@ -36,9 +38,9 @@ const PrintRequestForm = ({
         <StyledPrintRequestForm onSubmit={(e) => e.preventDefault()}>
             <header>
                 <Heading id={titleId}>Request a print</Heading>
-                <Subline color={colors.secondary} fontSize="0.875rem">
+                <MobileOnly color={colors.secondary} fontSize="0.875rem">
                     {artwork.title}, {artwork.year}
-                </Subline>
+                </MobileOnly>
                 <Text
                     color={colors.secondary}
                     fontSize="0.875rem"
@@ -87,11 +89,22 @@ const PrintRequestForm = ({
                 />
             </Field>
 
+            {/* Links open in a new tab so the form keeps its input */}
             <Text color={colors.secondary} fontSize="0.75rem">
-                Your details are only used to answer this request.
+                Your details are only used to answer this request. See the{" "}
+                <Link href={pages.privacy.path} target="_blank">
+                    privacy policy
+                </Link>
+                .
             </Text>
 
             <SubmitButton type="submit">Send request</SubmitButton>
+
+            <MobileOnly fontSize="0.875rem" textAlign="center">
+                <Link href={pages.prints.path} target="_blank">
+                    Paper, framing & shipping
+                </Link>
+            </MobileOnly>
         </StyledPrintRequestForm>
     );
 };

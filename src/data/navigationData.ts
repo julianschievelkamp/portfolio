@@ -20,6 +20,19 @@ export const pages = {
         path: "/about/",
         title: "About – Julian Schievelkamp",
     },
+    prints: {
+        description:
+            "Limited fine art prints by Julian Schievelkamp, signed and numbered: editions, sizes, paper, shipping and how to request a print.",
+        name: "Prints",
+        path: "/prints/",
+        title: "Fine Art Prints – Julian Schievelkamp",
+    },
+    privacy: {
+        description: "Privacy policy of the website of Julian Schievelkamp.",
+        name: "Privacy",
+        path: "/privacy/",
+        title: "Privacy – Julian Schievelkamp",
+    },
     impressum: {
         description: "Legal notice and contact details of Julian Schievelkamp.",
         name: "Impressum",
@@ -28,18 +41,5 @@ export const pages = {
     },
 } satisfies Record<string, Page>;
 
-type Link = {
-    name: string;
-    path: string;
-};
-
-export const links = {
-    instagram: {
-        name: "Instagram",
-        path: "https://www.instagram.com/julianschievelkamp/",
-    },
-    vogue: {
-        name: "PhotoVogue",
-        path: "https://www.vogue.com/photovogue/photographers/71498",
-    },
-} satisfies Record<string, Link>;
+// Listed in their own navigation section instead of under work, in this order
+export const legalPages: Page[] = [pages.privacy, pages.impressum];

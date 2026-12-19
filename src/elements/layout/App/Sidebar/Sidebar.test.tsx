@@ -20,7 +20,7 @@ vi.mock("data/contentData", () => ({
             intro: "Intro text",
             footer: "Copyright text",
             work: "WORK",
-            links: "LINKS",
+            legal: "LEGAL",
         },
     },
 }));
@@ -34,7 +34,7 @@ vi.mock("data/navigationData", () => ({
             element: null,
         },
     },
-    links: { social: { name: "Social", path: "https://example.com" } },
+    legalPages: [],
 }));
 
 const page = {

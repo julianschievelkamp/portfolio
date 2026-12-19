@@ -9,15 +9,21 @@ const headlines = {
 
 interface HeadlineProps {
     children?: ReactNode;
+    id?: string;
     type?: "h1" | "h2";
     visuallyHidden?: boolean;
 }
 
-const Headline = ({ children, type = "h1", visuallyHidden }: HeadlineProps) => {
+const Headline = ({
+    children,
+    id,
+    type = "h1",
+    visuallyHidden,
+}: HeadlineProps) => {
     const HeadlineComponent = headlines[type];
 
     return (
-        <HeadlineComponent $visuallyHidden={visuallyHidden}>
+        <HeadlineComponent id={id} $visuallyHidden={visuallyHidden}>
             {children}
         </HeadlineComponent>
     );

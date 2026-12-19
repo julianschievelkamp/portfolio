@@ -33,7 +33,7 @@ const Artist = () => (
             </PortraitFigure>
             <TextWrapper>
                 {text.map((paragraph, index) => (
-                    <Text key={index} margin="0 0 1rem 0">
+                    <Text key={index} fontSize="0.875rem" margin="0 0 1rem 0">
                         {paragraph}
                     </Text>
                 ))}

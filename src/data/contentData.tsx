@@ -3,6 +3,7 @@ import Badge2 from "assets/img/badge2.jpg";
 import Badge3 from "assets/img/badge3.png";
 import Profile from "assets/img/profile.jpg";
 import SelfPortrait from "assets/img/self_portrait.jpg";
+import { printFacts } from "data/printData";
 import Link from "elements/components/Link/Link";
 
 export const contentData = {
@@ -18,7 +19,7 @@ export const contentData = {
     sidebar: {
         intro: "Visual artist and fine art photographer highlighting the synergies of classic photography and CGI.",
         work: "Work",
-        links: "Links",
+        legal: "Legal",
         footer: (
             <>
                 © Julian Schievelkamp
@@ -252,21 +253,125 @@ export const contentData = {
             },
         },
     },
+    // TODO: Check every statement about prints before going live
+    prints: [
+        {
+            headline: "Fine Art Prints",
+            paragraphs: [
+                "Selected works are available as limited fine art prints. Every print is made to order, signed and numbered by hand and comes with a certificate of authenticity.",
+            ],
+            items: printFacts,
+        },
+        {
+            headline: "How it works",
+            ordered: true,
+            items: [
+                "Open an artwork in the portfolio and choose “print from …” below its title.",
+                "Pick a size and send your request. It is not an order yet and costs nothing.",
+                "I'll reply by email with availability, shipping costs and delivery time.",
+                // TODO: Name the payment methods
+                "Once you confirm, you receive an invoice. Your print is produced after payment.",
+                "Your print is signed, numbered and shipped together with its certificate.",
+            ],
+        },
+        {
+            headline: "Limited editions",
+            paragraphs: [
+                "Every size of an artwork is printed in its own limited edition. Once an edition is sold out, that size will never be printed again. The edition size is shown with each size when you request a print.",
+            ],
+        },
+        {
+            headline: "Paper & printing",
+            // TODO: Describe the actual printing process and paper
+            paragraphs: [
+                "Prints are made as archival pigment prints on fine art paper, which keeps the colors stable for decades.",
+            ],
+        },
+        {
+            headline: "Framing",
+            // TODO: Confirm whether framing is offered
+            paragraphs: [
+                "Prints are shipped unframed. Framing is available on request, just mention it in your message.",
+            ],
+        },
+        {
+            headline: "Shipping",
+            // TODO: Confirm packaging, insurance and destinations
+            paragraphs: [
+                "Shipping costs depend on the size and the destination and are part of my offer. Prints are packed carefully and shipped insured with tracking.",
+            ],
+        },
+        {
+            headline: "Prices",
+            // TODO: Add the note on § 19 UStG once registered as a small business,
+            // and the full cancellation policy for consumers
+            paragraphs: [
+                "All prices are final prices in euros, plus shipping. Consumers have a 14-day right of withdrawal. The cancellation policy is sent along with every offer.",
+            ],
+        },
+    ],
+    // TODO: Replace the placeholders with a complete privacy policy (e.g. from a generator)
+    privacy: [
+        {
+            headline: "1. Verantwortlicher",
+            paragraphs: [
+                <>
+                    Julian Schievelkamp
+                    <br />
+                    Zollstocksweg 1
+                    <br />
+                    50969 Köln
+                    <br />
+                    <Link
+                        href="mailto:mail@julianschievelkamp.com"
+                        target="_blank"
+                    >
+                        mail@julianschievelkamp.com
+                    </Link>
+                </>,
+            ],
+        },
+        {
+            headline: "2. Hosting",
+            paragraphs: [
+                "Platzhalter: Angaben zum Hosting der Website und zu den Server-Logfiles.",
+            ],
+        },
+        {
+            headline: "3. Anfragen zu Drucken",
+            paragraphs: [
+                "Platzhalter: Angaben zum Anfrageformular und zum eingesetzten Formular-Dienst, zu Zweck, Rechtsgrundlage und Speicherdauer.",
+            ],
+        },
+        {
+            headline: "4. Ihre Rechte",
+            paragraphs: [
+                "Platzhalter: Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerderecht bei einer Aufsichtsbehörde.",
+            ],
+        },
+    ],
     impressum: [
-        <b>Angaben gemäß § 5 TMG:</b>,
-        <>
-            Julian Schievelkamp
-            <br />
-            Zollstocksweg 1
-            <br />
-            50969 Köln
-        </>,
-        <>
-            <Link href="tel:+4915679602835">+49 156 796 028 35</Link>
-            <br />
-            <Link href="mailto:mail@julianschievelkamp.com" target="_blank">
-                mail@julianschievelkamp.com
-            </Link>
-        </>,
+        {
+            headline: "Angaben gemäß § 5 DDG",
+            paragraphs: [
+                <>
+                    Julian Schievelkamp
+                    <br />
+                    Zollstocksweg 1
+                    <br />
+                    50969 Köln
+                </>,
+                <>
+                    <Link href="tel:+4915679602835">+49 156 796 028 35</Link>
+                    <br />
+                    <Link
+                        href="mailto:mail@julianschievelkamp.com"
+                        target="_blank"
+                    >
+                        mail@julianschievelkamp.com
+                    </Link>
+                </>,
+            ],
+        },
     ],
 };

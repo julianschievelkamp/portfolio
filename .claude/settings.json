@@ -12,10 +12,7 @@
             "Create(./.yarn/**)",
             "Read(./dist/**)",
             "Write(./dist/**)",
-            "Create(./dist/**)",
-            "Read(./public/**)",
-            "Write(./public/**)",
-            "Create(./public/**)"
+            "Create(./dist/**)"
         ]
     }
 }

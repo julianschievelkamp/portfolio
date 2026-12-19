@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { artworkData } from "data/artworkFixtures";
+import { pages } from "data/navigationData";
 
 import PrintRequestForm from "./PrintRequestForm";
 
@@ -59,6 +60,22 @@ describe("PrintRequestForm", () => {
         expect(
             screen.getByRole("textbox", { name: "Message (optional)" }),
         ).not.toBeRequired();
+    });
+
+    it("links privacy policy and prints page in a new tab", () => {
+        renderForm();
+
+        expect(
+            screen.getByRole("link", { name: "privacy policy" }),
+        ).toHaveAttribute("href", pages.privacy.path);
+        expect(
+            screen.getByRole("link", { name: "Paper, framing & shipping" }),
+        ).toHaveAttribute("href", pages.prints.path);
+        screen
+            .getAllByRole("link")
+            .forEach((link) =>
+                expect(link).toHaveAttribute("target", "_blank"),
+            );
     });
 
     it("has a submit button", () => {

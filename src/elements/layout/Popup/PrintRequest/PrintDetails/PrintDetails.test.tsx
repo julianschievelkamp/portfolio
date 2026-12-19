@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { artworkData } from "data/artworkFixtures";
+import { pages } from "data/navigationData";
 import { printFacts } from "data/printData";
 
 import PrintDetails from "./PrintDetails";
@@ -37,6 +38,14 @@ describe("PrintDetails", () => {
             screen.getByText(`${artwork.title}, ${artwork.year}`),
         ).toBeInTheDocument();
         expect(screen.getByText(artwork.type)).toBeInTheDocument();
+    });
+
+    it("links the prints page in a new tab", () => {
+        render(<PrintDetails artwork={artwork} />);
+
+        const link = screen.getByRole("link", { hidden });
+        expect(link).toHaveAttribute("href", pages.prints.path);
+        expect(link).toHaveAttribute("target", "_blank");
     });
 
     it("lists every print fact", () => {

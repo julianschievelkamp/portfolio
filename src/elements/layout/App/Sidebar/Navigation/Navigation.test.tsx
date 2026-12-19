@@ -7,30 +7,45 @@ import { useStore } from "hooks/useStore";
 import Navigation from "./Navigation";
 
 vi.mock("data/contentData", () => ({
-    contentData: { sidebar: { work: "WORK", links: "LINKS" } },
+    contentData: { sidebar: { work: "WORK", legal: "LEGAL" } },
 }));
-vi.mock("data/navigationData", () => ({
-    pages: {
-        home: {
-            name: "Home",
-            title: "Home",
-            description: "Home",
-            path: "/",
-            element: null,
+vi.mock("data/navigationData", () => {
+    const imprint = {
+        name: "Imprint",
+        title: "Imprint",
+        description: "Imprint",
+        path: "/imprint",
+    };
+    const privacy = {
+        name: "Privacy",
+        title: "Privacy",
+        description: "Privacy",
+        path: "/privacy",
+    };
+
+    return {
+        pages: {
+            home: {
+                name: "Home",
+                title: "Home",
+                description: "Home",
+                path: "/",
+                element: null,
+            },
+            about: {
+                name: "About",
+                title: "About",
+                description: "About",
+                path: "/about",
+                element: null,
+            },
+            imprint,
+            privacy,
         },
-        about: {
-            name: "About",
-            title: "About",
-            description: "About",
-            path: "/about",
-            element: null,
-        },
-    },
-    links: {
-        social: { name: "Social", path: "https://example.com/social" },
-        press: { name: "Press", path: "https://example.com/press" },
-    },
-}));
+        // Deliberately in a different order than in pages
+        legalPages: [privacy, imprint],
+    };
+});
 
 const home = {
     name: "Home",
@@ -82,20 +97,7 @@ describe("Navigation", () => {
         expect(useStore.getState().sidebarOpen).toBe(false);
     });
 
-    it("opens external links in a new tab", () => {
-        render(<Navigation page={home} />);
-
-        const social = screen.getByRole("link", { name: "Social" });
-
-        expect(social).toHaveAttribute("href", "https://example.com/social");
-        expect(social).toHaveAttribute("target", "_blank");
-        expect(screen.getByRole("link", { name: "Press" })).toHaveAttribute(
-            "target",
-            "_blank",
-        );
-    });
-
-    it("renders pages and links as lists", () => {
+    it("renders work pages and legal pages as two lists", () => {
         render(<Navigation page={home} />);
 
         const lists = screen.getAllByRole("list");
@@ -109,6 +111,51 @@ describe("Navigation", () => {
         render(<Navigation page={home} />);
 
         expect(screen.getByRole("list", { name: "WORK" })).toBeInTheDocument();
-        expect(screen.getByRole("list", { name: "LINKS" })).toBeInTheDocument();
+        expect(screen.getByRole("list", { name: "LEGAL" })).toBeInTheDocument();
+    });
+
+    it("keeps the order of the legal pages", () => {
+        render(<Navigation page={home} />);
+
+        const legal = within(screen.getByRole("list", { name: "LEGAL" }));
+
+        expect(
+            legal.getAllByRole("link").map((link) => link.textContent),
+        ).toEqual(["Privacy", "Imprint"]);
+    });
+
+    it("lists legal pages only in their own section", () => {
+        render(<Navigation page={home} />);
+
+        expect(
+            within(screen.getByRole("list", { name: "WORK" })).queryByRole(
+                "link",
+                { name: "Imprint" },
+            ),
+        ).not.toBeInTheDocument();
+        expect(
+            within(screen.getByRole("list", { name: "LEGAL" })).getByRole(
+                "link",
+                { name: "Imprint" },
+            ),
+        ).toHaveAttribute("href", "/imprint");
+    });
+
+    it("marks an active legal page", () => {
+        render(
+            <Navigation
+                page={{
+                    name: "Imprint",
+                    title: "Imprint",
+                    description: "Imprint",
+                    path: "/imprint",
+                }}
+            />,
+        );
+
+        expect(screen.getByRole("link", { name: "Imprint" })).toHaveAttribute(
+            "aria-current",
+            "page",
+        );
     });
 });

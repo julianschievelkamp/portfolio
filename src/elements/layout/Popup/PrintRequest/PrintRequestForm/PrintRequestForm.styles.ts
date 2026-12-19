@@ -55,8 +55,8 @@ export const Heading = styled.h2`
     }
 `;
 
-// Without the details column the artwork is named below the heading
-export const Subline = styled(Text)`
+// Content that the details column shows from md on (artwork name, link to the prints page)
+export const MobileOnly = styled(Text)`
     @media ${queries.md} {
         display: none;
     }

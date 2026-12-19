@@ -1,9 +1,15 @@
-import { links, pages } from "data/navigationData";
+import { pages } from "data/navigationData";
 import { siteName, siteUrl } from "data/siteData";
 import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
 
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
+
+// External profiles of the person (Instagram, PhotoVogue)
+const sameAs = [
+    "https://www.instagram.com/julianschievelkamp/",
+    "https://www.vogue.com/photovogue/photographers/71498",
+];
 
 // Relative asset paths are made absolute, data URIs and external URLs remain untouched
 const toAbsoluteUrl = (url: string) =>
@@ -16,7 +22,7 @@ const getPerson = (imageUrl?: string) => ({
     url: `${siteUrl}/`,
     jobTitle: "Fine Art Photographer & Visual Artist",
     description: pages.about.description,
-    sameAs: Object.values(links).map(({ path }) => path),
+    sameAs,
     address: {
         "@type": "PostalAddress",
         addressLocality: "Cologne",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { links, pages } from "data/navigationData";
+import { pages } from "data/navigationData";
 import { siteName, siteUrl } from "data/siteData";
 
 import { getStructuredData, serializeStructuredData } from "./structuredData";
@@ -35,7 +35,10 @@ describe("getStructuredData", () => {
             name: siteName,
             url: `${siteUrl}/`,
             description: pages.about.description,
-            sameAs: Object.values(links).map(({ path }) => path),
+            sameAs: [
+                "https://www.instagram.com/julianschievelkamp/",
+                "https://www.vogue.com/photovogue/photographers/71498",
+            ],
         });
     });
 

@@ -1,17 +1,7 @@
 import { contentData } from "data/contentData";
-import Text from "elements/components/Text/Text";
+import TextPage from "elements/layout/TextPage/TextPage";
 
-import { StyledImpressum } from "./Impressum.styles";
-
-const Impressum = () => (
-    // The legal notice text is German, so the language is declared
-    <StyledImpressum lang="de">
-        {contentData.impressum.map((paragraph, index) => (
-            <Text key={index} margin="0 0 1rem 0">
-                {paragraph}
-            </Text>
-        ))}
-    </StyledImpressum>
-);
+// The legal notice text is German, so the language is declared
+const Impressum = () => <TextPage lang="de" sections={contentData.impressum} />;
 
 export default Impressum;
