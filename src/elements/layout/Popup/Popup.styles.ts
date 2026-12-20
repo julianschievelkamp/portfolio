@@ -62,7 +62,6 @@ export const CloseArea = styled.div`
     position: absolute;
     inset: 0;
     z-index: 1;
-    cursor: pointer;
 
     html[${PINCHING_ATTRIBUTE}] & {
         pointer-events: none;

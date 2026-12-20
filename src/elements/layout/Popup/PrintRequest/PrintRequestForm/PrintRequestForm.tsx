@@ -148,7 +148,9 @@ const PrintRequestForm = ({
 
                     {/* aria-disabled keeps the focus on the button while sending */}
                     <SubmitButton aria-disabled={isSending} type="submit">
-                        {isSending ? "Sending…" : "Send request"}
+                        <Text bold color="white">
+                            {isSending ? "Sending…" : "Send request"}
+                        </Text>
                     </SubmitButton>
 
                     {status === "error" && (

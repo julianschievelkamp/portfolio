@@ -1,6 +1,6 @@
 import { css, styled } from "styled-components";
 
-import { colors, transition, visuallyHidden } from "styles/variables";
+import { colors, visuallyHidden } from "styles/variables";
 
 const text = css`
     font-family: "Poppins", sans-serif;
@@ -39,14 +39,13 @@ export const Option = styled.label<{ $isSelected: boolean }>`
     border: 1px solid
         ${({ $isSelected }) => ($isSelected ? "black" : colors.secondary)};
     box-shadow: ${({ $isSelected }) =>
-        $isSelected ? "inset 0 0 0 1px black" : "none"};
+        $isSelected ? "0 0 0 1px black" : "none"};
     background-color: ${({ $isSelected }) =>
         $isSelected ? colors.placeholder : "white"};
-    transition: background-color ${transition.fast};
 
     &:has(input:focus-visible) {
-        outline: 2px solid black;
-        outline-offset: 2px;
+        border-color: black;
+        box-shadow: 0 0 0 1px black;
     }
 `;
 

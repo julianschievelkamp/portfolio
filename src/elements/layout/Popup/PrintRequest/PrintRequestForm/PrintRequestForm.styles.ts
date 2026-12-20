@@ -1,7 +1,8 @@
 import { css, styled } from "styled-components";
 
 import Text from "elements/components/Text/Text";
-import { colors, queries, transition, visuallyHidden } from "styles/variables";
+import { colors, queries, visuallyHidden } from "styles/variables";
+import Button from "elements/components/Button/Button";
 
 const text = css`
     font-family: "Poppins", sans-serif;
@@ -89,33 +90,12 @@ export const TextArea = styled.textarea`
     resize: vertical;
 `;
 
-export const SubmitButton = styled.button`
-    ${text}
-
-    height: 3rem;
-    border: none;
+export const SubmitButton = styled(Button)`
+    padding: 0.75rem 1rem;
     background-color: black;
-    color: white;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: color ${transition.default};
 
     &[aria-disabled="true"] {
         cursor: progress;
-    }
-
-    @media ${queries.hover} {
-        &:hover {
-            color: ${colors.highlight};
-            transition: color ${transition.fast};
-        }
-    }
-
-    &:focus-visible {
-        color: ${colors.highlight};
-        outline: 2px solid black;
-        outline-offset: 2px;
     }
 `;
 
