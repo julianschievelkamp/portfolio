@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { AriaRole, CSSProperties, ReactNode } from "react";
 
 import { StyledText, type TextFontFamily } from "./Text.styles";
 
@@ -12,6 +12,7 @@ interface TextProps {
     id?: string;
     lineHeight?: CSSProperties["lineHeight"];
     margin?: string;
+    role?: AriaRole;
     textAlign?: CSSProperties["textAlign"];
     toUpperCase?: boolean;
     whiteSpace?: CSSProperties["whiteSpace"];
@@ -27,6 +28,7 @@ const Text = ({
     id,
     lineHeight = 1.5,
     margin = "0",
+    role,
     textAlign,
     toUpperCase = false,
     whiteSpace,
@@ -40,6 +42,7 @@ const Text = ({
         id={id}
         $lineHeight={lineHeight}
         $margin={margin}
+        role={role}
         $textAlign={textAlign}
         $toUpperCase={toUpperCase}
         $whiteSpace={whiteSpace}

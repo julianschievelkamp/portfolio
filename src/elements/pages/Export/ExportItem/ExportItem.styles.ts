@@ -16,25 +16,10 @@ export const StyledExportItem = styled.article`
     }
 `;
 
-export const ExportThumbnail = styled.img`
-    width: 100%;
-    height: auto;
-    display: block;
-    background: ${colors.background};
-`;
-
 export const ExportDetails = styled.section`
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-`;
-
-export const ExportTitle = styled.h2`
-    margin: 0;
-    font-family: "PlayfairDisplay", sans-serif;
-    font-size: 1rem;
-    font-weight: 900;
-    text-transform: uppercase;
 `;
 
 export const ExportActions = styled.footer`

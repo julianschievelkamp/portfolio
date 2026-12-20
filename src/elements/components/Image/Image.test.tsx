@@ -63,10 +63,12 @@ describe("Image", () => {
         expect(screen.getByRole("img")).toHaveAttribute("loading", "lazy");
     });
 
-    it("decodes images synchronously", () => {
-        render(<Image alt="Art" src="/a.jpg" />);
-
+    it("decodes synchronously by default and supports other decoding modes", () => {
+        const { rerender } = render(<Image alt="Art" src="/a.jpg" />);
         expect(screen.getByRole("img")).toHaveAttribute("decoding", "sync");
+
+        rerender(<Image alt="Art" decoding="async" src="/a.jpg" />);
+        expect(screen.getByRole("img")).toHaveAttribute("decoding", "async");
     });
 
     it("passes fetchPriority through", () => {

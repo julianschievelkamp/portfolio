@@ -7,15 +7,15 @@ import {
     parseAspectRatio,
 } from "utils/exportLayout/exportLayout";
 import { colors } from "styles/variables";
+import Image from "elements/components/Image/Image";
 
 import {
     ExportActions,
     ExportDetails,
     ExportProgress,
-    ExportThumbnail,
-    ExportTitle,
     StyledExportItem,
 } from "./ExportItem.styles";
+import Headline from "elements/components/Headline/Headline";
 
 interface ExportItemProps {
     artwork: ArtworkData;
@@ -41,14 +41,18 @@ const ExportItem = ({
     progress,
 }: ExportItemProps) => (
     <StyledExportItem aria-label={artwork.title}>
-        <ExportThumbnail
+        <Image
             alt={artwork.alt}
+            aspectRatio={artwork.aspectRatio}
             decoding="async"
+            loading="lazy"
             src={artwork.image.src}
+            width="100%"
+            height="auto"
         />
 
         <ExportDetails>
-            <ExportTitle>{artwork.title}</ExportTitle>
+            <Headline type="h2">{artwork.title}</Headline>
             <Text color={colors.secondary} fontSize="0.875rem">
                 {getFormatLabel(artwork.aspectRatio)}
             </Text>

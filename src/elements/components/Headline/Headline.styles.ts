@@ -6,6 +6,7 @@ export type HeadlineVariant = "default" | "divider" | "poppins";
 
 interface HeadlineStyleProps {
     $variant: HeadlineVariant;
+    $margin?: string;
     $visuallyHidden?: boolean;
 }
 
@@ -13,9 +14,10 @@ const defaultStyles = css`
     font-family: "PlayfairDisplay", sans-serif;
     text-transform: uppercase;
     font-weight: 900;
+    font-size: 1rem;
     line-height: 1.5;
     color: black;
-    margin: 0 0 1rem 0;
+    margin: 0;
 `;
 
 // Uppercase headline framed by horizontal lines on both sides
@@ -49,7 +51,7 @@ const poppinsStyles = css`
     font-size: 1rem;
     line-height: 1.5;
     color: black;
-    margin: 0 0 1rem 0;
+    margin: 0;
 `;
 
 const variantStyles = {
@@ -60,6 +62,8 @@ const variantStyles = {
 
 const headlineStyles = css<HeadlineStyleProps>`
     ${({ $variant }) => variantStyles[$variant]}
+
+    margin: ${({ $margin }) => $margin};
 
     ${({ $visuallyHidden }) => $visuallyHidden && visuallyHidden}
 `;

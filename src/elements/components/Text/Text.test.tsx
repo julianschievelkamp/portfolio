@@ -10,6 +10,12 @@ describe("Text", () => {
         expect(screen.getByText("Hello").tagName).toBe("P");
     });
 
+    it("passes the role through", () => {
+        render(<Text role="status">Saved</Text>);
+
+        expect(screen.getByRole("status")).toHaveTextContent("Saved");
+    });
+
     it("uses a line height of 1.5 by default", () => {
         render(<Text>Hello</Text>);
 

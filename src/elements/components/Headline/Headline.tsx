@@ -12,6 +12,7 @@ interface HeadlineProps {
     id?: string;
     type?: "h1" | "h2";
     variant?: HeadlineVariant;
+    margin?: string;
     visuallyHidden?: boolean;
 }
 
@@ -20,6 +21,7 @@ const Headline = ({
     id,
     type = "h1",
     variant = "default",
+    margin,
     visuallyHidden,
 }: HeadlineProps) => {
     const HeadlineComponent = headlines[type];
@@ -28,6 +30,7 @@ const Headline = ({
         <HeadlineComponent
             id={id}
             $variant={variant}
+            $margin={margin}
             $visuallyHidden={visuallyHidden}
         >
             {children}

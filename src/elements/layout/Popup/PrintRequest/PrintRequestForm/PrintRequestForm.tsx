@@ -51,7 +51,7 @@ const PrintRequestForm = ({
     return (
         <StyledPrintRequestForm aria-busy={isSending} onSubmit={submit}>
             <header>
-                <Headline id={titleId} type="h2">
+                <Headline id={titleId} margin="0 0 1rem" type="h2">
                     Request a print
                 </Headline>
                 <MobileOnly

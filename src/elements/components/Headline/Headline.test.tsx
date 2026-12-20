@@ -55,6 +55,28 @@ describe("Headline", () => {
         });
     });
 
+    it("uses the variant's default margin when no margin is set", () => {
+        const { container } = render(
+            <Headline variant="divider">Title</Headline>,
+        );
+
+        expect(container.firstElementChild).toHaveStyle({
+            margin: "64px auto",
+        });
+    });
+
+    it("overrides the variant's default margin when margin is set", () => {
+        const { container } = render(
+            <Headline variant="divider" margin="0 0 2rem">
+                Title
+            </Headline>,
+        );
+
+        expect(container.firstElementChild).toHaveStyle({
+            margin: "0px 0px 32px",
+        });
+    });
+
     it("hides visually but stays in the accessibility tree when visuallyHidden is set", () => {
         const { container, rerender } = render(<Headline>Title</Headline>);
 

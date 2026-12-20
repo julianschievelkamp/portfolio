@@ -6,6 +6,7 @@ interface ImageProps {
     alt: string;
     aspectRatio?: string;
     className?: string;
+    decoding?: "sync" | "async" | "auto";
     fadeInOnLoad?: boolean;
     fetchPriority?: "high" | "low" | "auto";
     height?: string;
@@ -23,6 +24,7 @@ const Image = ({
     alt,
     aspectRatio,
     className,
+    decoding = "sync",
     fadeInOnLoad,
     fetchPriority,
     height,
@@ -44,7 +46,7 @@ const Image = ({
                 alt={alt}
                 $aspectRatio={aspectRatio}
                 className={className}
-                decoding="sync"
+                decoding={decoding}
                 fetchPriority={fetchPriority}
                 $height={height}
                 loading={loading}

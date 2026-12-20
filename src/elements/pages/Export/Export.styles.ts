@@ -7,7 +7,7 @@ export const StyledExport = styled.main`
     padding: 0 1.5rem 4rem;
 `;
 
-export const ExportStatus = styled(Text)<{ role: "status" }>`
+export const ExportStatus = styled(Text)`
     min-height: 1.5rem;
 `;
 
