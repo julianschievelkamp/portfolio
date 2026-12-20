@@ -2,11 +2,10 @@ import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
 import { PRINT_REQUEST_VISIBLE_ATTRIBUTE } from "styles/global";
-import { queries, transition } from "styles/variables";
+import { colors, queries, transition } from "styles/variables";
 
 const visible = `[${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]`;
 
-// Covers the whole viewport and dims the popup, the backdrop itself stays hidden
 export const StyledPrintRequest = styled.dialog`
     position: fixed;
     inset: 0;
@@ -19,7 +18,7 @@ export const StyledPrintRequest = styled.dialog`
     border: none;
     outline: none;
     color: inherit;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: ${colors.secondary};
 
     &[open] {
         display: flex;
@@ -48,7 +47,6 @@ export const StyledPrintRequest = styled.dialog`
     }
 `;
 
-// Bottom sheet on small screens, centered modal with two columns from md
 export const Panel = styled.div`
     position: relative;
     width: 100%;
@@ -60,12 +58,11 @@ export const Panel = styled.div`
 
     @media ${queries.md} {
         display: grid;
-        grid-template-columns: 18rem minmax(0, 1fr);
-        max-width: 52rem;
+        grid-template-columns: 18rem minmax(0, 1fr); // 288px
+        max-width: 52rem; // 832px
         max-height: 100%;
         border-radius: 0;
         box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.25);
-        transform: none;
     }
 `;
 

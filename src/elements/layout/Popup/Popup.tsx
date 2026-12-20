@@ -22,7 +22,6 @@ const Popup = () => {
 
     const [hasBeenOpened, setHasBeenOpened] = useState(popupOpen);
 
-    // Render slider and print request only once the popup has been opened for the first time
     if (popupOpen && !hasBeenOpened) {
         setHasBeenOpened(true);
     }
@@ -31,6 +30,8 @@ const Popup = () => {
 
     useDialogOverlay(popupRef, popupOpen, POPUP_VISIBLE_ATTRIBUTE);
     useArtworkSwap(popupRef);
+
+    const close = () => setPopupOpen(false);
 
     return (
         <>
@@ -41,21 +42,16 @@ const Popup = () => {
                 aria-label="Popup"
                 tabIndex={-1}
                 // Keeps the store in sync in case the dialog closes otherwise
-                onClose={() => setPopupOpen(false)}
+                onClose={close}
                 // ESC does not close immediately but via the store (with transition)
                 onCancel={(event) => {
                     event.preventDefault();
-                    setPopupOpen(false);
+                    close();
                 }}
             >
-                <CloseArea
-                    aria-hidden="true"
-                    onClick={() => setPopupOpen(false)}
-                />
-                <CloseButton
-                    aria-label="Close popup"
-                    onClick={() => setPopupOpen(false)}
-                >
+                <CloseArea aria-hidden="true" onClick={close} />
+
+                <CloseButton aria-label="Close popup" onClick={close}>
                     <Icon name="close" size="1.5rem" padding="0.75rem" />
                 </CloseButton>
 

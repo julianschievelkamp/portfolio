@@ -62,7 +62,6 @@ const PrintRequest = () => {
                     </CloseButton>
 
                     <PrintRequestForm
-                        // A new artwork starts with an empty form
                         key={activeIndex}
                         artwork={artwork}
                         print={artwork.print}
