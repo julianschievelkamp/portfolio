@@ -24,7 +24,7 @@ import {
     SubmitButton,
     TextArea,
 } from "./RequestForm.styles";
-import Success from "./Success/Success";
+import SuccessText from "./SuccessText/SuccessText";
 import SizeOptions from "./SizeOptions/SizeOptions";
 import Headline from "elements/components/Headline/Headline";
 
@@ -45,7 +45,7 @@ const RequestForm = ({ artwork, print, titleId }: RequestFormProps) => {
     return (
         <StyledRequestForm aria-busy={isSending} onSubmit={submit}>
             <header>
-                <Headline id={titleId} margin="0 0 1rem" type="h2">
+                <Headline id={titleId} margin="0 2rem 1rem 0" type="h2">
                     Request a print
                 </Headline>
 
@@ -58,7 +58,7 @@ const RequestForm = ({ artwork, print, titleId }: RequestFormProps) => {
             </header>
 
             {status === "success" ? (
-                <Success />
+                <SuccessText />
             ) : (
                 <>
                     <input

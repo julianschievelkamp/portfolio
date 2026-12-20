@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Text from "elements/components/Text/Text";
 
 // Replaces the form fields after sending and takes the focus, so it is read out
-const Success = () => {
+const SuccessText = () => {
     const messageRef = useRef<HTMLParagraphElement>(null);
 
     useEffect(() => {
@@ -17,4 +17,4 @@ const Success = () => {
     );
 };
 
-export default Success;
+export default SuccessText;

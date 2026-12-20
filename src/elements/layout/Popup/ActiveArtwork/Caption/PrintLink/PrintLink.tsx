@@ -25,7 +25,7 @@ const PrintLink = ({ print }: PrintLinkProps) => {
                 aria-haspopup="dialog"
                 onClick={() => setPrintRequestOpen(true)}
             >
-                <Text fontSize="0.875rem">
+                <Text fontSize="0.875rem" textAlign="left">
                     print from {formatPrice(startingPrice)}
                 </Text>
                 <Icon color="black" name="arrowRight" size="0.75rem" />
