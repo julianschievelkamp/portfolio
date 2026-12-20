@@ -1,5 +1,6 @@
 import { styled } from "styled-components";
 
+import Image from "elements/components/Image/Image";
 import Text from "elements/components/Text/Text";
 import { colors, queries } from "styles/variables";
 
@@ -11,12 +12,11 @@ export const StyledPrintDetails = styled.aside`
         flex-direction: column;
         gap: 1rem;
         padding: 2rem;
-        background-color: ${colors.placeholder};
+        background-color: ${colors.background};
     }
 `;
 
-export const Thumbnail = styled.div`
-    width: 10rem;
+export const Thumbnail = styled(Image)`
     border: 6px solid black;
     background-color: black;
 `;

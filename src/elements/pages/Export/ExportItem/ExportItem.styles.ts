@@ -20,7 +20,7 @@ export const ExportThumbnail = styled.img`
     width: 100%;
     height: auto;
     display: block;
-    background: ${colors.placeholder};
+    background: ${colors.background};
 `;
 
 export const ExportDetails = styled.section`

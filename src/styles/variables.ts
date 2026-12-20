@@ -9,9 +9,9 @@ export const transition = {
 };
 
 export const colors = {
+    background: "whitesmoke",
     highlight: "rgba(255, 192, 0, 1)",
     opacity25: "rgba(255, 255, 255, 0.75)",
-    placeholder: "whitesmoke",
     secondary: "rgba(0, 0, 0, 0.6)",
     tertiary: "rgba(0, 0, 0, 0.2)",
 };

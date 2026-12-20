@@ -13,7 +13,7 @@ vi.mock("data/contentData", () => ({
                     alt: "Portrait alt",
                     caption: "Portrait caption",
                 },
-                text: ["Artist biography", "Second paragraph"],
+                paragraphs: ["Artist biography", "Second paragraph"],
             },
         },
     },

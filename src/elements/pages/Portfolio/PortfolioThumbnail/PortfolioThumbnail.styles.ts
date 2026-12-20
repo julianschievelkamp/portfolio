@@ -8,7 +8,7 @@ export const PortfolioFigure = styled.figure`
     position: relative;
     margin: 0;
 
-    --fader-color: ${colors.placeholder};
+    --fader-color: ${colors.background};
 `;
 
 // The image is deliberately not inside the button so reader modes keep it.

@@ -1,7 +1,6 @@
 import type { ArtworkData } from "data/artworkData";
 import { pages } from "data/navigationData";
 import { printFacts } from "data/printData";
-import Image from "elements/components/Image/Image";
 import Link from "elements/components/Link/Link";
 import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
@@ -20,17 +19,15 @@ interface PrintDetailsProps {
 // Hidden on small screens, where the form names the artwork instead
 const PrintDetails = ({ artwork }: PrintDetailsProps) => (
     <StyledPrintDetails aria-label="Print details">
-        <Thumbnail>
-            <Image
-                alt={artwork.alt}
-                aspectRatio={artwork.aspectRatio}
-                loading="lazy"
-                sizes={thumbnailSize}
-                src={artwork.image.src}
-                srcSet={artwork.image.srcSet}
-                width="100%"
-            />
-        </Thumbnail>
+        <Thumbnail
+            alt={artwork.alt}
+            aspectRatio={artwork.aspectRatio}
+            loading="lazy"
+            sizes={thumbnailSize}
+            src={artwork.image.src}
+            srcSet={artwork.image.srcSet}
+            width="10rem"
+        />
 
         <div>
             <DetailsTitle>
