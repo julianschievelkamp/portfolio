@@ -8,6 +8,7 @@ import {
 } from "utils/exportLayout/exportLayout";
 import { colors } from "styles/variables";
 import Image from "elements/components/Image/Image";
+import Headline from "elements/components/Headline/Headline";
 
 import {
     ExportActions,
@@ -15,7 +16,6 @@ import {
     ExportProgress,
     StyledExportItem,
 } from "./ExportItem.styles";
-import Headline from "elements/components/Headline/Headline";
 
 interface ExportItemProps {
     artwork: ArtworkData;

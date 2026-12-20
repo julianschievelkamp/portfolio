@@ -8,8 +8,8 @@ export const Separator = styled.span`
     display: none;
     margin: 0 0.375rem;
     font-family: "Poppins", sans-serif;
-    font-size: 0.875rem;
-    color: ${colors.secondary};
+    font-size: 0.75rem;
+    color: ${colors.tertiary};
 
     @media ${queries.portrait} {
         display: inline;
@@ -22,7 +22,6 @@ export const StyledPrintLink = styled(Button)`
     gap: 0.25rem;
     padding: 0.75rem 0;
     margin: -0.75rem 0;
-    text-align: left;
 
     p {
         text-decoration: underline;

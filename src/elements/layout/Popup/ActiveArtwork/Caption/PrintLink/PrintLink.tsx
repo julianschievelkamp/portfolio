@@ -19,7 +19,7 @@ const PrintLink = ({ print }: PrintLinkProps) => {
 
     return (
         <>
-            <Separator aria-hidden="true">·</Separator>
+            <Separator aria-hidden="true">•</Separator>
 
             <StyledPrintLink
                 aria-haspopup="dialog"
