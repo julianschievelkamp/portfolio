@@ -7,7 +7,6 @@ import { useStore } from "hooks/useStore";
 import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 
 import ActiveArtwork from "./ActiveArtwork/ActiveArtwork";
-import PrintRequest from "./PrintRequest/PrintRequest";
 import {
     Background,
     CloseArea,
@@ -59,8 +58,6 @@ const Popup = () => {
 
                 {hasBeenOpened && <Slider />}
             </StyledPopup>
-
-            {hasBeenOpened && <PrintRequest />}
         </>
     );
 };

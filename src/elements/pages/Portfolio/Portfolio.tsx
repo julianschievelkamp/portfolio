@@ -5,6 +5,7 @@ import { artworkData } from "data/artworkData";
 import Headline from "elements/components/Headline/Headline";
 import Popup from "elements/layout/Popup/Popup";
 import { useStore } from "hooks/useStore";
+import PrintRequest from "elements/layout/PrintRequest/PrintRequest";
 
 import { PortfolioGrid, PortfolioSection } from "./Portfolio.styles";
 import PortfolioThumbnail from "./PortfolioThumbnail/PortfolioThumbnail";
@@ -41,6 +42,8 @@ const Portfolio = () => {
             </PortfolioSection>
 
             <Popup />
+
+            <PrintRequest />
         </>
     );
 };
