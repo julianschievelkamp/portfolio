@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { StyledPrintRequestSuccess } from "./PrintRequestSuccess.styles";
+import Text from "elements/components/Text/Text";
 
 // Replaces the form fields after sending and takes the focus, so it is read out
 const PrintRequestSuccess = () => {
@@ -11,9 +11,9 @@ const PrintRequestSuccess = () => {
     }, []);
 
     return (
-        <StyledPrintRequestSuccess ref={messageRef} role="status" tabIndex={-1}>
+        <Text ref={messageRef} role="status" tabIndex={-1}>
             Thank you – I'll get back to you within a few days.
-        </StyledPrintRequestSuccess>
+        </Text>
     );
 };
 

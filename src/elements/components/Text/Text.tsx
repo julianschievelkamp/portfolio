@@ -1,4 +1,4 @@
-import type { AriaRole, CSSProperties, ReactNode } from "react";
+import type { AriaRole, CSSProperties, ReactNode, Ref } from "react";
 
 import { StyledText, type TextFontFamily } from "./Text.styles";
 
@@ -12,7 +12,9 @@ interface TextProps {
     id?: string;
     lineHeight?: CSSProperties["lineHeight"];
     margin?: string;
+    ref?: Ref<HTMLParagraphElement>;
     role?: AriaRole;
+    tabIndex?: number;
     textAlign?: CSSProperties["textAlign"];
     toUpperCase?: boolean;
     whiteSpace?: CSSProperties["whiteSpace"];
@@ -28,7 +30,9 @@ const Text = ({
     id,
     lineHeight = 1.5,
     margin = "0",
+    ref,
     role,
+    tabIndex,
     textAlign,
     toUpperCase = false,
     whiteSpace,
@@ -42,7 +46,9 @@ const Text = ({
         id={id}
         $lineHeight={lineHeight}
         $margin={margin}
+        ref={ref}
         role={role}
+        tabIndex={tabIndex}
         $textAlign={textAlign}
         $toUpperCase={toUpperCase}
         $whiteSpace={whiteSpace}
