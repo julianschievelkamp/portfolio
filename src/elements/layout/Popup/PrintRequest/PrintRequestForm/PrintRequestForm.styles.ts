@@ -10,6 +10,7 @@ const text = css`
 
 const control = css`
     ${text}
+
     width: 100%;
     border: 1px solid ${colors.secondary};
     border-radius: 0;
@@ -66,6 +67,7 @@ export const Field = styled.label`
 
 export const FieldLabel = styled.span`
     ${text}
+
     font-size: 0.875rem;
 `;
 
@@ -75,11 +77,13 @@ export const Optional = styled.span`
 
 export const Input = styled.input`
     ${control}
+
     height: 2.75rem;
 `;
 
 export const TextArea = styled.textarea`
     ${control}
+
     min-height: 5rem;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
@@ -88,6 +92,7 @@ export const TextArea = styled.textarea`
 
 export const SubmitButton = styled.button`
     ${text}
+
     height: 3rem;
     border: none;
     background-color: black;
@@ -122,6 +127,7 @@ export const Honeypot = styled.div`
 
 export const ErrorMessage = styled.p`
     ${text}
+
     font-size: 0.875rem;
     margin: 0;
 `;

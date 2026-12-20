@@ -12,7 +12,7 @@ const PrintRequestSuccess = () => {
 
     return (
         <StyledPrintRequestSuccess ref={messageRef} role="status" tabIndex={-1}>
-            Thank you – I&apos;ll get back to you within a few days.
+            Thank you – I'll get back to you within a few days.
         </StyledPrintRequestSuccess>
     );
 };

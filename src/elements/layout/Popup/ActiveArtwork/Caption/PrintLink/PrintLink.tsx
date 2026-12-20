@@ -28,7 +28,7 @@ const PrintLink = ({ print }: PrintLinkProps) => {
                 <Text fontSize="0.875rem">
                     print from {formatPrice(startingPrice)}
                 </Text>
-                <Icon color="black" name="chevronRight" size="0.75rem" />
+                <Icon color="black" name="arrowRight" size="0.75rem" />
             </StyledPrintLink>
         </>
     );

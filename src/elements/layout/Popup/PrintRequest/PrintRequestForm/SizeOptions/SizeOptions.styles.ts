@@ -4,7 +4,7 @@ import { colors, transition, visuallyHidden } from "styles/variables";
 
 const text = css`
     font-family: "Poppins", sans-serif;
-    line-height: 1.4;
+    line-height: 1.5;
 `;
 
 export const StyledSizeOptions = styled.fieldset`
@@ -16,6 +16,7 @@ export const StyledSizeOptions = styled.fieldset`
 
 export const Legend = styled.legend`
     ${text}
+
     padding: 0;
     margin-bottom: 0.5rem;
     font-size: 0.875rem;
@@ -55,17 +56,20 @@ export const RadioInput = styled.input`
 
 export const OptionSize = styled.span`
     ${text}
+
     font-size: 0.875rem;
     font-weight: bold;
 `;
 
 export const OptionPrice = styled.span`
     ${text}
+
     font-size: 0.875rem;
 `;
 
 export const OptionEdition = styled.span`
     ${text}
+
     font-size: 0.75rem;
     color: ${colors.secondary};
 `;

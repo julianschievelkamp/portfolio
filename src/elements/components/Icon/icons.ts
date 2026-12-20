@@ -1,3 +1,4 @@
+import ArrowRight from "assets/icons/arrow-right.svg?react";
 import ChevronLeft from "assets/icons/chevron-left.svg?react";
 import ChevronRight from "assets/icons/chevron-right.svg?react";
 import Close from "assets/icons/close.svg?react";
@@ -9,6 +10,7 @@ import VolumeOff from "assets/icons/volume-off.svg?react";
 import VolumeUp from "assets/icons/volume-up.svg?react";
 
 export const icons = {
+    arrowRight: ArrowRight,
     chevronLeft: ChevronLeft,
     chevronRight: ChevronRight,
     close: Close,
