@@ -41,14 +41,6 @@ describe("PrintRequestForm", () => {
         ).toHaveAttribute("id", "title");
     });
 
-    it("names the artwork", () => {
-        renderForm();
-
-        expect(
-            screen.getByText(`${artwork.title}, ${artwork.year}`),
-        ).toBeInTheDocument();
-    });
-
     it("offers every size of the artwork", () => {
         renderForm();
 

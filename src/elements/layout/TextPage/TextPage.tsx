@@ -29,12 +29,17 @@ const TextPage = ({ lang, sections }: TextPageProps) => {
 
                 return (
                     <section key={headline} aria-labelledby={headlineId}>
-                        <Headline id={headlineId} type="h2" variant="poppins">
+                        <Headline
+                            id={headlineId}
+                            type="h2"
+                            variant="poppins"
+                            margin="0 0 1rem"
+                        >
                             {headline}
                         </Headline>
 
                         {paragraphs?.map((paragraph, paragraphIndex) => (
-                            <Text key={paragraphIndex} margin="0 0 1rem 0">
+                            <Text key={paragraphIndex} margin="0 0 1rem">
                                 {paragraph}
                             </Text>
                         ))}

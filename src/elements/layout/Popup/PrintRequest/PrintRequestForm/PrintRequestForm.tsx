@@ -54,13 +54,6 @@ const PrintRequestForm = ({
                 <Headline id={titleId} margin="0 0 1rem" type="h2">
                     Request a print
                 </Headline>
-                <MobileOnly
-                    color={colors.secondary}
-                    fontSize="0.875rem"
-                    margin="0 0 1rem"
-                >
-                    {artwork.title}, {artwork.year}
-                </MobileOnly>
                 {status !== "success" && (
                     <Text color={colors.secondary} fontSize="0.875rem">
                         Choose a size and I'll get back to you with availability
