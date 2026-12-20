@@ -16,11 +16,10 @@ export const Separator = styled.span`
     }
 `;
 
-// The vertical padding enlarges the touch target to 44px without moving the layout
 export const StyledPrintLink = styled(Button)`
     display: inline-flex;
     align-items: center;
-    gap: 0.125rem;
+    gap: 0.25rem;
     padding: 0.75rem 0;
     margin: -0.75rem 0;
     text-align: left;

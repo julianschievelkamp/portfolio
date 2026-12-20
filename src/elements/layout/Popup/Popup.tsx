@@ -55,7 +55,7 @@ const Popup = () => {
                     aria-label="Close popup"
                     onClick={() => setPopupOpen(false)}
                 >
-                    <Icon name="close" size="2rem" />
+                    <Icon name="close" size="1.5rem" padding="0.75rem" />
                 </CloseButton>
 
                 <ActiveArtwork />

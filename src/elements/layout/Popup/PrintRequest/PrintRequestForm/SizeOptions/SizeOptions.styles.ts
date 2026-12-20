@@ -18,7 +18,7 @@ export const Legend = styled.legend`
     ${text}
 
     padding: 0;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
     font-size: 0.875rem;
 `;
 

@@ -28,7 +28,7 @@ export const InfoWrapper = styled.div`
         border-top: none;
         padding: 0;
         margin-left: 0;
-        margin-right: 4rem;
+        margin-right: 3.5rem;
 
         position: fixed;
         left: 1rem;

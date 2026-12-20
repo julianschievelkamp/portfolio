@@ -58,7 +58,7 @@ const PrintRequest = () => {
                         aria-label="Close print request"
                         onClick={close}
                     >
-                        <Icon name="close" size="1.5rem" />
+                        <Icon name="close" size="1.5rem" padding="0.75rem" />
                     </CloseButton>
                 </Panel>
             )}

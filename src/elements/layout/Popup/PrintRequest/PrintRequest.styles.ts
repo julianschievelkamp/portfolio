@@ -52,19 +52,11 @@ export const StyledPrintRequest = styled.dialog`
 export const Panel = styled.div`
     position: relative;
     width: 100%;
-    max-height: 92dvh;
+    max-height: calc(100dvh - 5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     background-color: white;
     border-radius: 1rem 1rem 0 0;
-
-    transform: translateY(2rem);
-    transition: transform ${transition.defaultExit};
-
-    &${visible} {
-        transform: none;
-        transition: transform ${transition.default};
-    }
 
     @media ${queries.md} {
         display: grid;
@@ -73,7 +65,7 @@ export const Panel = styled.div`
         max-height: 100%;
         border-radius: 0;
         box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.25);
-        transform: translateY(1rem);
+        transform: none;
     }
 `;
 
@@ -81,14 +73,4 @@ export const CloseButton = styled(Button)`
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-
-    @media ${queries.md} {
-        top: 1rem;
-        right: 1rem;
-    }
 `;

@@ -71,8 +71,8 @@ export const CloseArea = styled.div`
 
 export const CloseButton = styled(Button)`
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 0.25rem;
+    right: 0.25rem;
     z-index: 1;
 
     html[${PINCHING_ATTRIBUTE}] & {

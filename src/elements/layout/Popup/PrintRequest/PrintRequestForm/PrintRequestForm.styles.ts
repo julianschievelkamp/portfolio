@@ -33,7 +33,7 @@ const control = css`
 export const StyledPrintRequestForm = styled.form`
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
     padding: 1.5rem 1.5rem 2rem;
     min-width: 0;
 
@@ -51,18 +51,17 @@ export const MobileOnly = styled(Text)`
 
 export const Fields = styled.div`
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
 
     @media ${queries.md} {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
     }
 `;
 
 export const Field = styled.label`
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
+    gap: 0.25rem;
 `;
 
 export const FieldLabel = styled.span`
