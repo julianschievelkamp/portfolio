@@ -40,7 +40,7 @@ export const contentData = {
                 caption: "Self-portrait of Julian Schievelkamp",
                 src: SelfPortrait,
             },
-            text: [
+            paragraphs: [
                 <>
                     Julian Schievelkamp (b. 1994) makes images of things that
                     don't quite exist. Based in Cologne, he moves freely between
@@ -323,6 +323,9 @@ export const contentData = {
                     Zollstocksweg 1
                     <br />
                     50969 Köln
+                </>,
+                <>
+                    <Link href="tel:+4915679602835">+49 156 796 028 35</Link>
                     <br />
                     <Link
                         href="mailto:mail@julianschievelkamp.com"

@@ -10,7 +10,7 @@ import {
     TextWrapper,
 } from "./Artist.styles";
 
-const { headline, image, text } = contentData.about.artist;
+const { headline, image, paragraphs } = contentData.about.artist;
 
 const Artist = () => (
     <section>
@@ -31,8 +31,8 @@ const Artist = () => (
                 <PortraitCaption>{image.caption}</PortraitCaption>
             </PortraitFigure>
             <TextWrapper>
-                {text.map((paragraph, index) => (
-                    <Text key={index} fontSize="0.875rem" margin="0 0 1rem 0">
+                {paragraphs.map((paragraph, index) => (
+                    <Text key={index} fontSize="0.875rem">
                         {paragraph}
                     </Text>
                 ))}

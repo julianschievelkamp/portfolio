@@ -32,4 +32,7 @@ export const PortraitCaption = styled.figcaption`
 export const TextWrapper = styled.div`
     min-width: 0;
     max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 `;
