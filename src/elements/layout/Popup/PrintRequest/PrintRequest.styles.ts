@@ -1,10 +1,10 @@
 import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
-import { PRINT_REQUEST_SHOWN_ATTRIBUTE } from "styles/global";
+import { PRINT_REQUEST_VISIBLE_ATTRIBUTE } from "styles/global";
 import { queries, transition } from "styles/variables";
 
-const shown = `[${PRINT_REQUEST_SHOWN_ATTRIBUTE}="true"]`;
+const visible = `[${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]`;
 
 // Covers the whole viewport and dims the popup, the backdrop itself stays hidden
 export const StyledPrintRequest = styled.dialog`
@@ -30,7 +30,7 @@ export const StyledPrintRequest = styled.dialog`
     opacity: 0;
     transition: opacity ${transition.defaultExit};
 
-    &${shown} {
+    &${visible} {
         opacity: 1;
         transition: opacity ${transition.default};
     }
@@ -61,7 +61,7 @@ export const Panel = styled.div`
     transform: translateY(2rem);
     transition: transform ${transition.defaultExit};
 
-    ${shown} & {
+    &${visible} {
         transform: none;
         transition: transform ${transition.default};
     }

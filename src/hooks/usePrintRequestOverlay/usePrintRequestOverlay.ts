@@ -1,7 +1,7 @@
 import { type RefObject, useEffect } from "react";
 
 import { useStore } from "hooks/useStore";
-import { PRINT_REQUEST_SHOWN_ATTRIBUTE } from "styles/global";
+import { PRINT_REQUEST_VISIBLE_ATTRIBUTE } from "styles/global";
 import { TRANSITION_DEFAULT } from "styles/variables";
 
 // Opens the print request dialog as modal and fades it in and out with the store
@@ -25,13 +25,13 @@ export const usePrintRequestOverlay = (
 
             // One frame of delay so the initial values are rendered
             const frame = requestAnimationFrame(() => {
-                dialog.setAttribute(PRINT_REQUEST_SHOWN_ATTRIBUTE, "true");
+                dialog.setAttribute(PRINT_REQUEST_VISIBLE_ATTRIBUTE, "true");
             });
 
             return () => cancelAnimationFrame(frame);
         }
 
-        dialog.removeAttribute(PRINT_REQUEST_SHOWN_ATTRIBUTE);
+        dialog.removeAttribute(PRINT_REQUEST_VISIBLE_ATTRIBUTE);
 
         // close() returns the focus to the print link that opened the dialog
         const timeout = setTimeout(() => {

@@ -2,6 +2,7 @@ import { act, fireEvent, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useStore } from "hooks/useStore";
+import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 import { TRANSITION_DEFAULT } from "styles/variables";
 
 import { usePopupOverlay } from "./usePopupOverlay";
@@ -57,7 +58,7 @@ describe("usePopupOverlay", () => {
     it("marks the dialog as visible after opening", () => {
         renderOverlay();
 
-        expect(dialog).toHaveAttribute("data-visible", "true");
+        expect(dialog).toHaveAttribute(POPUP_VISIBLE_ATTRIBUTE, "true");
     });
 
     it("leaves the dialog closed while the popup is closed", () => {
@@ -65,14 +66,14 @@ describe("usePopupOverlay", () => {
         renderOverlay();
 
         expect(dialog.open).toBe(false);
-        expect(dialog).not.toHaveAttribute("data-visible");
+        expect(dialog).not.toHaveAttribute(POPUP_VISIBLE_ATTRIBUTE);
     });
 
     it("closes the dialog only after the fade-out transition", () => {
         renderOverlay();
 
         closePopup();
-        expect(dialog).not.toHaveAttribute("data-visible");
+        expect(dialog).not.toHaveAttribute(POPUP_VISIBLE_ATTRIBUTE);
         expect(dialog.open).toBe(true);
 
         finishTransition();
@@ -87,7 +88,7 @@ describe("usePopupOverlay", () => {
         finishTransition();
 
         expect(dialog.open).toBe(true);
-        expect(dialog).toHaveAttribute("data-visible", "true");
+        expect(dialog).toHaveAttribute(POPUP_VISIBLE_ATTRIBUTE, "true");
     });
 
     it("removes the restored focus after closing without ESC", () => {

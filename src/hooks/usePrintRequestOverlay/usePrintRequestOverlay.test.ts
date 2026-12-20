@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useStore } from "hooks/useStore";
-import { PRINT_REQUEST_SHOWN_ATTRIBUTE } from "styles/global";
+import { PRINT_REQUEST_VISIBLE_ATTRIBUTE } from "styles/global";
 import { TRANSITION_DEFAULT } from "styles/variables";
 
 import { usePrintRequestOverlay } from "./usePrintRequestOverlay";
@@ -53,7 +53,7 @@ describe("usePrintRequestOverlay", () => {
     it("marks the dialog as shown after opening", () => {
         renderOverlay();
 
-        expect(dialog).toHaveAttribute(PRINT_REQUEST_SHOWN_ATTRIBUTE, "true");
+        expect(dialog).toHaveAttribute(PRINT_REQUEST_VISIBLE_ATTRIBUTE, "true");
     });
 
     it("leaves the dialog closed while the print request is closed", () => {
@@ -61,14 +61,14 @@ describe("usePrintRequestOverlay", () => {
         renderOverlay();
 
         expect(dialog.open).toBe(false);
-        expect(dialog).not.toHaveAttribute(PRINT_REQUEST_SHOWN_ATTRIBUTE);
+        expect(dialog).not.toHaveAttribute(PRINT_REQUEST_VISIBLE_ATTRIBUTE);
     });
 
     it("closes the dialog only after the fade-out transition", () => {
         renderOverlay();
 
         setOpen(false);
-        expect(dialog).not.toHaveAttribute(PRINT_REQUEST_SHOWN_ATTRIBUTE);
+        expect(dialog).not.toHaveAttribute(PRINT_REQUEST_VISIBLE_ATTRIBUTE);
         expect(dialog.open).toBe(true);
 
         finishTransition();
@@ -83,6 +83,6 @@ describe("usePrintRequestOverlay", () => {
         finishTransition();
 
         expect(dialog.open).toBe(true);
-        expect(dialog).toHaveAttribute(PRINT_REQUEST_SHOWN_ATTRIBUTE, "true");
+        expect(dialog).toHaveAttribute(PRINT_REQUEST_VISIBLE_ATTRIBUTE, "true");
     });
 });

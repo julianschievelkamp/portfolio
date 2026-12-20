@@ -1,5 +1,6 @@
 import { styled } from "styled-components";
 
+import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 import { queries, transition } from "styles/variables";
 
 export const SliderContainer = styled.div`
@@ -13,7 +14,7 @@ export const SliderContainer = styled.div`
     transition: opacity ${transition.default};
     opacity: 0;
 
-    html:has([data-visible="true"]) & {
+    html:has([${POPUP_VISIBLE_ATTRIBUTE}="true"]) & {
         opacity: 1;
     }
 

@@ -7,8 +7,8 @@ export const PAGE_LOCKED_ATTRIBUTE = "data-page-locked";
 export const SCROLL_ALLOWED_ATTRIBUTE = "data-scroll-allowed";
 export const ZOOMED_ATTRIBUTE = "data-zoomed";
 export const PINCHING_ATTRIBUTE = "data-pinching";
-// Own attribute, since data-visible is reserved for the popup and its background
-export const PRINT_REQUEST_SHOWN_ATTRIBUTE = "data-shown";
+export const POPUP_VISIBLE_ATTRIBUTE = "data-popup";
+export const PRINT_REQUEST_VISIBLE_ATTRIBUTE = "data-print-request";
 
 export default createGlobalStyle`
     ${fonts};

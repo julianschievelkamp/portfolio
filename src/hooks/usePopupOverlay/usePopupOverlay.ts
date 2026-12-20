@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useRef } from "react";
 
 import { useStore } from "hooks/useStore";
+import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 import { TRANSITION_DEFAULT } from "styles/variables";
 
 export const usePopupOverlay = (
@@ -39,13 +40,13 @@ export const usePopupOverlay = (
 
             // One frame of delay so the initial values are rendered
             const frame = requestAnimationFrame(() => {
-                dialog.setAttribute("data-visible", "true");
+                dialog.setAttribute(POPUP_VISIBLE_ATTRIBUTE, "true");
             });
 
             return () => cancelAnimationFrame(frame);
         }
 
-        dialog.removeAttribute("data-visible");
+        dialog.removeAttribute(POPUP_VISIBLE_ATTRIBUTE);
 
         const timeout = setTimeout(() => {
             if (!dialog.open) return;

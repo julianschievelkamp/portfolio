@@ -1,7 +1,7 @@
 import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
-import { PINCHING_ATTRIBUTE } from "styles/global";
+import { PINCHING_ATTRIBUTE, POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 import { transition } from "styles/variables";
 
 export const StyledPopup = styled.dialog`
@@ -24,7 +24,7 @@ export const StyledPopup = styled.dialog`
     opacity: 0;
     transition: opacity ${transition.defaultExit};
 
-    &[data-visible="true"] {
+    &[${POPUP_VISIBLE_ATTRIBUTE}="true"] {
         opacity: 1;
         transition: opacity ${transition.default};
     }
@@ -46,7 +46,7 @@ export const Background = styled.div`
         opacity ${transition.defaultExit},
         background-color ${transition.default};
 
-    html:has([data-visible="true"]) & {
+    html:has([${POPUP_VISIBLE_ATTRIBUTE}="true"]) & {
         opacity: 1;
         transition:
             opacity ${transition.default},

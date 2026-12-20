@@ -20,14 +20,16 @@ describe("Headline", () => {
         ).toBeInTheDocument();
     });
 
-    it("uses the Playfair Display font without extra styles by default", () => {
+    it("renders a bold uppercase Playfair Display headline by default", () => {
         const { container } = render(<Headline>Title</Headline>);
 
         expect(container.firstElementChild).toHaveStyle({
+            fontFamily: '"PlayfairDisplay", sans-serif',
             fontWeight: "900",
+            textTransform: "uppercase",
         });
         expect(container.firstElementChild).not.toHaveStyle({
-            textTransform: "uppercase",
+            display: "flex",
         });
     });
 
