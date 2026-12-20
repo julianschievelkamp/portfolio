@@ -3,12 +3,7 @@ import Text from "elements/components/Text/Text";
 import { useMediaQuery } from "hooks/useMediaQuery";
 import { colors, queries } from "styles/variables";
 
-import {
-    StyledCaption,
-    CaptionWrapper,
-    Title,
-    TypeLine,
-} from "./Caption.styles";
+import { StyledCaption, CaptionWrapper, TypeLine } from "./Caption.styles";
 import Controls from "./Controls/Controls";
 import PrintLink from "./PrintLink/PrintLink";
 
@@ -27,9 +22,9 @@ const Caption = ({ loadedArtwork }: CaptionProps) => {
             {!isPortrait && controls}
 
             <CaptionWrapper>
-                <Title>
+                <Text fontFamily="playfair">
                     {loadedArtwork.title}, {loadedArtwork.year}
-                </Title>
+                </Text>
                 <TypeLine>
                     <Text color={colors.secondary} fontSize="0.875rem">
                         {loadedArtwork.type}

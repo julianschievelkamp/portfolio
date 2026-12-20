@@ -32,7 +32,7 @@ export const ExportDetails = styled.section`
 export const ExportTitle = styled.h2`
     margin: 0;
     font-family: "PlayfairDisplay", sans-serif;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 900;
     text-transform: uppercase;
 `;
@@ -41,11 +41,6 @@ export const ExportActions = styled.footer`
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-
-    button:disabled {
-        cursor: default;
-        opacity: 0.4;
-    }
 `;
 
 export const ExportProgress = styled.progress`

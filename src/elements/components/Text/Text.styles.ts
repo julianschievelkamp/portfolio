@@ -1,11 +1,25 @@
 import type { CSSProperties } from "react";
-import { styled } from "styled-components";
+import { css, styled } from "styled-components";
 
 import { transition } from "styles/variables";
+
+export type TextFontFamily = "poppins" | "playfair";
+
+const fontFamilyStyles = {
+    poppins: css`
+        font-family: "Poppins", sans-serif;
+    `,
+    playfair: css`
+        font-family: "PlayfairDisplay", sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+    `,
+};
 
 export const StyledText = styled.p<{
     $bold?: boolean;
     $color?: string;
+    $fontFamily: TextFontFamily;
     $fontSize?: string;
     $lineHeight?: CSSProperties["lineHeight"];
     $margin?: string;
@@ -23,5 +37,6 @@ export const StyledText = styled.p<{
     white-space: ${({ $whiteSpace }) => $whiteSpace};
     line-height: ${({ $lineHeight }) => $lineHeight};
     transition: color ${transition.default};
-    font-family: "Poppins", sans-serif;
+
+    ${({ $fontFamily }) => fontFamilyStyles[$fontFamily]}
 `;

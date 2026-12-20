@@ -9,7 +9,7 @@ interface TitleProps {
 }
 
 const Title = ({ className, onClick }: TitleProps) => (
-    <StyledTitle className={className}>
+    <StyledTitle className={className} fontFamily="playfair">
         <Link href="/" underline={false} onClick={onClick}>
             {contentData.title}
         </Link>

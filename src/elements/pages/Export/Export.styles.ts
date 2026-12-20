@@ -1,4 +1,5 @@
 import { styled } from "styled-components";
+import Text from "elements/components/Text/Text";
 
 export const StyledExport = styled.main`
     max-width: 48rem;
@@ -6,11 +7,8 @@ export const StyledExport = styled.main`
     padding: 0 1.5rem 4rem;
 `;
 
-export const ExportStatus = styled.p`
+export const ExportStatus = styled(Text)<{ role: "status" }>`
     min-height: 1.5rem;
-    margin: 0 0 1rem;
-    font-family: "Poppins", sans-serif;
-    text-align: center;
 `;
 
 export const ExportList = styled.ul`

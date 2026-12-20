@@ -35,7 +35,7 @@ const Export = () => {
                 Videos loop for {LOOP_DURATION / 1000} seconds and are recorded
                 in real time. Keep this tab visible until the download starts.
             </Text>
-            <ExportStatus role="status">
+            <ExportStatus role="status" textAlign="center" margin="0 0 1rem">
                 {getStatusMessage(status)}
             </ExportStatus>
             <ExportList>

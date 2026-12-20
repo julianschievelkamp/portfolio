@@ -46,11 +46,13 @@ const ExportItem = ({
             decoding="async"
             src={artwork.image.src}
         />
+
         <ExportDetails>
             <ExportTitle>{artwork.title}</ExportTitle>
             <Text color={colors.secondary} fontSize="0.875rem">
                 {getFormatLabel(artwork.aspectRatio)}
             </Text>
+
             {progress !== null && (
                 <ExportProgress
                     aria-label={`Recording progress of ${artwork.title}`}
@@ -58,6 +60,7 @@ const ExportItem = ({
                     value={progress}
                 />
             )}
+
             <ExportActions>
                 {artwork.parallax && (
                     <Button

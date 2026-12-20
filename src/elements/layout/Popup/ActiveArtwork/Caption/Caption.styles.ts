@@ -1,6 +1,5 @@
 import { styled } from "styled-components";
 
-import Text from "elements/components/Text/Text";
 import { colors, queries } from "styles/variables";
 
 export const StyledCaption = styled.figcaption`
@@ -49,9 +48,4 @@ export const TypeLine = styled.div`
         align-items: center;
         gap: 0;
     }
-`;
-
-export const Title = styled(Text)`
-    font-family: "PlayfairDisplay", sans-serif;
-    font-weight: 900;
 `;

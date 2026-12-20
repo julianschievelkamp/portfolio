@@ -21,4 +21,21 @@ describe("Text", () => {
 
         expect(screen.getByText("Hello")).toHaveStyle({ lineHeight: "2" });
     });
+
+    it("uses the Poppins font family by default", () => {
+        render(<Text>Hello</Text>);
+
+        expect(screen.getByText("Hello")).toHaveStyle({
+            fontFamily: '"Poppins", sans-serif',
+        });
+    });
+
+    it("applies the Playfair font family with a heavy font weight", () => {
+        render(<Text fontFamily="playfair">Hello</Text>);
+
+        expect(screen.getByText("Hello")).toHaveStyle({
+            fontFamily: '"PlayfairDisplay", sans-serif',
+            fontWeight: "900",
+        });
+    });
 });

@@ -6,11 +6,7 @@ import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
 import { colors, thumbnailSize } from "styles/variables";
 
-import {
-    DetailsTitle,
-    StyledPrintDetails,
-    Thumbnail,
-} from "./PrintDetails.styles";
+import { StyledPrintDetails, Thumbnail } from "./PrintDetails.styles";
 
 interface PrintDetailsProps {
     artwork: ArtworkData;
@@ -30,9 +26,9 @@ const PrintDetails = ({ artwork }: PrintDetailsProps) => (
         />
 
         <div>
-            <DetailsTitle>
+            <Text fontFamily="playfair">
                 {artwork.title}, {artwork.year}
-            </DetailsTitle>
+            </Text>
             <Text color={colors.secondary} fontSize="0.875rem">
                 {artwork.type}
             </Text>

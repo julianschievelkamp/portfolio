@@ -1,7 +1,6 @@
 import { styled } from "styled-components";
 
 import Image from "elements/components/Image/Image";
-import Text from "elements/components/Text/Text";
 import { colors, queries } from "styles/variables";
 
 export const StyledPrintDetails = styled.aside`
@@ -19,9 +18,4 @@ export const StyledPrintDetails = styled.aside`
 export const Thumbnail = styled(Image)`
     border: 6px solid black;
     background-color: black;
-`;
-
-export const DetailsTitle = styled(Text)`
-    font-family: "PlayfairDisplay", sans-serif;
-    font-weight: 900;
 `;

@@ -1,12 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import { StyledText } from "./Text.styles";
+import { StyledText, type TextFontFamily } from "./Text.styles";
 
 interface TextProps {
     bold?: boolean;
     children?: ReactNode;
     className?: string;
     color?: string;
+    fontFamily?: TextFontFamily;
     fontSize?: string;
     id?: string;
     lineHeight?: CSSProperties["lineHeight"];
@@ -21,6 +22,7 @@ const Text = ({
     children,
     className,
     color,
+    fontFamily = "poppins",
     fontSize = "1rem",
     id,
     lineHeight = 1.5,
@@ -33,6 +35,7 @@ const Text = ({
         $bold={bold}
         className={className}
         $color={color}
+        $fontFamily={fontFamily}
         $fontSize={fontSize}
         id={id}
         $lineHeight={lineHeight}
