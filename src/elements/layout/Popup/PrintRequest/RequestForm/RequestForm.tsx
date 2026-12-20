@@ -5,7 +5,7 @@ import { pages } from "data/navigationData";
 import { contactEmail } from "data/siteData";
 import Link from "elements/components/Link/Link";
 import Text from "elements/components/Text/Text";
-import { usePrintRequestForm } from "hooks/usePrintRequestForm/usePrintRequestForm";
+import { useRequestForm } from "hooks/useRequestForm/useRequestForm";
 import { colors } from "styles/variables";
 import { formatPrice } from "utils/printPrice/printPrice";
 import {
@@ -14,46 +14,41 @@ import {
 } from "utils/printRequest/printRequest";
 
 import {
-    ErrorMessage,
     Field,
     FieldLabel,
     Fields,
     Honeypot,
     Input,
     MobileOnly,
-    Optional,
-    StyledPrintRequestForm,
+    StyledRequestForm,
     SubmitButton,
     TextArea,
-} from "./PrintRequestForm.styles";
-import PrintRequestSuccess from "./PrintRequestSuccess/PrintRequestSuccess";
+} from "./RequestForm.styles";
+import Success from "./Success/Success";
 import SizeOptions from "./SizeOptions/SizeOptions";
 import Headline from "elements/components/Headline/Headline";
 
-interface PrintRequestFormProps {
+interface RequestFormProps {
     artwork: ArtworkData;
     print: PrintData;
     titleId: string;
 }
 
 // Field names follow the form service: fi-<block type>-<name>
-const PrintRequestForm = ({
-    artwork,
-    print,
-    titleId,
-}: PrintRequestFormProps) => {
+const RequestForm = ({ artwork, print, titleId }: RequestFormProps) => {
     const [sizeIndex, setSizeIndex] = useState<number | null>(null);
-    const { status, submit } = usePrintRequestForm();
+    const { status, submit } = useRequestForm();
 
     const size = sizeIndex === null ? null : print.sizes[sizeIndex];
     const isSending = status === "sending";
 
     return (
-        <StyledPrintRequestForm aria-busy={isSending} onSubmit={submit}>
+        <StyledRequestForm aria-busy={isSending} onSubmit={submit}>
             <header>
                 <Headline id={titleId} margin="0 0 1rem" type="h2">
                     Request a print
                 </Headline>
+
                 {status !== "success" && (
                     <Text color={colors.secondary} fontSize="0.875rem">
                         Choose a size and I'll get back to you with availability
@@ -63,7 +58,7 @@ const PrintRequestForm = ({
             </header>
 
             {status === "success" ? (
-                <PrintRequestSuccess />
+                <Success />
             ) : (
                 <>
                     <input
@@ -107,7 +102,7 @@ const PrintRequestForm = ({
 
                     <Field>
                         <FieldLabel>
-                            Message <Optional>(optional)</Optional>
+                            Message <span>(optional)</span>
                         </FieldLabel>
                         <TextArea
                             name="fi-text-message"
@@ -129,7 +124,6 @@ const PrintRequestForm = ({
                         </label>
                     </Honeypot>
 
-                    {/* Links open in a new tab so the form keeps its input */}
                     <Text color={colors.secondary} fontSize="0.75rem">
                         Your details are only used to answer this request. See
                         the{" "}
@@ -147,7 +141,7 @@ const PrintRequestForm = ({
                     </SubmitButton>
 
                     {status === "error" && (
-                        <ErrorMessage role="alert">
+                        <Text role="alert" fontSize="0.875rem">
                             Your request could not be sent. Please try again or
                             write to me at{" "}
                             <Link
@@ -159,7 +153,7 @@ const PrintRequestForm = ({
                                 {contactEmail}
                             </Link>
                             .
-                        </ErrorMessage>
+                        </Text>
                     )}
 
                     <MobileOnly fontSize="0.875rem" textAlign="center">
@@ -169,8 +163,8 @@ const PrintRequestForm = ({
                     </MobileOnly>
                 </>
             )}
-        </StyledPrintRequestForm>
+        </StyledRequestForm>
     );
 };
 
-export default PrintRequestForm;
+export default RequestForm;

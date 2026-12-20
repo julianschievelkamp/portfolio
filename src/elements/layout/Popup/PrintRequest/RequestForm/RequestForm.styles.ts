@@ -4,22 +4,18 @@ import Text from "elements/components/Text/Text";
 import { colors, queries, visuallyHidden } from "styles/variables";
 import Button from "elements/components/Button/Button";
 
-const text = css`
+const inputStyles = css`
     font-family: "Poppins", sans-serif;
     line-height: 1.5;
-`;
+    // 1rem keeps iOS from zooming into the field
+    font-size: 1rem;
 
-const control = css`
-    ${text}
-
+    padding: 0 0.75rem;
     width: 100%;
     border: 1px solid ${colors.secondary};
     border-radius: 0;
     background-color: white;
     color: black;
-    // 1rem keeps iOS from zooming into the field
-    font-size: 1rem;
-    padding: 0 0.75rem;
 
     &::placeholder {
         color: ${colors.secondary};
@@ -31,19 +27,18 @@ const control = css`
     }
 `;
 
-export const StyledPrintRequestForm = styled.form`
+export const StyledRequestForm = styled.form`
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem 1.5rem 2rem;
     min-width: 0;
+    padding: 1.5rem;
 
     @media ${queries.md} {
         padding: 2rem;
     }
 `;
 
-// Content that the details column shows from md on (artwork name, link to the prints page)
 export const MobileOnly = styled(Text)`
     @media ${queries.md} {
         display: none;
@@ -66,23 +61,23 @@ export const Field = styled.label`
 `;
 
 export const FieldLabel = styled.span`
-    ${text}
-
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5;
     font-size: 0.875rem;
-`;
 
-export const Optional = styled.span`
-    color: ${colors.secondary};
+    span {
+        color: ${colors.secondary};
+    }
 `;
 
 export const Input = styled.input`
-    ${control}
+    ${inputStyles}
 
     height: 2.75rem;
 `;
 
 export const TextArea = styled.textarea`
-    ${control}
+    ${inputStyles}
 
     min-height: 5rem;
     padding-top: 0.5rem;
@@ -102,11 +97,4 @@ export const SubmitButton = styled(Button)`
 // Not display: none, so that bots still find and fill the field
 export const Honeypot = styled.div`
     ${visuallyHidden}
-`;
-
-export const ErrorMessage = styled.p`
-    ${text}
-
-    font-size: 0.875rem;
-    margin: 0;
 `;

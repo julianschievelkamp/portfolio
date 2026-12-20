@@ -3,12 +3,12 @@ import { type FormEvent, useRef, useState } from "react";
 import { printRequestEndpoint } from "data/siteData";
 import { useStore } from "hooks/useStore";
 
-export type PrintRequestStatus = "idle" | "sending" | "success" | "error";
+export type RequestFormStatus = "idle" | "sending" | "success" | "error";
 
 // Sends the print request form to the form service and tracks the result
-export const usePrintRequestForm = () => {
+export const useRequestForm = () => {
     const printRequestOpen = useStore((state) => state.printRequestOpen);
-    const [status, setStatus] = useState<PrintRequestStatus>("idle");
+    const [status, setStatus] = useState<RequestFormStatus>("idle");
     const [wasOpen, setWasOpen] = useState(printRequestOpen);
     const isSending = useRef(false);
 

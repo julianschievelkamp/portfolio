@@ -5,36 +5,34 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { artworkData } from "data/artworkFixtures";
 import { pages } from "data/navigationData";
 import { contactEmail } from "data/siteData";
-import type { PrintRequestStatus } from "hooks/usePrintRequestForm/usePrintRequestForm";
+import type { RequestFormStatus } from "hooks/useRequestForm/useRequestForm";
 
-import PrintRequestForm from "./PrintRequestForm";
+import RequestForm from "./RequestForm";
 
 const formState = vi.hoisted(() => ({
-    status: "idle" as PrintRequestStatus,
+    status: "idle" as RequestFormStatus,
     submit: vi.fn((event: Event) => event.preventDefault()),
 }));
 
-vi.mock("hooks/usePrintRequestForm/usePrintRequestForm", () => ({
-    usePrintRequestForm: () => formState,
+vi.mock("hooks/useRequestForm/useRequestForm", () => ({
+    useRequestForm: () => formState,
 }));
 
 const artwork = artworkData.find(({ print }) => print);
 if (!artwork?.print) throw new Error("Missing fixture");
 const { print } = artwork;
 
-const renderForm = () =>
-    render(
-        <PrintRequestForm artwork={artwork} print={print} titleId="title" />,
-    );
+const renderRequestForm = () =>
+    render(<RequestForm artwork={artwork} print={print} titleId="title" />);
 
-describe("PrintRequestForm", () => {
+describe("RequestForm", () => {
     beforeEach(() => {
         formState.status = "idle";
         formState.submit.mockClear();
     });
 
     it("renders the heading with the given id for the dialog name", () => {
-        renderForm();
+        renderRequestForm();
 
         expect(
             screen.getByRole("heading", { level: 2, name: "Request a print" }),
@@ -42,13 +40,13 @@ describe("PrintRequestForm", () => {
     });
 
     it("offers every size of the artwork", () => {
-        renderForm();
+        renderRequestForm();
 
         expect(screen.getAllByRole("radio")).toHaveLength(print.sizes.length);
     });
 
     it("selects a size when it is chosen", async () => {
-        renderForm();
+        renderRequestForm();
         const [firstSize] = screen.getAllByRole("radio");
 
         await userEvent.click(firstSize);
@@ -57,7 +55,7 @@ describe("PrintRequestForm", () => {
     });
 
     it("requires name and a valid email, the message is optional", () => {
-        renderForm();
+        renderRequestForm();
 
         expect(screen.getByRole("textbox", { name: "Name" })).toBeRequired();
         expect(screen.getByRole("textbox", { name: "Email" })).toHaveAttribute(
@@ -71,7 +69,7 @@ describe("PrintRequestForm", () => {
     });
 
     it("names the fields as the form service expects", () => {
-        renderForm();
+        renderRequestForm();
 
         expect(screen.getByRole("textbox", { name: "Name" })).toHaveAttribute(
             "name",
@@ -92,7 +90,7 @@ describe("PrintRequestForm", () => {
     });
 
     it("sends artwork and price of the chosen size along", async () => {
-        const { container } = renderForm();
+        const { container } = renderRequestForm();
         const hiddenValue = (name: string) =>
             container
                 .querySelector(`input[name="${name}"]`)
@@ -109,7 +107,7 @@ describe("PrintRequestForm", () => {
     });
 
     it("hides the spam trap from people", () => {
-        const { container } = renderForm();
+        const { container } = renderRequestForm();
         const trap = container.querySelector('input[name="_gotcha"]');
 
         expect(trap).toHaveAttribute("tabindex", "-1");
@@ -117,7 +115,7 @@ describe("PrintRequestForm", () => {
     });
 
     it("submits through the form hook", async () => {
-        renderForm();
+        renderRequestForm();
         await userEvent.click(screen.getAllByRole("radio")[0]);
         await userEvent.type(
             screen.getByRole("textbox", { name: "Name" }),
@@ -137,7 +135,7 @@ describe("PrintRequestForm", () => {
 
     it("shows that the request is being sent", () => {
         formState.status = "sending";
-        renderForm();
+        renderRequestForm();
 
         expect(
             screen.getByRole("button", { name: "Sending…" }),
@@ -146,7 +144,7 @@ describe("PrintRequestForm", () => {
 
     it("replaces the fields with a confirmation after sending", () => {
         formState.status = "success";
-        renderForm();
+        renderRequestForm();
 
         expect(screen.getByRole("status")).toBeInTheDocument();
         expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
@@ -155,7 +153,7 @@ describe("PrintRequestForm", () => {
 
     it("offers an email fallback when sending failed", () => {
         formState.status = "error";
-        renderForm();
+        renderRequestForm();
 
         expect(screen.getByRole("alert")).toHaveTextContent(
             "Your request could not be sent.",
@@ -169,7 +167,7 @@ describe("PrintRequestForm", () => {
     });
 
     it("links privacy policy and prints page in a new tab", () => {
-        renderForm();
+        renderRequestForm();
 
         expect(
             screen.getByRole("link", { name: "privacy policy" }),
@@ -185,7 +183,7 @@ describe("PrintRequestForm", () => {
     });
 
     it("has a submit button", () => {
-        renderForm();
+        renderRequestForm();
 
         expect(
             screen.getByRole("button", { name: "Send request" }),

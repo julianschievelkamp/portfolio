@@ -1,11 +1,6 @@
-import { css, styled } from "styled-components";
+import { styled } from "styled-components";
 
 import { colors, visuallyHidden } from "styles/variables";
-
-const text = css`
-    font-family: "Poppins", sans-serif;
-    line-height: 1.5;
-`;
 
 export const StyledSizeOptions = styled.fieldset`
     margin: 0;
@@ -15,11 +10,12 @@ export const StyledSizeOptions = styled.fieldset`
 `;
 
 export const Legend = styled.legend`
-    ${text}
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5;
+    font-size: 0.875rem;
 
     padding: 0;
     margin-bottom: 0.25rem;
-    font-size: 0.875rem;
 `;
 
 export const OptionGrid = styled.div`
@@ -30,6 +26,9 @@ export const OptionGrid = styled.div`
 
 // The selected border is drawn inside, so the card does not change its size
 export const Option = styled.label<{ $isSelected: boolean }>`
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -54,21 +53,15 @@ export const RadioInput = styled.input`
 `;
 
 export const OptionSize = styled.span`
-    ${text}
-
     font-size: 0.875rem;
     font-weight: bold;
 `;
 
 export const OptionPrice = styled.span`
-    ${text}
-
     font-size: 0.875rem;
 `;
 
 export const OptionEdition = styled.span`
-    ${text}
-
     font-size: 0.75rem;
     color: ${colors.secondary};
 `;

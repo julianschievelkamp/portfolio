@@ -11,7 +11,7 @@ import {
 
 import PrintDetails from "./PrintDetails/PrintDetails";
 import { CloseButton, Panel, StyledPrintRequest } from "./PrintRequest.styles";
-import PrintRequestForm from "./PrintRequestForm/PrintRequestForm";
+import RequestForm from "./RequestForm/RequestForm";
 
 // Rendered beside the popup dialog: nested dialogs would pass their close events up to it
 const PrintRequest = () => {
@@ -61,7 +61,7 @@ const PrintRequest = () => {
                         <Icon name="close" size="1.5rem" padding="0.75rem" />
                     </CloseButton>
 
-                    <PrintRequestForm
+                    <RequestForm
                         key={activeIndex}
                         artwork={artwork}
                         print={artwork.print}

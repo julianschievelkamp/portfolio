@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { printRequestEndpoint } from "data/siteData";
 import { useStore } from "hooks/useStore";
 
-import { usePrintRequestForm } from "./usePrintRequestForm";
+import { useRequestForm } from "./useRequestForm";
 
 const createSubmitEvent = () => {
     const form = document.createElement("form");
@@ -20,7 +20,7 @@ const createSubmitEvent = () => {
     } as unknown as FormEvent<HTMLFormElement>;
 };
 
-describe("usePrintRequestForm", () => {
+describe("useRequestForm", () => {
     const fetchMock = vi.fn<typeof fetch>();
 
     beforeEach(() => {
@@ -34,14 +34,14 @@ describe("usePrintRequestForm", () => {
     });
 
     it("starts idle", () => {
-        const { result } = renderHook(() => usePrintRequestForm());
+        const { result } = renderHook(() => useRequestForm());
 
         expect(result.current.status).toBe("idle");
     });
 
     it("posts the form data to the form service", async () => {
         fetchMock.mockResolvedValue(new Response(null, { status: 200 }));
-        const { result } = renderHook(() => usePrintRequestForm());
+        const { result } = renderHook(() => useRequestForm());
         const event = createSubmitEvent();
 
         await act(() => result.current.submit(event));
@@ -62,7 +62,7 @@ describe("usePrintRequestForm", () => {
                 respond = resolve;
             }),
         );
-        const { result } = renderHook(() => usePrintRequestForm());
+        const { result } = renderHook(() => useRequestForm());
 
         let request: Promise<void> = Promise.resolve();
         act(() => {
@@ -81,7 +81,7 @@ describe("usePrintRequestForm", () => {
 
     it("sends only once while a request is running", async () => {
         fetchMock.mockReturnValue(new Promise(() => {}));
-        const { result } = renderHook(() => usePrintRequestForm());
+        const { result } = renderHook(() => useRequestForm());
 
         act(() => {
             void result.current.submit(createSubmitEvent());
@@ -93,7 +93,7 @@ describe("usePrintRequestForm", () => {
 
     it("reports an error when the service rejects the request", async () => {
         fetchMock.mockResolvedValue(new Response(null, { status: 429 }));
-        const { result } = renderHook(() => usePrintRequestForm());
+        const { result } = renderHook(() => useRequestForm());
 
         await act(() => result.current.submit(createSubmitEvent()));
 
@@ -102,7 +102,7 @@ describe("usePrintRequestForm", () => {
 
     it("reports an error when the network fails", async () => {
         fetchMock.mockRejectedValue(new TypeError("Failed to fetch"));
-        const { result } = renderHook(() => usePrintRequestForm());
+        const { result } = renderHook(() => useRequestForm());
 
         await act(() => result.current.submit(createSubmitEvent()));
 
@@ -111,7 +111,7 @@ describe("usePrintRequestForm", () => {
 
     it("starts over when the dialog is opened again", async () => {
         fetchMock.mockResolvedValue(new Response(null, { status: 200 }));
-        const { result } = renderHook(() => usePrintRequestForm());
+        const { result } = renderHook(() => useRequestForm());
         await act(() => result.current.submit(createSubmitEvent()));
 
         act(() => useStore.setState({ printRequestOpen: false }));
