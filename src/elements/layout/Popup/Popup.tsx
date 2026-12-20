@@ -2,8 +2,9 @@ import { useRef, useState } from "react";
 
 import Icon from "elements/components/Icon/Icon";
 import { useArtworkSwap } from "hooks/useArtworkSwap/useArtworkSwap";
-import { usePopupOverlay } from "hooks/usePopupOverlay/usePopupOverlay";
+import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
+import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 
 import ActiveArtwork from "./ActiveArtwork/ActiveArtwork";
 import PrintRequest from "./PrintRequest/PrintRequest";
@@ -28,7 +29,7 @@ const Popup = () => {
 
     const popupRef = useRef<HTMLDialogElement>(null);
 
-    usePopupOverlay(popupRef);
+    useDialogOverlay(popupRef, popupOpen, POPUP_VISIBLE_ATTRIBUTE);
     useArtworkSwap(popupRef);
 
     return (

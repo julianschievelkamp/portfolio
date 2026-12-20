@@ -2,8 +2,9 @@ import { act, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useArtworkSwap } from "hooks/useArtworkSwap/useArtworkSwap";
-import { usePopupOverlay } from "hooks/usePopupOverlay/usePopupOverlay";
+import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
+import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 
 import Popup from "./Popup";
 
@@ -11,8 +12,8 @@ import Popup from "./Popup";
 vi.mock("hooks/useArtworkSwap/useArtworkSwap", () => ({
     useArtworkSwap: vi.fn(),
 }));
-vi.mock("hooks/usePopupOverlay/usePopupOverlay", () => ({
-    usePopupOverlay: vi.fn(),
+vi.mock("hooks/useDialogOverlay/useDialogOverlay", () => ({
+    useDialogOverlay: vi.fn(),
 }));
 vi.mock("./Slider/Slider", () => ({
     default: () => <div data-testid="slider" />,
@@ -31,7 +32,7 @@ describe("Popup", () => {
 
     it("renders a named dialog", () => {
         render(<Popup />);
-        // The dialog is only opened by usePopupOverlay
+        // The dialog is only opened by useDialogOverlay
         document.querySelector("dialog")?.showModal();
 
         expect(
@@ -43,7 +44,11 @@ describe("Popup", () => {
         render(<Popup />);
         const dialog = document.querySelector("dialog");
 
-        expect(usePopupOverlay).toHaveBeenCalledWith({ current: dialog });
+        expect(useDialogOverlay).toHaveBeenCalledWith(
+            { current: dialog },
+            true,
+            POPUP_VISIBLE_ATTRIBUTE,
+        );
         expect(useArtworkSwap).toHaveBeenCalledWith({ current: dialog });
     });
 

@@ -1,8 +1,14 @@
 import type { ArtworkData } from "data/artworkData";
 import Text from "elements/components/Text/Text";
-import { colors } from "styles/variables";
+import { useMediaQuery } from "hooks/useMediaQuery";
+import { colors, queries } from "styles/variables";
 
-import { StyledCaption, InfoWrapper, Title, TypeLine } from "./Caption.styles";
+import {
+    StyledCaption,
+    CaptionWrapper,
+    Title,
+    TypeLine,
+} from "./Caption.styles";
 import Controls from "./Controls/Controls";
 import PrintLink from "./PrintLink/PrintLink";
 
@@ -11,11 +17,16 @@ interface CaptionProps {
 }
 
 const Caption = ({ loadedArtwork }: CaptionProps) => {
+    // In portrait the info sits above the artwork, so it comes first in the tab order
+    const isPortrait = useMediaQuery(queries.portrait);
+
+    const controls = <Controls loadedArtwork={loadedArtwork} />;
+
     return (
         <StyledCaption>
-            <Controls loadedArtwork={loadedArtwork} />
+            {!isPortrait && controls}
 
-            <InfoWrapper>
+            <CaptionWrapper>
                 <Title>
                     {loadedArtwork.title}, {loadedArtwork.year}
                 </Title>
@@ -28,7 +39,9 @@ const Caption = ({ loadedArtwork }: CaptionProps) => {
                         <PrintLink print={loadedArtwork.print} />
                     )}
                 </TypeLine>
-            </InfoWrapper>
+            </CaptionWrapper>
+
+            {isPortrait && controls}
         </StyledCaption>
     );
 };

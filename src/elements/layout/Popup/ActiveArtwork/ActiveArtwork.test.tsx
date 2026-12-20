@@ -17,6 +17,8 @@ vi.mock("hooks/useArtworkLoad/useArtworkLoad", () => ({
 vi.mock("hooks/useArtworkMode/useArtworkMode", () => ({
     useArtworkMode: vi.fn(),
 }));
+// jsdom has no window.matchMedia, the caption order is tested in Caption
+vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
 vi.mock("elements/components/Parallax/Parallax", () => ({
     default: ({ isActive }: { isActive: boolean }) => (
         <canvas data-testid="parallax" data-active={isActive} />

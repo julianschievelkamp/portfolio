@@ -19,7 +19,7 @@ export const StyledCaption = styled.figcaption`
     }
 `;
 
-export const InfoWrapper = styled.div`
+export const CaptionWrapper = styled.div`
     border-top: 1px solid ${colors.tertiary};
     padding: 0.5rem 0;
     margin-left: 1rem;

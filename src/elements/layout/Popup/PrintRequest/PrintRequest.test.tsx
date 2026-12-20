@@ -3,15 +3,16 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { artworkData } from "data/artworkFixtures";
-import { usePrintRequestOverlay } from "hooks/usePrintRequestOverlay/usePrintRequestOverlay";
+import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
+import { PRINT_REQUEST_VISIBLE_ATTRIBUTE } from "styles/global";
 
 import PrintRequest from "./PrintRequest";
 
 vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 // Opening and closing the dialog element is tested in the hook
-vi.mock("hooks/usePrintRequestOverlay/usePrintRequestOverlay", () => ({
-    usePrintRequestOverlay: vi.fn(),
+vi.mock("hooks/useDialogOverlay/useDialogOverlay", () => ({
+    useDialogOverlay: vi.fn(),
 }));
 
 const printableIndex = artworkData.findIndex(({ print }) => print);
@@ -23,7 +24,7 @@ const renderOpen = (activeIndex: number) => {
 
     const dialog = document.querySelector("dialog");
     if (!dialog) throw new Error("Missing dialog");
-    // The dialog is only opened by usePrintRequestOverlay
+    // The dialog is only opened by useDialogOverlay
     dialog.showModal();
 
     return dialog;
@@ -37,9 +38,11 @@ describe("PrintRequest", () => {
     it("connects the dialog to the overlay hook", () => {
         const dialog = renderOpen(printableIndex);
 
-        expect(usePrintRequestOverlay).toHaveBeenCalledWith({
-            current: dialog,
-        });
+        expect(useDialogOverlay).toHaveBeenCalledWith(
+            { current: dialog },
+            true,
+            PRINT_REQUEST_VISIBLE_ATTRIBUTE,
+        );
     });
 
     it("is named by its heading", () => {

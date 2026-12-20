@@ -166,12 +166,9 @@ export type ImageData = {
 };
 
 export type PrintSize = {
-    // Dimensions of the print in centimeters
     width: number;
     height: number;
-    // Final price in euros
     price: number;
-    // Number of prints in the limited edition of this size
     edition: number;
 };
 
@@ -184,7 +181,6 @@ export type ArtworkData = {
     aspectRatio: string;
     parallax?: ParallaxData;
     image: ImageData;
-    // Artworks without print data cannot be requested as a print
     print?: PrintData;
     title: string;
     type: "analog photo" | "digital photo" | "digital render";
