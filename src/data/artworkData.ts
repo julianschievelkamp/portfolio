@@ -434,7 +434,7 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 25 },
-                { width: 40, height: 53, price: 320, edition: 10 },
+                { width: 45, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 80, price: 540, edition: 5 },
             ],
         },
@@ -456,7 +456,7 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 25 },
-                { width: 40, height: 53, price: 320, edition: 10 },
+                { width: 45, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 80, price: 540, edition: 5 },
             ],
         },
@@ -480,9 +480,9 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 43, price: 180, edition: 25 },
-                { width: 40, height: 57, price: 320, edition: 10 },
-                { width: 60, height: 86, price: 540, edition: 5 },
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 60, height: 90, price: 540, edition: 5 },
             ],
         },
         title: "TRANSCENDING EGO",
@@ -498,9 +498,9 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 46, price: 180, edition: 25 },
-                { width: 40, height: 61, price: 320, edition: 10 },
-                { width: 60, height: 92, price: 540, edition: 5 },
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 60, height: 90, price: 540, edition: 5 },
             ],
         },
         title: "CONSCIOUSNESS",
@@ -517,9 +517,9 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 43, price: 180, edition: 25 },
-                { width: 40, height: 57, price: 320, edition: 10 },
-                { width: 60, height: 86, price: 540, edition: 5 },
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 60, height: 90, price: 540, edition: 5 },
             ],
         },
         title: "MAYA I",
@@ -570,9 +570,9 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 43, price: 180, edition: 25 },
-                { width: 40, height: 58, price: 320, edition: 10 },
-                { width: 60, height: 87, price: 540, edition: 5 },
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 60, height: 90, price: 540, edition: 5 },
             ],
         },
         title: "APOPHENIA",
@@ -596,9 +596,9 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 44, price: 180, edition: 25 },
-                { width: 40, height: 58, price: 320, edition: 10 },
-                { width: 60, height: 88, price: 540, edition: 5 },
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 60, height: 90, price: 540, edition: 5 },
             ],
         },
         title: "BIANCA",
@@ -620,9 +620,9 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 46, price: 180, edition: 25 },
-                { width: 40, height: 61, price: 320, edition: 10 },
-                { width: 60, height: 92, price: 540, edition: 5 },
+                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 60, height: 90, price: 540, edition: 5 },
             ],
         },
         title: "CORIOLIS",
