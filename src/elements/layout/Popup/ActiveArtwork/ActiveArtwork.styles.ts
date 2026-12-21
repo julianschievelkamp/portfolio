@@ -12,7 +12,7 @@ const variables = css`
     --space-additional: 11rem;
     @media ${queries.landscape} {
         --space-slider: 5rem;
-        --space-additional: 7rem;
+        --space-additional: 9rem;
     }
     --space-total: calc(var(--space-slider) + var(--space-additional));
 
