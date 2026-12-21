@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { artworkData } from "data/artworkFixtures";
 import { pages } from "data/siteData";
 import { contactEmail } from "data/siteData";
+import { useMediaQuery } from "hooks/useMediaQuery";
 import type { RequestFormStatus } from "hooks/useRequestForm/useRequestForm";
 
 import RequestForm from "./RequestForm";
@@ -17,6 +18,8 @@ const formState = vi.hoisted(() => ({
 vi.mock("hooks/useRequestForm/useRequestForm", () => ({
     useRequestForm: () => formState,
 }));
+// jsdom has no window.matchMedia
+vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: vi.fn() }));
 
 const artwork = artworkData.find(({ print }) => print);
 if (!artwork?.print) throw new Error("Missing fixture");
@@ -29,6 +32,7 @@ describe("RequestForm", () => {
     beforeEach(() => {
         formState.status = "idle";
         formState.submit.mockClear();
+        vi.mocked(useMediaQuery).mockReturnValue(false);
     });
 
     it("renders the heading", () => {
@@ -180,6 +184,15 @@ describe("RequestForm", () => {
             .forEach((link) =>
                 expect(link).toHaveAttribute("target", "_blank"),
             );
+    });
+
+    it("leaves the prints page link to the panel on larger screens", () => {
+        vi.mocked(useMediaQuery).mockReturnValue(true);
+        renderRequestForm();
+
+        expect(
+            screen.queryByRole("link", { name: "Paper, framing & shipping" }),
+        ).not.toBeInTheDocument();
     });
 
     it("has a submit button", () => {

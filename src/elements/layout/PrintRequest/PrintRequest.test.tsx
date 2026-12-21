@@ -14,6 +14,8 @@ vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 vi.mock("hooks/useDialogOverlay/useDialogOverlay", () => ({
     useDialogOverlay: vi.fn(),
 }));
+// jsdom has no window.matchMedia, the layout switch is tested in RequestForm
+vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: () => false }));
 
 const printableIndex = artworkData.findIndex(({ print }) => print);
 const plainIndex = artworkData.findIndex(({ print }) => !print);

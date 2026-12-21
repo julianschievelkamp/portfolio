@@ -2,16 +2,13 @@ import { useState } from "react";
 
 import type { ArtworkData, PrintData } from "data/artworkData";
 import { pages } from "data/siteData";
-import { contactEmail } from "data/siteData";
 import Link from "elements/components/Link/Link";
 import Text from "elements/components/Text/Text";
 import { useRequestForm } from "hooks/useRequestForm/useRequestForm";
-import { colors } from "styles/variables";
 import { formatPrice } from "utils/printPrice/printPrice";
-import {
-    getMailtoHref,
-    getPrintRequestSubject,
-} from "utils/printRequest/printRequest";
+import { getPrintRequestSubject } from "utils/printRequest/printRequest";
+import { useMediaQuery } from "hooks/useMediaQuery";
+import { colors, queries } from "styles/variables";
 
 import {
     Field,
@@ -19,11 +16,11 @@ import {
     Fields,
     Honeypot,
     Input,
-    MobileOnly,
     StyledRequestForm,
     SubmitButton,
     TextArea,
 } from "./RequestForm.styles";
+import ErrorText from "./ErrorText/ErrorText";
 import Header from "./Header/Header";
 import SuccessText from "./SuccessText/SuccessText";
 import SizeOptions from "./SizeOptions/SizeOptions";
@@ -35,6 +32,8 @@ interface RequestFormProps {
 
 // Field names follow the form service: fi-<block type>-<name>
 const RequestForm = ({ artwork, print }: RequestFormProps) => {
+    const isMd = useMediaQuery(queries.md);
+
     const [sizeIndex, setSizeIndex] = useState<number | null>(null);
     const { status, submit } = useRequestForm();
 
@@ -129,26 +128,18 @@ const RequestForm = ({ artwork, print }: RequestFormProps) => {
                     </SubmitButton>
 
                     {status === "error" && (
-                        <Text role="alert" fontSize="0.875rem">
-                            Your request could not be sent. Please try again or
-                            write to me at{" "}
-                            <Link
-                                href={getMailtoHref(
-                                    contactEmail,
-                                    getPrintRequestSubject(artwork, size),
-                                )}
-                            >
-                                {contactEmail}
-                            </Link>
-                            .
-                        </Text>
+                        <ErrorText
+                            subject={getPrintRequestSubject(artwork, size)}
+                        />
                     )}
 
-                    <MobileOnly fontSize="0.875rem" textAlign="center">
-                        <Link href={pages.prints.path} target="_blank">
-                            Paper, framing & shipping
-                        </Link>
-                    </MobileOnly>
+                    {!isMd && (
+                        <Text fontSize="0.875rem" textAlign="center">
+                            <Link href={pages.prints.path} target="_blank">
+                                Paper, framing & shipping
+                            </Link>
+                        </Text>
+                    )}
                 </>
             )}
         </StyledRequestForm>

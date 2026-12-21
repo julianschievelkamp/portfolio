@@ -1,6 +1,5 @@
 import { css, styled } from "styled-components";
 
-import Text from "elements/components/Text/Text";
 import { colors, queries, visuallyHidden } from "styles/variables";
 import Button from "elements/components/Button/Button";
 
@@ -36,12 +35,6 @@ export const StyledRequestForm = styled.form`
 
     @media ${queries.md} {
         padding: 2rem;
-    }
-`;
-
-export const MobileOnly = styled(Text)`
-    @media ${queries.md} {
-        display: none;
     }
 `;
 
