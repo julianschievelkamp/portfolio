@@ -1,7 +1,7 @@
 import { createGlobalStyle } from "styled-components";
 
 import fonts from "./fonts";
-import { transition } from "./variables";
+import { colors, transition } from "./variables";
 
 export const PAGE_LOCKED_ATTRIBUTE = "data-page-locked";
 export const SCROLL_ALLOWED_ATTRIBUTE = "data-scroll-allowed";
@@ -49,6 +49,10 @@ export default createGlobalStyle`
 
         html[${PINCHING_ATTRIBUTE}] & {
             background-color: black;
+        }
+
+        html:has([${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]) & {
+            background-color: ${colors.backdrop.opaque};
         }
     }
 

@@ -17,6 +17,7 @@ interface TextProps {
     tabIndex?: number;
     textAlign?: CSSProperties["textAlign"];
     toUpperCase?: boolean;
+    underline?: boolean;
     whiteSpace?: CSSProperties["whiteSpace"];
 }
 
@@ -35,6 +36,7 @@ const Text = ({
     tabIndex,
     textAlign,
     toUpperCase = false,
+    underline = false,
     whiteSpace,
 }: TextProps) => (
     <StyledText
@@ -51,6 +53,7 @@ const Text = ({
         tabIndex={tabIndex}
         $textAlign={textAlign}
         $toUpperCase={toUpperCase}
+        $underline={underline}
         $whiteSpace={whiteSpace}
     >
         {children}

@@ -42,6 +42,22 @@ describe("Text", () => {
         expect(screen.getByText("Hello")).toHaveStyle({ lineHeight: "2" });
     });
 
+    it("does not underline the text by default", () => {
+        render(<Text>Hello</Text>);
+
+        expect(screen.getByText("Hello")).not.toHaveStyle({
+            textDecoration: "underline",
+        });
+    });
+
+    it("underlines the text when underline is set", () => {
+        render(<Text underline>Hello</Text>);
+
+        expect(screen.getByText("Hello")).toHaveStyle({
+            textDecoration: "underline",
+        });
+    });
+
     it("uses the Poppins font family by default", () => {
         render(<Text>Hello</Text>);
 

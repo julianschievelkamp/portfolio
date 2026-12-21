@@ -25,6 +25,7 @@ export const StyledText = styled.p<{
     $margin?: string;
     $textAlign?: CSSProperties["textAlign"];
     $toUpperCase?: boolean;
+    $underline?: boolean;
     $whiteSpace?: CSSProperties["whiteSpace"];
 }>`
     text-align: ${({ $textAlign }) => $textAlign};
@@ -37,6 +38,12 @@ export const StyledText = styled.p<{
     white-space: ${({ $whiteSpace }) => $whiteSpace};
     line-height: ${({ $lineHeight }) => $lineHeight};
     transition: color ${transition.default};
+
+    ${({ $underline }) =>
+        $underline &&
+        css`
+            text-decoration: underline;
+        `}
 
     ${({ $fontFamily }) => fontFamilyStyles[$fontFamily]}
 `;

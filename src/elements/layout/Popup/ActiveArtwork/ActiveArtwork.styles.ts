@@ -1,7 +1,10 @@
 import { css, styled } from "styled-components";
 
-import { PINCHING_ATTRIBUTE } from "styles/global";
-import { queries, transition } from "styles/variables";
+import {
+    PINCHING_ATTRIBUTE,
+    PRINT_REQUEST_VISIBLE_ATTRIBUTE,
+} from "styles/global";
+import { colors, queries, transition } from "styles/variables";
 
 const variables = css`
     // spacing
@@ -50,12 +53,26 @@ export const Figure = styled.figure<{ $isArtworkRevealed: boolean }>`
         opacity ${transition.default},
         visibility ${transition.default};
 
-    /* Pseudo-element, since Safari otherwise turns the address bars black during pinch zoom */
+    // Pseudo-element, since Safari otherwise turns the address bars black during pinch zoom
     &::before {
         content: "";
         inset: 0;
         position: absolute;
         background-color: black;
+    }
+
+    // Use overlay to control opacity effect while request dialog is open
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-color: transparent;
+        transition: background-color ${transition.default};
+
+        html:has([${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]) & {
+            background-color: ${colors.backdrop.translucent};
+        }
     }
 `;
 

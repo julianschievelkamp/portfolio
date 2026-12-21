@@ -18,7 +18,7 @@ export const StyledPrintRequest = styled.dialog`
     border: none;
     outline: none;
     color: inherit;
-    background-color: ${colors.secondary};
+    background-color: transparent;
 
     &[open] {
         display: flex;
@@ -26,12 +26,11 @@ export const StyledPrintRequest = styled.dialog`
         justify-content: center;
     }
 
+    transition: opacity ${transition.default};
     opacity: 0;
-    transition: opacity ${transition.defaultExit};
 
     &${visible} {
         opacity: 1;
-        transition: opacity ${transition.default};
     }
 
     &::backdrop {
@@ -44,6 +43,19 @@ export const StyledPrintRequest = styled.dialog`
         }
 
         padding: 1rem;
+    }
+`;
+
+export const Backdrop = styled.div`
+    position: absolute;
+    inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    background-color: transparent;
+    transition: background-color ${transition.default};
+
+    html:has([${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]) & {
+        background-color: ${colors.backdrop.opaque};
     }
 `;
 

@@ -10,7 +10,12 @@ import {
 } from "styles/global";
 
 import PrintDetails from "./PrintDetails/PrintDetails";
-import { CloseButton, Panel, StyledPrintRequest } from "./PrintRequest.styles";
+import {
+    Backdrop,
+    CloseButton,
+    Panel,
+    StyledPrintRequest,
+} from "./PrintRequest.styles";
 import RequestForm from "./RequestForm/RequestForm";
 
 // Rendered beside the popup dialog: nested dialogs would pass their close events up to it
@@ -34,42 +39,50 @@ const PrintRequest = () => {
     const close = () => setPrintRequestOpen(false);
 
     return (
-        <StyledPrintRequest
-            ref={dialogRef}
-            aria-labelledby={titleId}
-            tabIndex={-1}
-            // Keeps the store in sync in case the dialog closes otherwise
-            onClose={close}
-            // ESC does not close immediately but via the store (with transition)
-            onCancel={(event) => {
-                event.preventDefault();
-                close();
-            }}
-            // A click beside the panel lands on the dialog itself
-            onClick={(event) => {
-                if (event.target === event.currentTarget) close();
-            }}
-        >
-            {artwork?.print && (
-                <Panel {...{ [SCROLL_ALLOWED_ATTRIBUTE]: "" }}>
-                    <PrintDetails artwork={artwork} />
+        <>
+            <Backdrop />
 
-                    <CloseButton
-                        aria-label="Close print request"
-                        onClick={close}
-                    >
-                        <Icon name="close" size="1.5rem" padding="0.75rem" />
-                    </CloseButton>
+            <StyledPrintRequest
+                ref={dialogRef}
+                aria-labelledby={titleId}
+                tabIndex={-1}
+                // Keeps the store in sync in case the dialog closes otherwise
+                onClose={close}
+                // ESC does not close immediately but via the store (with transition)
+                onCancel={(event) => {
+                    event.preventDefault();
+                    close();
+                }}
+                // A click beside the panel lands on the dialog itself
+                onClick={(event) => {
+                    if (event.target === event.currentTarget) close();
+                }}
+            >
+                {artwork?.print && (
+                    <Panel {...{ [SCROLL_ALLOWED_ATTRIBUTE]: "" }}>
+                        <PrintDetails artwork={artwork} />
 
-                    <RequestForm
-                        key={activeIndex}
-                        artwork={artwork}
-                        print={artwork.print}
-                        titleId={titleId}
-                    />
-                </Panel>
-            )}
-        </StyledPrintRequest>
+                        <CloseButton
+                            aria-label="Close print request"
+                            onClick={close}
+                        >
+                            <Icon
+                                name="close"
+                                size="1.5rem"
+                                padding="0.75rem"
+                            />
+                        </CloseButton>
+
+                        <RequestForm
+                            key={activeIndex}
+                            artwork={artwork}
+                            print={artwork.print}
+                            titleId={titleId}
+                        />
+                    </Panel>
+                )}
+            </StyledPrintRequest>
+        </>
     );
 };
 

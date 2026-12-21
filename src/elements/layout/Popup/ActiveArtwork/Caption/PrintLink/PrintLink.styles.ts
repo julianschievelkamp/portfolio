@@ -2,6 +2,7 @@ import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
 import { colors, queries } from "styles/variables";
+import { PINCHING_ATTRIBUTE } from "styles/global";
 
 // Separates type and link only where both share one line
 export const Separator = styled.span`
@@ -23,7 +24,7 @@ export const StyledPrintLink = styled(Button)`
     padding: 0.75rem 0;
     margin: -0.75rem 0;
 
-    p {
-        text-decoration: underline;
+    html[${PINCHING_ATTRIBUTE}] & {
+        pointer-events: none;
     }
 `;

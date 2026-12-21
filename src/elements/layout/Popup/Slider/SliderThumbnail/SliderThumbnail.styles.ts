@@ -2,7 +2,10 @@ import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
 import { colors, queries, transition } from "styles/variables";
-import { PINCHING_ATTRIBUTE } from "styles/global";
+import {
+    PINCHING_ATTRIBUTE,
+    PRINT_REQUEST_VISIBLE_ATTRIBUTE,
+} from "styles/global";
 
 export const SliderListItem = styled.li`
     margin: 0 0.25rem 0 0;
@@ -28,7 +31,7 @@ export const SliderButton = styled(Button)<{ $isActive: boolean }>`
             $isActive ? "transparent" : colors.opacity25};
     }
 
-    // Usa a black overlay to fade out thumbnails on pinch zoom
+    // Use overlay to control opacity effect on pinch zoom etc.
     &::after {
         content: "";
         position: absolute;
@@ -38,6 +41,10 @@ export const SliderButton = styled(Button)<{ $isActive: boolean }>`
 
         html[${PINCHING_ATTRIBUTE}] & {
             background-color: black;
+        }
+
+        html:has([${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]) & {
+            background-color: ${colors.backdrop.translucent};
         }
     }
 

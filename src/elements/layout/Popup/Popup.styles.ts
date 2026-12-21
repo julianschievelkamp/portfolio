@@ -44,7 +44,7 @@ export const Background = styled.div`
     opacity: 0;
     transition:
         opacity ${transition.defaultExit},
-        background-color ${transition.default};
+        background-color ${transition.defaultExit};
 
     html:has([${POPUP_VISIBLE_ATTRIBUTE}="true"]) & {
         opacity: 1;

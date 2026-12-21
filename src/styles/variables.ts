@@ -9,6 +9,10 @@ export const transition = {
 };
 
 export const colors = {
+    backdrop: {
+        opaque: "#666666",
+        translucent: "rgba(0, 0, 0, 0.6)",
+    },
     background: "whitesmoke",
     highlight: "rgba(255, 192, 0, 1)",
     opacity25: "rgba(255, 255, 255, 0.75)",
