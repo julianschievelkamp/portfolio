@@ -35,7 +35,6 @@ export default createGlobalStyle`
 
         &[${PAGE_LOCKED_ATTRIBUTE}] {
             overflow-y: hidden;
-            overscroll-behavior: none;
         }
 
         &[${ZOOMED_ATTRIBUTE}] {
