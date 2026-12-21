@@ -7,8 +7,7 @@ import Text from "elements/components/Text/Text";
 import { useRequestForm } from "hooks/useRequestForm/useRequestForm";
 import { formatPrice } from "utils/printPrice/printPrice";
 import { getPrintRequestSubject } from "utils/printRequest/printRequest";
-import { useMediaQuery } from "hooks/useMediaQuery";
-import { colors, queries } from "styles/variables";
+import { colors } from "styles/variables";
 
 import {
     Field,
@@ -16,6 +15,7 @@ import {
     Fields,
     Honeypot,
     Input,
+    MobileOnly,
     StyledRequestForm,
     SubmitButton,
     TextArea,
@@ -32,8 +32,6 @@ interface RequestFormProps {
 
 // Field names follow the form service: fi-<block type>-<name>
 const RequestForm = ({ artwork, print }: RequestFormProps) => {
-    const isMd = useMediaQuery(queries.md);
-
     const [sizeIndex, setSizeIndex] = useState<number | null>(null);
     const { status, submit } = useRequestForm();
 
@@ -133,13 +131,11 @@ const RequestForm = ({ artwork, print }: RequestFormProps) => {
                         />
                     )}
 
-                    {!isMd && (
-                        <Text fontSize="0.875rem" textAlign="center">
-                            <Link href={pages.prints.path} target="_blank">
-                                Paper, framing & shipping
-                            </Link>
-                        </Text>
-                    )}
+                    <MobileOnly fontSize="0.875rem" textAlign="center">
+                        <Link href={pages.prints.path} target="_blank">
+                            Paper, framing & shipping
+                        </Link>
+                    </MobileOnly>
                 </>
             )}
         </StyledRequestForm>

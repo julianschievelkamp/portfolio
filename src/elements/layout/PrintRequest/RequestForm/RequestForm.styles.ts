@@ -2,6 +2,7 @@ import { css, styled } from "styled-components";
 
 import { colors, queries, visuallyHidden } from "styles/variables";
 import Button from "elements/components/Button/Button";
+import Text from "elements/components/Text/Text";
 
 const inputStyles = css`
     font-family: "Poppins", sans-serif;
@@ -90,4 +91,10 @@ export const SubmitButton = styled(Button)`
 // Not display: none, so that bots still find and fill the field
 export const Honeypot = styled.div`
     ${visuallyHidden}
+`;
+
+export const MobileOnly = styled(Text)`
+    @media ${queries.md} {
+        display: none;
+    }
 `;
