@@ -23,6 +23,7 @@ export default createGlobalStyle`
         padding: 0;
         font-size: 100%;
         min-height: 100svh;
+        min-width: 16rem;
         position: relative;
         overflow-x: clip;
     }
@@ -56,7 +57,9 @@ export default createGlobalStyle`
         outline: none;
     }
 
-    .no-transition * {
+    .no-transition *,
+    .no-transition *::before,
+    .no-transition *::after {
         transition: none !important;
     }
 

@@ -13,7 +13,7 @@ export const PortfolioGrid = styled.div`
     --columns: 3;
     --gap: 0.25rem;
     --padding: 0.5rem;
-    --min-tile-size: 5rem;
+    --min-tile-size: 4rem;
 
     position: relative;
     display: grid;

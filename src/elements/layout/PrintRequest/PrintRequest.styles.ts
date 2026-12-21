@@ -63,7 +63,7 @@ export const Panel = styled.div`
     overscroll-behavior: contain;
     background-color: white;
     width: 100%;
-    min-width: 10rem;
+    min-width: 16rem;
     height: 100%;
     max-height: 100%;
 

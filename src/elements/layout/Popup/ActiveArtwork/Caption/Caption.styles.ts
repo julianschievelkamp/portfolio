@@ -32,6 +32,7 @@ export const CaptionWrapper = styled.div`
         position: fixed;
         left: 1rem;
         top: 1rem;
+        min-width: 12rem;
     }
 `;
 

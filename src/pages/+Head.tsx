@@ -26,7 +26,7 @@ export const Head = () => {
             ></link>
             <link href={canonicalUrl} rel="canonical" />
             <meta
-                content="width=device-width,initial-scale=1"
+                content="width=device-width,initial-scale=1,minimum-scale=1"
                 name="viewport"
             />
             <meta content="website" property="og:type" />

@@ -10,6 +10,7 @@ export const StyledPopup = styled.dialog`
     left: 0;
     height: 100dvh;
     width: 100%;
+    min-width: 16rem;
     background-color: transparent;
     padding: 0;
     margin: 0;
