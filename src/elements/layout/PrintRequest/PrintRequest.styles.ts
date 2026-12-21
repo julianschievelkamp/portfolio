@@ -46,6 +46,7 @@ export const StyledPrintRequest = styled.dialog`
     }
 `;
 
+// Separate backdrop, since Safari otherwise colors the address bars
 export const Backdrop = styled.div`
     position: absolute;
     inset: 0;

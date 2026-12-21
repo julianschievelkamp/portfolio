@@ -34,6 +34,7 @@ export const StyledPopup = styled.dialog`
     }
 `;
 
+// Separate background, since Safari otherwise colors the address bars
 export const Background = styled.div`
     position: absolute;
     inset: 0;
