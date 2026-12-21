@@ -74,7 +74,7 @@ export const Figure = styled.figure<{ $isArtworkRevealed: boolean }>`
             background-color: white;
 
             @media ${queries.md} {
-                background-color: ${colors.secondary};
+                background-color: ${colors.backdrop};
             }
         }
     }

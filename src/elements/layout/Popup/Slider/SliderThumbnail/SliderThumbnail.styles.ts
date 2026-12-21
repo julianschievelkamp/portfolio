@@ -47,7 +47,7 @@ export const SliderButton = styled(Button)<{ $isActive: boolean }>`
             background-color: white;
 
             @media ${queries.md} {
-                background-color: ${colors.secondary};
+                background-color: ${colors.backdrop};
             }
         }
     }

@@ -51,7 +51,7 @@ export const Backdrop = styled.div`
         background-color: white;
 
         @media ${queries.md} {
-            background-color: ${colors.secondary};
+            background-color: ${colors.backdrop};
         }
     }
 `;
@@ -73,6 +73,13 @@ export const Panel = styled.div`
         max-width: 52rem; // 832px
         height: auto;
         box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
+        max-height: calc(100% - 4rem);
+        margin-bottom: 4rem;
+
+        @media ${queries.portrait} {
+            max-height: calc(100% - 3rem);
+            margin-bottom: 3rem;
+        }
     }
 `;
 
