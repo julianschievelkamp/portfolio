@@ -19,8 +19,9 @@ export const Legend = styled.legend`
 `;
 
 export const OptionGrid = styled.div`
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
     gap: 0.5rem;
 `;
 
@@ -48,8 +49,12 @@ export const Option = styled.label<{ $isSelected: boolean }>`
     }
 `;
 
+// All radios sit centered below the grid, so the browser's native
+// validation bubble points to the middle beneath the cards
 export const RadioInput = styled.input`
     ${visuallyHidden}
+    top: 100%;
+    left: 50%;
 `;
 
 export const OptionSize = styled.span`
