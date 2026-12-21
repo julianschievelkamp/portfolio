@@ -7,7 +7,6 @@ import Sidebar from "elements/layout/App/Sidebar/Sidebar";
 import { useDocumentAttribute } from "hooks/useDocumentAttribute";
 import { useMediaQuery } from "hooks/useMediaQuery";
 import { useResizeTransition } from "hooks/useResizeTransition/useResizeTransition";
-import { useScrollLock } from "hooks/useScrollLock/useScrollLock";
 import { useStore } from "hooks/useStore";
 import { useVisualViewport } from "hooks/useVisualViewport";
 import GlobalStyle, {
@@ -30,8 +29,6 @@ const App = ({ children, page }: AppProps) => {
 
     const isZoomed = useVisualViewport();
     const isPageLocked = popupOpen || (!isMd && sidebarOpen);
-
-    useScrollLock(isPageLocked && !isZoomed);
 
     useDocumentAttribute("html", ZOOMED_ATTRIBUTE, isZoomed);
     useDocumentAttribute("html", PAGE_LOCKED_ATTRIBUTE, isPageLocked);

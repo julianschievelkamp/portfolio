@@ -6,7 +6,6 @@ import Text from "elements/components/Text/Text";
 import Navigation from "elements/layout/App/Sidebar/Navigation/Navigation";
 import { useSidebarOverlay } from "hooks/useSidebarOverlay/useSidebarOverlay";
 import { useStore } from "hooks/useStore";
-import { SCROLL_ALLOWED_ATTRIBUTE } from "styles/global";
 import { colors } from "styles/variables";
 import { scrollToTop } from "utils/scrollToTop";
 
@@ -48,7 +47,7 @@ const Sidebar = ({ page }: SidebarProps) => {
             >
                 <SidebarTitle />
 
-                <ScrollContainer {...{ [SCROLL_ALLOWED_ATTRIBUTE]: "" }}>
+                <ScrollContainer>
                     <div>
                         <Text color={colors.secondary} fontSize="0.875rem">
                             {contentData.sidebar.intro}

@@ -4,10 +4,7 @@ import { type ArtworkData, artworkData } from "data/artworkData";
 import Icon from "elements/components/Icon/Icon";
 import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
-import {
-    PRINT_REQUEST_VISIBLE_ATTRIBUTE,
-    SCROLL_ALLOWED_ATTRIBUTE,
-} from "styles/global";
+import { PRINT_REQUEST_VISIBLE_ATTRIBUTE } from "styles/global";
 
 import PrintDetails from "./PrintDetails/PrintDetails";
 import {
@@ -59,7 +56,7 @@ const PrintRequest = () => {
                 }}
             >
                 {artwork?.print && (
-                    <Panel {...{ [SCROLL_ALLOWED_ATTRIBUTE]: "" }}>
+                    <Panel>
                         <PrintDetails artwork={artwork} />
 
                         <CloseButton

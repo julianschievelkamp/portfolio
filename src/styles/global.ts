@@ -4,7 +4,6 @@ import fonts from "./fonts";
 import { transition } from "./variables";
 
 export const PAGE_LOCKED_ATTRIBUTE = "data-page-locked";
-export const SCROLL_ALLOWED_ATTRIBUTE = "data-scroll-allowed";
 export const ZOOMED_ATTRIBUTE = "data-zoomed";
 export const PINCHING_ATTRIBUTE = "data-pinching";
 export const POPUP_VISIBLE_ATTRIBUTE = "data-popup";
@@ -36,11 +35,11 @@ export default createGlobalStyle`
 
         &[${PAGE_LOCKED_ATTRIBUTE}] {
             overflow-y: hidden;
+            overscroll-behavior: none;
         }
 
         &[${ZOOMED_ATTRIBUTE}] {
-            overscroll-behavior-x: none;
-            overscroll-behavior-y: none;
+            overscroll-behavior: none;
         }
     }
 
