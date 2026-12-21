@@ -14,7 +14,7 @@ export const StyledPrintRequest = styled.dialog`
     max-width: none;
     max-height: none;
     margin: 0;
-    padding: 0;
+    padding: 1rem;
     border: none;
     outline: none;
     color: inherit;
@@ -22,7 +22,7 @@ export const StyledPrintRequest = styled.dialog`
 
     &[open] {
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         justify-content: center;
     }
 
@@ -35,14 +35,6 @@ export const StyledPrintRequest = styled.dialog`
 
     &::backdrop {
         display: none;
-    }
-
-    @media ${queries.md} {
-        &[open] {
-            align-items: center;
-        }
-
-        padding: 1rem;
     }
 `;
 
@@ -62,20 +54,18 @@ export const Backdrop = styled.div`
 
 export const Panel = styled.div`
     position: relative;
-    width: 100%;
-    max-height: calc(100dvh - 5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     background-color: white;
-    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-height: calc(100dvh - 10rem);
 
     @media ${queries.md} {
         display: grid;
         grid-template-columns: 18rem minmax(0, 1fr); // 288px
         max-width: 52rem; // 832px
         max-height: 100%;
-        border-radius: 0;
-        box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.25);
     }
 `;
 
