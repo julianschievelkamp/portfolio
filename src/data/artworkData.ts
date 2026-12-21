@@ -188,7 +188,6 @@ export type ArtworkData = {
     year: string;
 };
 
-// TODO: Print sizes are placeholder values, replace with real sizes, prices and editions
 export const artworkData: ArtworkData[] = [
     {
         alt: "Person in red-and-white patterned robes and a golden sunburst headdress, holding branches among white blossoms.",
