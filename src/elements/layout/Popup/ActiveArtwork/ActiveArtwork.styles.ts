@@ -71,7 +71,11 @@ export const Figure = styled.figure<{ $isArtworkRevealed: boolean }>`
         transition: background-color ${transition.default};
 
         html:has([${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]) & {
-            background-color: ${colors.backdrop.translucent};
+            background-color: white;
+
+            @media ${queries.md} {
+                background-color: ${colors.secondary};
+            }
         }
     }
 `;

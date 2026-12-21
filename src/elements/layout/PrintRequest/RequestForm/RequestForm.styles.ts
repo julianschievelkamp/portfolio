@@ -32,7 +32,7 @@ export const StyledRequestForm = styled.form`
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
-    padding: 1.5rem;
+    padding: 0.5rem;
 
     @media ${queries.md} {
         padding: 2rem;

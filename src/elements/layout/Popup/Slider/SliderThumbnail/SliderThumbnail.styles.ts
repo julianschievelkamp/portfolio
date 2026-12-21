@@ -44,7 +44,11 @@ export const SliderButton = styled(Button)<{ $isActive: boolean }>`
         }
 
         html:has([${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]) & {
-            background-color: ${colors.backdrop.translucent};
+            background-color: white;
+
+            @media ${queries.md} {
+                background-color: ${colors.secondary};
+            }
         }
     }
 

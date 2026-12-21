@@ -48,32 +48,38 @@ export const Backdrop = styled.div`
     transition: background-color ${transition.default};
 
     html:has([${PRINT_REQUEST_VISIBLE_ATTRIBUTE}="true"]) & {
-        background-color: ${colors.backdrop.opaque};
+        background-color: white;
+
+        @media ${queries.md} {
+            background-color: ${colors.secondary};
+        }
     }
 `;
 
 export const Panel = styled.div`
     position: relative;
     overflow-y: auto;
+    overflow-x: clip;
     overscroll-behavior: contain;
     background-color: white;
     width: 100%;
+    min-width: 10rem;
+    height: 100%;
     max-height: 100%;
-    border-radius: 1rem;
 
     @media ${queries.md} {
         display: grid;
         grid-template-columns: 18rem minmax(0, 1fr); // 288px
         max-width: 52rem; // 832px
-        border-radius: 0;
+        height: auto;
         box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
     }
 `;
 
 export const CloseButton = styled(Button)`
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
+    top: -0.25rem;
+    right: -0.25rem;
 
     @media ${queries.md} {
         top: 1.25rem;
