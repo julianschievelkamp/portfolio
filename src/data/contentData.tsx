@@ -6,6 +6,23 @@ import { printFacts } from "data/printData";
 import Link from "elements/components/Link/Link";
 import { pages } from "./navigationData";
 
+const contactDetails = [
+    <>
+        Julian Schievelkamp
+        <br />
+        Zollstocksweg 1
+        <br />
+        50969 Köln
+    </>,
+    <>
+        <Link href="tel:+4915679602835">+49 156 796 028 35</Link>
+        <br />
+        <Link href="mailto:mail@julianschievelkamp.com" target="_blank">
+            mail@julianschievelkamp.com
+        </Link>
+    </>,
+];
+
 export const contentData = {
     title: (
         <>
@@ -317,23 +334,7 @@ export const contentData = {
             headline: "1. Verantwortlicher",
             paragraphs: [
                 "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:",
-                <>
-                    Julian Schievelkamp
-                    <br />
-                    Zollstocksweg 1
-                    <br />
-                    50969 Köln
-                </>,
-                <>
-                    <Link href="tel:+4915679602835">+49 156 796 028 35</Link>
-                    <br />
-                    <Link
-                        href="mailto:mail@julianschievelkamp.com"
-                        target="_blank"
-                    >
-                        mail@julianschievelkamp.com
-                    </Link>
-                </>,
+                ...contactDetails,
             ],
         },
         {
@@ -422,25 +423,7 @@ export const contentData = {
     impressum: [
         {
             headline: "Angaben gemäß § 5 DDG",
-            paragraphs: [
-                <>
-                    Julian Schievelkamp
-                    <br />
-                    Zollstocksweg 1
-                    <br />
-                    50969 Köln
-                </>,
-                <>
-                    <Link href="tel:+4915679602835">+49 156 796 028 35</Link>
-                    <br />
-                    <Link
-                        href="mailto:mail@julianschievelkamp.com"
-                        target="_blank"
-                    >
-                        mail@julianschievelkamp.com
-                    </Link>
-                </>,
-            ],
+            paragraphs: contactDetails,
         },
     ],
 };
