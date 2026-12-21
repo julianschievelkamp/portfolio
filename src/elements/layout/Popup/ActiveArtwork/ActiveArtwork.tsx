@@ -13,12 +13,16 @@ import ClickAreas from "./ClickAreas/ClickAreas";
 const ActiveArtwork = () => {
     const popupOpen = useStore((state) => state.popupOpen);
     const isMuted = useStore((state) => state.isMuted);
+    const printRequestOpen = useStore((state) => state.printRequestOpen);
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 
     const { isArtworkRevealed, loadedArtwork, setLoadedImage } =
         useArtworkLoad();
     const activeMode = useArtworkMode(loadedArtwork);
+
+    // The print request covers the artwork, so its effects rest meanwhile
+    const isPlaying = popupOpen && !printRequestOpen;
 
     if (!loadedArtwork) return null;
 
@@ -40,7 +44,7 @@ const ActiveArtwork = () => {
                             key={loadedArtwork.image.src}
                             parallax={loadedArtwork.parallax}
                             image={loadedArtwork.image.src}
-                            isActive={popupOpen && activeMode === "depth"}
+                            isActive={isPlaying && activeMode === "depth"}
                         />
                     )}
 
@@ -49,7 +53,7 @@ const ActiveArtwork = () => {
                             key={loadedArtwork.video.src}
                             ariaLabel={loadedArtwork.title}
                             audioSrc={loadedArtwork.video.audioSrc}
-                            isActive={popupOpen && activeMode === "motion"}
+                            isActive={isPlaying && activeMode === "motion"}
                             isMuted={isMuted}
                             src={loadedArtwork.video.src}
                         />

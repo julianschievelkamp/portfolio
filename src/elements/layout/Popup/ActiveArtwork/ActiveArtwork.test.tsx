@@ -58,7 +58,11 @@ const getInnerWrapper = (container: HTMLElement) =>
 describe("ActiveArtwork", () => {
     beforeEach(() => {
         setLoadedImage.mockClear();
-        useStore.setState({ popupOpen: true, isMuted: true });
+        useStore.setState({
+            popupOpen: true,
+            printRequestOpen: false,
+            isMuted: true,
+        });
     });
 
     it("renders nothing while no artwork is loaded", () => {
@@ -137,6 +141,16 @@ describe("ActiveArtwork", () => {
         );
     });
 
+    it("deactivates the video while the print request is open", () => {
+        useStore.setState({ printRequestOpen: true });
+        renderArtwork(video, { mode: "motion" });
+
+        expect(screen.getByLabelText(video.title)).toHaveAttribute(
+            "data-active",
+            "false",
+        );
+    });
+
     it("keeps the video inactive in other modes", () => {
         renderArtwork(video, { mode: "still" });
 
@@ -155,6 +169,16 @@ describe("ActiveArtwork", () => {
         unmount();
 
         renderArtwork(withParallax, { mode: "still" });
+        expect(screen.getByTestId("parallax")).toHaveAttribute(
+            "data-active",
+            "false",
+        );
+    });
+
+    it("deactivates the depth effect while the print request is open", () => {
+        useStore.setState({ printRequestOpen: true });
+        renderArtwork(withParallax, { mode: "depth" });
+
         expect(screen.getByTestId("parallax")).toHaveAttribute(
             "data-active",
             "false",
