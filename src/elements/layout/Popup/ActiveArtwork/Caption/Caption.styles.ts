@@ -34,6 +34,10 @@ export const CaptionWrapper = styled.div`
         top: 1rem;
         min-width: 12rem;
     }
+
+    @media ${queries.mobileLandscape} {
+        display: none;
+    }
 `;
 
 // Print link below the type, in portrait on the same line to save height
