@@ -57,15 +57,16 @@ export const Panel = styled.div`
     overflow-y: auto;
     overscroll-behavior: contain;
     background-color: white;
-    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
     width: 100%;
-    max-height: calc(100dvh - 10rem);
+    max-height: 100%;
+    border-radius: 1rem;
 
     @media ${queries.md} {
         display: grid;
         grid-template-columns: 18rem minmax(0, 1fr); // 288px
         max-width: 52rem; // 832px
-        max-height: 100%;
+        border-radius: 0;
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
     }
 `;
 
