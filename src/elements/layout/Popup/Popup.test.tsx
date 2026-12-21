@@ -33,7 +33,7 @@ describe("Popup", () => {
         document.querySelector("dialog")?.showModal();
 
         expect(
-            screen.getByRole("dialog", { name: "Popup" }),
+            screen.getByRole("dialog", { name: "View artwork" }),
         ).toBeInTheDocument();
     });
 

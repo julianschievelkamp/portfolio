@@ -23,7 +23,7 @@ if (!artwork?.print) throw new Error("Missing fixture");
 const { print } = artwork;
 
 const renderRequestForm = () =>
-    render(<RequestForm artwork={artwork} print={print} titleId="title" />);
+    render(<RequestForm artwork={artwork} print={print} />);
 
 describe("RequestForm", () => {
     beforeEach(() => {
@@ -31,12 +31,12 @@ describe("RequestForm", () => {
         formState.submit.mockClear();
     });
 
-    it("renders the heading with the given id for the dialog name", () => {
+    it("renders the heading", () => {
         renderRequestForm();
 
         expect(
             screen.getByRole("heading", { level: 2, name: "Request a print" }),
-        ).toHaveAttribute("id", "title");
+        ).toBeInTheDocument();
     });
 
     it("offers every size of the artwork", () => {

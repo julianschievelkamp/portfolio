@@ -24,18 +24,17 @@ import {
     SubmitButton,
     TextArea,
 } from "./RequestForm.styles";
+import Header from "./Header/Header";
 import SuccessText from "./SuccessText/SuccessText";
 import SizeOptions from "./SizeOptions/SizeOptions";
-import Headline from "elements/components/Headline/Headline";
 
 interface RequestFormProps {
     artwork: ArtworkData;
     print: PrintData;
-    titleId: string;
 }
 
 // Field names follow the form service: fi-<block type>-<name>
-const RequestForm = ({ artwork, print, titleId }: RequestFormProps) => {
+const RequestForm = ({ artwork, print }: RequestFormProps) => {
     const [sizeIndex, setSizeIndex] = useState<number | null>(null);
     const { status, submit } = useRequestForm();
 
@@ -44,18 +43,7 @@ const RequestForm = ({ artwork, print, titleId }: RequestFormProps) => {
 
     return (
         <StyledRequestForm aria-busy={isSending} onSubmit={submit}>
-            <header>
-                <Headline id={titleId} margin="0 2rem 1rem 0" type="h2">
-                    Request a print
-                </Headline>
-
-                {status !== "success" && (
-                    <Text color={colors.secondary} fontSize="0.875rem">
-                        Choose a size and I'll get back to you with availability
-                        and shipping costs. No payment yet.
-                    </Text>
-                )}
-            </header>
+            <Header showIntro={status !== "success"} />
 
             {status === "success" ? (
                 <SuccessText />

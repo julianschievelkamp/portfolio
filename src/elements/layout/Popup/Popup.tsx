@@ -38,7 +38,7 @@ const Popup = () => {
 
             <StyledPopup
                 ref={popupRef}
-                aria-label="Popup"
+                aria-label="View artwork"
                 tabIndex={-1}
                 // Keeps the store in sync in case the dialog closes otherwise
                 onClose={close}
@@ -50,7 +50,7 @@ const Popup = () => {
             >
                 <CloseArea aria-hidden="true" onClick={close} />
 
-                <CloseButton aria-label="Close popup" onClick={close}>
+                <CloseButton aria-label="Close artwork" onClick={close}>
                     <Icon name="close" size="1.5rem" padding="0.75rem" />
                 </CloseButton>
 

@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useRef } from "react";
 
 import { type ArtworkData, artworkData } from "data/artworkData";
 import Icon from "elements/components/Icon/Icon";
@@ -22,7 +22,6 @@ const PrintRequest = () => {
     const setPrintRequestOpen = useStore((state) => state.setPrintRequestOpen);
 
     const dialogRef = useRef<HTMLDialogElement>(null);
-    const titleId = useId();
 
     useDialogOverlay(
         dialogRef,
@@ -41,7 +40,7 @@ const PrintRequest = () => {
 
             <StyledPrintRequest
                 ref={dialogRef}
-                aria-labelledby={titleId}
+                aria-label="Request a print"
                 tabIndex={-1}
                 // Keeps the store in sync in case the dialog closes otherwise
                 onClose={close}
@@ -74,7 +73,6 @@ const PrintRequest = () => {
                             key={activeIndex}
                             artwork={artwork}
                             print={artwork.print}
-                            titleId={titleId}
                         />
                     </Panel>
                 )}
