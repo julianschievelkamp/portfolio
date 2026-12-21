@@ -6,7 +6,7 @@ import { useArtworkLoad } from "hooks/useArtworkLoad/useArtworkLoad";
 import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
 
-import { Artwork, Figure, StyledActiveArtwork } from "./ActiveArtwork.styles";
+import { Artwork, Figure, ArtworkWrapper } from "./ActiveArtwork.styles";
 import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
 
@@ -27,7 +27,7 @@ const ActiveArtwork = () => {
     if (!loadedArtwork) return null;
 
     return (
-        <StyledActiveArtwork>
+        <ArtworkWrapper>
             <Figure $isArtworkRevealed={isArtworkRevealed}>
                 <ClickAreas />
 
@@ -62,7 +62,7 @@ const ActiveArtwork = () => {
 
                 <Caption loadedArtwork={loadedArtwork} />
             </Figure>
-        </StyledActiveArtwork>
+        </ArtworkWrapper>
     );
 };
 

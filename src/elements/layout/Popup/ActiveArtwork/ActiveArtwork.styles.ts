@@ -24,7 +24,7 @@ const variables = css`
     --border-total: calc(var(--border-width) * 2);
 `;
 
-export const StyledActiveArtwork = styled.div`
+export const ArtworkWrapper = styled.div`
     ${variables}
 
     position: relative;
