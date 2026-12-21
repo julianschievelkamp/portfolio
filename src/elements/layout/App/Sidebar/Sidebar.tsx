@@ -1,7 +1,7 @@
 import { memo } from "react";
 
 import { contentData } from "data/contentData";
-import type { Page } from "data/navigationData";
+import type { Page } from "data/siteData";
 import Text from "elements/components/Text/Text";
 import Navigation from "elements/layout/App/Sidebar/Navigation/Navigation";
 import { useSidebarOverlay } from "hooks/useSidebarOverlay/useSidebarOverlay";

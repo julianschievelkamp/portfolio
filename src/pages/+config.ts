@@ -1,11 +1,11 @@
 import vikeReactStyledComponents from "vike-react-styled-components/config";
 import vikeReact from "vike-react/config";
 
-import { ogImageUrl } from "../data/siteData";
+import { siteUrl } from "../data/siteData";
 
 export default {
     prerender: true,
     extends: [vikeReact, vikeReactStyledComponents],
-    image: ogImageUrl,
+    image: `${siteUrl}/og-image.jpg`,
     viewport: null,
 };

@@ -1,4 +1,4 @@
-import { pages } from "data/navigationData";
+import { pages } from "data/siteData";
 
 export function title() {
     return pages.privacy.title;

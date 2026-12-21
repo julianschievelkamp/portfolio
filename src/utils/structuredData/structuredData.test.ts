@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pages } from "data/navigationData";
+import { pages } from "data/siteData";
 import { siteName, siteUrl } from "data/siteData";
 
 import { getStructuredData, serializeStructuredData } from "./structuredData";

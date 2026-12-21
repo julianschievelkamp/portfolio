@@ -1,4 +1,4 @@
-import { pages } from "data/navigationData";
+import { pages } from "data/siteData";
 import { siteName, siteUrl } from "data/siteData";
 import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
 

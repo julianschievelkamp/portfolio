@@ -9,7 +9,7 @@ import Navigation from "./Navigation";
 vi.mock("data/contentData", () => ({
     contentData: { sidebar: { work: "WORK", legal: "LEGAL" } },
 }));
-vi.mock("data/navigationData", () => {
+vi.mock("data/siteData", () => {
     const imprint = {
         name: "Imprint",
         title: "Imprint",

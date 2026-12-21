@@ -2,9 +2,16 @@ import Badge1 from "assets/img/badge1.png";
 import Badge2 from "assets/img/badge2.jpg";
 import Badge3 from "assets/img/badge3.png";
 import SelfPortrait from "assets/img/self_portrait.jpg";
-import { printFacts } from "data/printData";
 import Link from "elements/components/Link/Link";
-import { pages } from "./navigationData";
+import { contactEmail, pages } from "./siteData";
+
+// TODO: Check that every fact is true before going live (e.g. the printing process)
+export const printFacts = [
+    "Limited edition per size",
+    "Signed & numbered",
+    "Certificate of authenticity",
+    "Archival pigment print",
+];
 
 const contactDetails = [
     <>
@@ -17,8 +24,8 @@ const contactDetails = [
     <>
         <Link href="tel:+4915679602835">+49 156 796 028 35</Link>
         <br />
-        <Link href="mailto:mail@julianschievelkamp.com" target="_blank">
-            mail@julianschievelkamp.com
+        <Link href={`mailto:${contactEmail}`} target="_blank">
+            {contactEmail}
         </Link>
     </>,
 ];
@@ -89,10 +96,7 @@ export const contentData = {
                     are available in various formats and sizes. For
                     collaborations, commissions or just to say hello, reach out
                     via{" "}
-                    <Link
-                        href="mailto:mail@julianschievelkamp.com"
-                        target="_blank"
-                    >
+                    <Link href={`mailto:${contactEmail}`} target="_blank">
                         email
                     </Link>{" "}
                     or{" "}

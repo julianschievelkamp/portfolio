@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { Page } from "data/navigationData";
+import type { Page } from "data/siteData";
 import Headline from "elements/components/Headline/Headline";
 import Header from "elements/layout/App/Header/Header";
 import Sidebar from "elements/layout/App/Sidebar/Sidebar";

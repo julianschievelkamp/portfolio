@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { ArtworkData, PrintData } from "data/artworkData";
-import { pages } from "data/navigationData";
+import { pages } from "data/siteData";
 import { contactEmail } from "data/siteData";
 import Link from "elements/components/Link/Link";
 import Text from "elements/components/Text/Text";

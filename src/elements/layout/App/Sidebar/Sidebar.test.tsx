@@ -24,7 +24,7 @@ vi.mock("data/contentData", () => ({
         },
     },
 }));
-vi.mock("data/navigationData", () => ({
+vi.mock("data/siteData", () => ({
     pages: {
         home: {
             name: "Home",

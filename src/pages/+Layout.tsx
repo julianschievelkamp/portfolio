@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 
-import { pages } from "data/navigationData";
+import { pages } from "data/siteData";
 import App from "elements/layout/App/App";
 import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
 

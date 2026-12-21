@@ -1,7 +1,7 @@
 import { memo } from "react";
 
 import { contentData } from "data/contentData";
-import { legalPages, type Page, pages } from "data/navigationData";
+import { legalPages, type Page, pages } from "data/siteData";
 import Text from "elements/components/Text/Text";
 import { useStore } from "hooks/useStore";
 import { colors } from "styles/variables";

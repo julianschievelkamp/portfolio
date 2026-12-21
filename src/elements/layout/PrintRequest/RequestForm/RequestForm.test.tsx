@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { artworkData } from "data/artworkFixtures";
-import { pages } from "data/navigationData";
+import { pages } from "data/siteData";
 import { contactEmail } from "data/siteData";
 import type { RequestFormStatus } from "hooks/useRequestForm/useRequestForm";
 
