@@ -23,7 +23,7 @@ const artwork: ArtworkData = {
     image: { src: "/image.jpg", srcSet: "/image.jpg 1200w" },
     parallax: { kind: "single", depthMap: "/depth.png" },
     title: "DNA (XY) I",
-    type: "analog photo",
+    type: "analog",
     year: "2020",
 };
 

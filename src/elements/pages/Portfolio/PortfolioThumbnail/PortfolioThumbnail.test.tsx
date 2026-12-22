@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData, artworkTypes } from "data/artworkFixtures";
 
 import PortfolioThumbnail from "./PortfolioThumbnail";
 
@@ -33,7 +33,7 @@ describe("PortfolioThumbnail", () => {
         });
         const image = screen.getByRole("img", { name: artwork.alt });
         const caption = screen.getByText(
-            `${artwork.title}, ${artwork.year} – ${artwork.type}`,
+            `${artwork.title}, ${artwork.year} – ${artworkTypes[artwork.type]}`,
         );
 
         expect(button).not.toContainElement(image);

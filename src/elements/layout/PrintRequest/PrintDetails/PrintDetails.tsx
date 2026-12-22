@@ -1,4 +1,4 @@
-import type { ArtworkData } from "data/artworkData";
+import { artworkTypes, type ArtworkData } from "data/artworkData";
 import { pages } from "data/siteData";
 import { printFacts } from "data/contentData";
 import Link from "elements/components/Link/Link";
@@ -33,7 +33,7 @@ const PrintDetails = ({ artwork }: PrintDetailsProps) => (
                 {artwork.title}, {artwork.year}
             </Text>
             <Text color={colors.secondary} fontSize="0.875rem">
-                {artwork.type}
+                {artworkTypes[artwork.type]}
             </Text>
         </div>
 

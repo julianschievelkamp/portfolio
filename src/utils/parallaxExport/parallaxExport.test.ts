@@ -29,7 +29,7 @@ const artwork: ArtworkData = {
         strength: 0.02,
     },
     title: "TEST",
-    type: "analog photo",
+    type: "analog",
     year: "2020",
 };
 

@@ -1,4 +1,14 @@
-import type { ArtworkData } from "data/artworkData";
+import type {
+    ArtworkData,
+    artworkTypes as ArtworkTypesSource,
+} from "data/artworkData";
+
+// Tests mock "data/artworkData" with this module, so it mirrors its exports
+export const artworkTypes: typeof ArtworkTypesSource = {
+    analog: "analog photograph",
+    digital: "digital photograph",
+    render: "rendered graphic",
+};
 
 export const artworkData: ArtworkData[] = [
     {
@@ -9,7 +19,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: "first-300.jpg 300w, first-600.jpg 600w",
         },
         title: "First Photo",
-        type: "analog photo",
+        type: "analog",
         year: "2020",
     },
     {
@@ -20,7 +30,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: "second-300.jpg 300w",
         },
         title: "Second Artwork",
-        type: "digital render",
+        type: "render",
         video: { src: "second.mp4", audioSrc: "second.ogg" },
         year: "2021",
     },
@@ -39,7 +49,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: "third-300.jpg 300w",
         },
         title: "Third Photo",
-        type: "digital photo",
+        type: "digital",
         year: "2022",
     },
 ];

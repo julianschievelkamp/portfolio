@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import type { ArtworkData } from "data/artworkData";
+import { artworkTypes, type ArtworkData } from "data/artworkData";
 import Image from "elements/components/Image/Image";
 import { thumbnailSize } from "styles/variables";
 
@@ -38,7 +38,7 @@ const PortfolioThumbnail = memo(
                 width="100%"
             />
 
-            <PortfolioCaption>{`${artwork.title}, ${artwork.year} – ${artwork.type}`}</PortfolioCaption>
+            <PortfolioCaption>{`${artwork.title}, ${artwork.year} – ${artworkTypes[artwork.type]}`}</PortfolioCaption>
         </PortfolioFigure>
     ),
 );

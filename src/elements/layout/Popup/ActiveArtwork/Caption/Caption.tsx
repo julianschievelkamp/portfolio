@@ -1,4 +1,4 @@
-import type { ArtworkData } from "data/artworkData";
+import { artworkTypes, type ArtworkData } from "data/artworkData";
 import Text from "elements/components/Text/Text";
 import { useMediaQuery } from "hooks/useMediaQuery";
 import { colors, queries } from "styles/variables";
@@ -27,7 +27,9 @@ const Caption = ({ loadedArtwork }: CaptionProps) => {
                 </Text>
                 <TypeLine>
                     <Text color={colors.secondary} fontSize="0.875rem">
-                        {loadedArtwork.type}
+                        {isPortrait
+                            ? loadedArtwork.type
+                            : artworkTypes[loadedArtwork.type]}
                     </Text>
 
                     {loadedArtwork.print && (

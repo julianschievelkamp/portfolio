@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData, artworkTypes } from "data/artworkFixtures";
 import { pages } from "data/siteData";
 import { printFacts } from "data/contentData";
 
@@ -37,7 +37,9 @@ describe("PrintDetails", () => {
         expect(
             screen.getByText(`${artwork.title}, ${artwork.year}`),
         ).toBeInTheDocument();
-        expect(screen.getByText(artwork.type)).toBeInTheDocument();
+        expect(
+            screen.getByText(artworkTypes[artwork.type]),
+        ).toBeInTheDocument();
     });
 
     it("links the prints page in a new tab", () => {

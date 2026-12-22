@@ -132,6 +132,12 @@ import XVII from "assets/artworks/xvii/xvii.jpg";
 import XVIIDepth from "assets/artworks/xvii/xvii_depth.png";
 import XVIIThumbnail from "assets/artworks/xvii/xvii_thumbnail.jpg";
 
+export const artworkTypes = {
+    analog: "analog photograph",
+    digital: "digital photograph",
+    render: "rendered graphic",
+};
+
 export type ParallaxSource =
     | {
           // Depth map for the regular image of the artwork
@@ -183,7 +189,7 @@ export type ArtworkData = {
     image: ImageData;
     print?: PrintData;
     title: string;
-    type: "analog photo" | "digital photo" | "digital render";
+    type: keyof typeof artworkTypes;
     video?: VideoData;
     year: string;
 };
@@ -210,7 +216,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "DADA YAGA",
-        type: "analog photo",
+        type: "analog",
         year: "2018",
     },
     {
@@ -232,7 +238,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "ANDROMEDA",
-        type: "analog photo",
+        type: "analog",
         video: { src: AndromedaVideo, audioSrc: AndromedaAudio },
         year: "2018",
     },
@@ -258,7 +264,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "VERSUS I",
-        type: "analog photo",
+        type: "analog",
         video: { src: Versus1Video, audioSrc: Versus1Audio },
         year: "2018",
     },
@@ -282,7 +288,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "VERSUS II",
-        type: "analog photo",
+        type: "analog",
         year: "2018",
     },
     {
@@ -306,7 +312,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "VISCOSITY",
-        type: "digital render",
+        type: "render",
         video: { src: ViscosityVideo, audioSrc: ViscosityAudio },
         year: "2021",
     },
@@ -331,7 +337,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "AURA",
-        type: "analog photo",
+        type: "analog",
         video: { src: AuraVideo, audioSrc: AuraAudio },
         year: "2019",
     },
@@ -359,7 +365,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "A CURIOUS THING",
-        type: "digital photo",
+        type: "digital",
         year: "2017",
     },
     {
@@ -386,7 +392,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "DOPPLER I",
-        type: "digital render",
+        type: "render",
         video: { src: DopplerVideo, audioSrc: DopplerAudio },
         year: "2021",
     },
@@ -412,7 +418,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "MIMIKRY",
-        type: "analog photo",
+        type: "analog",
         year: "2018",
     },
     {
@@ -438,7 +444,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "KIYOSHI",
-        type: "digital render",
+        type: "render",
         year: "2022",
     },
     {
@@ -460,7 +466,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "XVII",
-        type: "digital render",
+        type: "render",
         year: "2022",
     },
     {
@@ -485,7 +491,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "TRANSCENDING EGO",
-        type: "digital photo",
+        type: "digital",
         year: "2017",
     },
     {
@@ -503,7 +509,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "CONSCIOUSNESS",
-        type: "digital photo",
+        type: "digital",
         video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
         year: "2017",
     },
@@ -522,7 +528,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "MAYA I",
-        type: "digital photo",
+        type: "digital",
         year: "2017",
     },
     {
@@ -548,7 +554,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "MAYA II",
-        type: "digital photo",
+        type: "digital",
         year: "2017",
     },
     {
@@ -575,7 +581,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "APOPHENIA",
-        type: "digital photo",
+        type: "digital",
         year: "2016",
     },
     {
@@ -601,7 +607,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "BIANCA",
-        type: "digital photo",
+        type: "digital",
         year: "2016",
     },
     {
@@ -625,7 +631,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "CORIOLIS",
-        type: "digital photo",
+        type: "digital",
         year: "2017",
     },
     {
@@ -650,7 +656,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "DNA (XY) I",
-        type: "digital photo",
+        type: "digital",
         year: "2017",
     },
     {
@@ -677,7 +683,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "DNA (XY) II",
-        type: "digital photo",
+        type: "digital",
         year: "2017",
     },
     {
@@ -700,7 +706,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "DANIELA",
-        type: "analog photo",
+        type: "analog",
         year: "2016",
     },
     {
@@ -725,7 +731,7 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "EPILOGUE",
-        type: "analog photo",
+        type: "analog",
         year: "2018",
     },
 ];

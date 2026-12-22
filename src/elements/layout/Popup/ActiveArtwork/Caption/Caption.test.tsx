@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData, artworkTypes } from "data/artworkFixtures";
 import { useMediaQuery } from "hooks/useMediaQuery";
 
 import Caption from "./Caption";
@@ -27,10 +27,21 @@ describe("Caption", () => {
         ).toBeInTheDocument();
     });
 
-    it("renders the type of the artwork", () => {
+    it("renders the long type of the artwork in landscape", () => {
+        renderCaption();
+
+        expect(screen.getByText(artworkTypes[photo.type])).toBeInTheDocument();
+        expect(screen.queryByText(photo.type)).not.toBeInTheDocument();
+    });
+
+    it("renders the short type of the artwork in portrait", () => {
+        vi.mocked(useMediaQuery).mockReturnValue(true);
         renderCaption();
 
         expect(screen.getByText(photo.type)).toBeInTheDocument();
+        expect(
+            screen.queryByText(artworkTypes[photo.type]),
+        ).not.toBeInTheDocument();
     });
 
     it("offers a print request only for artworks with print data", () => {
