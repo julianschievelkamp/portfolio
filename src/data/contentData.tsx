@@ -274,7 +274,6 @@ export const contentData = {
             },
         },
     },
-    // TODO: Check every statement about prints before going live
     prints: [
         {
             headline: "Fine Art Prints",
