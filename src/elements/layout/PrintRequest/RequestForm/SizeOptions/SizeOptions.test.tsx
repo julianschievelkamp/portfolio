@@ -44,7 +44,7 @@ describe("SizeOptions", () => {
 
         expect(
             screen.getByRole("radio", {
-                name: /30 × 40 cm.*€180.*edition of 25/,
+                name: /30 × 40 cm.*€180.*edition of 15/,
             }),
         ).toBeInTheDocument();
     });
