@@ -10,4 +10,13 @@ export const StyledTextPage = styled.div`
     @media ${queries.md} {
         padding: 4rem;
     }
+
+    // Stacked text pages (e.g. translations) always keep the space
+    &:has(+ &) {
+        padding-bottom: 2rem;
+    }
+
+    & + & {
+        padding-top: 2rem;
+    }
 `;
