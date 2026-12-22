@@ -5,7 +5,6 @@ import SelfPortrait from "assets/img/self_portrait.jpg";
 import Link from "elements/components/Link/Link";
 import { contactEmail, pages } from "./siteData";
 
-// TODO: Check that every fact is true before going live (e.g. the printing process)
 export const printFacts = [
     "Limited edition per size",
     "Signed & numbered",
@@ -275,7 +274,6 @@ export const contentData = {
             },
         },
     },
-    // TODO: Check every statement about prints before going live
     prints: [
         {
             headline: "Fine Art Prints",
@@ -291,42 +289,41 @@ export const contentData = {
                 "Open an artwork in the portfolio and choose “print from …” below its title.",
                 "Pick a size and send your request. It is not an order yet and costs nothing.",
                 "I'll reply by email with availability, shipping costs and delivery time.",
-                // TODO: Name the payment methods
-                "Once you confirm, you receive an invoice. Your print is produced after payment.",
+                "Once you confirm, you receive an invoice, payable by bank transfer or PayPal. Your print is produced after payment.",
                 "Your print is signed, numbered and shipped together with its certificate.",
             ],
         },
         {
             headline: "Limited editions",
             paragraphs: [
-                "Every size of an artwork is printed in its own limited edition. Once an edition is sold out, that size will never be printed again. The edition size is shown with each size when you request a print.",
+                "Every size of an artwork is printed in its own limited edition, with no more than 30 prints of an artwork across all sizes. Once an edition is sold out, that size will never be printed again. The edition size is shown with each size when you request a print.",
             ],
         },
         {
             headline: "Paper & printing",
-            // TODO: Describe the actual printing process and paper
             paragraphs: [
-                "Prints are made as archival pigment prints on fine art paper, which keeps the colors stable for decades.",
+                "Every print is made by a professional fine art lab as an archival pigment print on Hahnemühle Photo Rag, 308 g/m².",
+                "This matte fine art paper is made from 100% cotton and is free of acid and lignin. Its soft, velvety surface renders fine details and subtle tones without glare. Together with pigment inks, it keeps the print stable for decades.",
             ],
         },
         {
             headline: "Framing",
-            // TODO: Confirm whether framing is offered
             paragraphs: [
-                "Prints are shipped unframed. Framing is available on request, just mention it in your message.",
+                "Prints are shipped unframed by default. On request, I frame them by hand in a black, white or oak-effect frame, with or without a mat. Framed prints are glazed with acrylic glass, which is light and shatterproof and therefore safe to ship.",
+                "Framing is available for sizes up to 60 × 90 cm and for delivery within the EU. Just mention your preferred frame in the message of your request, and I'll include it in my offer.",
             ],
         },
         {
             headline: "Shipping",
-            // TODO: Confirm packaging, insurance and destinations
             paragraphs: [
-                "Shipping costs depend on the size and the destination and are part of my offer. Prints are packed carefully and shipped insured with tracking.",
+                "I ship within the EU as standard. Delivery to other countries is possible on request. Shipping costs depend on the size and the destination and are part of my offer.",
+                "Unframed prints are carefully rolled and shipped in a sturdy tube, framed prints are packed flat and well protected. Every shipment is insured and comes with tracking.",
+                "For deliveries outside the EU, import duties and taxes may apply. They are not included in my offer and are paid by the recipient.",
             ],
         },
         {
             headline: "Prices",
-            // TODO: Add the note on § 19 UStG once registered as a small business,
-            // and the full cancellation policy for consumers
+            // TODO: Add the note on § 19 UStG once registered as a small business
             paragraphs: [
                 "All prices are final prices in euros, plus shipping. Consumers have a 14-day right of withdrawal. The cancellation policy is sent along with every offer.",
             ],

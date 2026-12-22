@@ -210,7 +210,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -232,7 +232,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -258,7 +258,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -282,7 +282,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -306,7 +306,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -331,7 +331,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -359,7 +359,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -386,7 +386,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -412,7 +412,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
@@ -438,7 +438,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 40, price: 180, edition: 25 },
+                { width: 30, height: 40, price: 180, edition: 15 },
                 { width: 45, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 80, price: 540, edition: 5 },
             ],
@@ -460,7 +460,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 40, price: 180, edition: 25 },
+                { width: 30, height: 40, price: 180, edition: 15 },
                 { width: 45, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 80, price: 540, edition: 5 },
             ],
@@ -485,7 +485,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -503,7 +503,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -522,7 +522,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -548,7 +548,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -575,7 +575,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -601,7 +601,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -625,7 +625,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -650,7 +650,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -677,7 +677,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -700,7 +700,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
+                { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 320, edition: 10 },
                 { width: 60, height: 90, price: 540, edition: 5 },
             ],
@@ -725,7 +725,7 @@ export const artworkData: ArtworkData[] = [
         },
         print: {
             sizes: [
-                { width: 30, height: 30, price: 180, edition: 25 },
+                { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 320, edition: 10 },
                 { width: 70, height: 70, price: 540, edition: 5 },
             ],
