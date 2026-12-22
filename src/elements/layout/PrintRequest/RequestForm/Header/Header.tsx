@@ -3,7 +3,7 @@ import Headline from "elements/components/Headline/Headline";
 import Text from "elements/components/Text/Text";
 import { colors } from "styles/variables";
 
-import { MobileOnly } from "./Header.styles";
+import { MobileOnly, StyledHeader } from "./Header.styles";
 
 interface HeaderProps {
     artwork: ArtworkData;
@@ -11,10 +11,8 @@ interface HeaderProps {
 }
 
 const Header = ({ artwork, showIntro }: HeaderProps) => (
-    <header>
-        <Headline margin="0 0 1rem 0" type="h2">
-            Request a print
-        </Headline>
+    <StyledHeader>
+        <Headline type="h2">Request a print</Headline>
 
         <MobileOnly>
             <Text bold fontSize="0.875rem">
@@ -31,7 +29,7 @@ const Header = ({ artwork, showIntro }: HeaderProps) => (
                 shipping costs. No payment yet.
             </Text>
         )}
-    </header>
+    </StyledHeader>
 );
 
 export default Header;

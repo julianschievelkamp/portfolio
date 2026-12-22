@@ -39,13 +39,13 @@ export const Option = styled.label<{ $isSelected: boolean }>`
     border: 1px solid
         ${({ $isSelected }) => ($isSelected ? "black" : colors.secondary)};
     box-shadow: ${({ $isSelected }) =>
-        $isSelected ? "0 0 0 1px black" : "none"};
+        $isSelected ? "inset 0 0 0 1px black" : "none"};
     background-color: ${({ $isSelected }) =>
         $isSelected ? colors.background : "white"};
 
     &:has(input:focus-visible) {
         border-color: black;
-        box-shadow: 0 0 0 1px black;
+        box-shadow: inset 0 0 0 1px black;
     }
 `;
 

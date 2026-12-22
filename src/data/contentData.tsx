@@ -332,7 +332,6 @@ export const contentData = {
             ],
         },
     ],
-    // Update both versions when a service is added, removed or changes its terms
     privacy: {
         en: [
             {

@@ -23,7 +23,7 @@ const inputStyles = css`
 
     &:focus-visible {
         border-color: black;
-        box-shadow: 0 0 0 1px black;
+        box-shadow: inset 0 0 0 1px black;
     }
 `;
 
