@@ -22,8 +22,22 @@ export const StyledPrintRequest = styled.dialog`
 
     &[open] {
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
+    }
+
+    // Spacer below the panel that lifts it slightly, shrinks first when height runs short
+    @media ${queries.md} {
+        &::after {
+            content: "";
+            flex: 0 1 4rem;
+            min-height: 0;
+
+            @media ${queries.portrait} {
+                flex-basis: 3rem;
+            }
+        }
     }
 
     transition: opacity ${transition.default};
@@ -72,14 +86,8 @@ export const Panel = styled.div`
         grid-template-columns: 18rem minmax(0, 1fr); // 288px
         max-width: 52rem; // 832px
         height: auto;
+        flex-shrink: 0;
         box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
-        max-height: calc(100% - 4rem);
-        margin-bottom: 4rem;
-
-        @media ${queries.portrait} {
-            max-height: calc(100% - 3rem);
-            margin-bottom: 3rem;
-        }
     }
 `;
 
