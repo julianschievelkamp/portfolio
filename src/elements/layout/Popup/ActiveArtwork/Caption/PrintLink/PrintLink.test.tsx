@@ -9,8 +9,8 @@ import PrintLink from "./PrintLink";
 
 const print: PrintData = {
     sizes: [
-        { width: 45, height: 60, price: 320, edition: 10 },
-        { width: 30, height: 40, price: 180, edition: 25 },
+        { width: 45, height: 60, price: 300, edition: 10 },
+        { width: 30, height: 40, price: 180, edition: 15 },
     ],
 };
 

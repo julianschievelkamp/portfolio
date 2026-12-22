@@ -310,7 +310,7 @@ export const contentData = {
             headline: "Framing",
             paragraphs: [
                 "Prints are shipped unframed by default. On request, I frame them by hand in a black, white or oak-effect frame, with or without a mat. Framed prints are glazed with acrylic glass, which is light and shatterproof and therefore safe to ship.",
-                "Framing is available for sizes up to 60 × 90 cm and for delivery within the EU. Just mention your preferred frame in the message of your request, and I'll include it in my offer.",
+                "Framing is available for the small and medium sizes and for delivery within the EU. The largest size is shipped unframed only. Just mention your preferred frame in the message of your request, and I'll include it in my offer.",
             ],
         },
         {

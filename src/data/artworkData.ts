@@ -211,8 +211,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "DADA YAGA",
@@ -233,8 +233,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "ANDROMEDA",
@@ -259,8 +259,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "VERSUS I",
@@ -283,8 +283,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "VERSUS II",
@@ -307,8 +307,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "VISCOSITY",
@@ -332,8 +332,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "AURA",
@@ -360,8 +360,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "A CURIOUS THING",
@@ -387,8 +387,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "DOPPLER I",
@@ -413,8 +413,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "MIMIKRY",
@@ -439,8 +439,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 15 },
-                { width: 45, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 80, price: 540, edition: 5 },
+                { width: 45, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 80, price: 500, edition: 5 },
             ],
         },
         title: "KIYOSHI",
@@ -461,8 +461,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 15 },
-                { width: 45, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 80, price: 540, edition: 5 },
+                { width: 45, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 80, price: 500, edition: 5 },
             ],
         },
         title: "XVII",
@@ -486,8 +486,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "TRANSCENDING EGO",
@@ -504,8 +504,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "CONSCIOUSNESS",
@@ -523,8 +523,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "MAYA I",
@@ -549,8 +549,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "MAYA II",
@@ -576,8 +576,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "APOPHENIA",
@@ -602,8 +602,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "BIANCA",
@@ -626,8 +626,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "CORIOLIS",
@@ -651,8 +651,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "DNA (XY) I",
@@ -678,8 +678,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "DNA (XY) II",
@@ -701,8 +701,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 320, edition: 10 },
-                { width: 60, height: 90, price: 540, edition: 5 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
         title: "DANIELA",
@@ -726,8 +726,8 @@ export const artworkData: ArtworkData[] = [
         print: {
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 320, edition: 10 },
-                { width: 70, height: 70, price: 540, edition: 5 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
         title: "EPILOGUE",

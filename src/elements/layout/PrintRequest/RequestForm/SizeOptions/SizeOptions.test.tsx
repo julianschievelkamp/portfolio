@@ -7,8 +7,8 @@ import type { PrintSize } from "data/artworkData";
 import SizeOptions from "./SizeOptions";
 
 const sizes: PrintSize[] = [
-    { width: 30, height: 40, price: 180, edition: 25 },
-    { width: 45, height: 60, price: 320, edition: 10 },
+    { width: 30, height: 40, price: 180, edition: 15 },
+    { width: 45, height: 60, price: 300, edition: 10 },
 ];
 
 const renderOptions = (selectedIndex: number | null = null) => {

@@ -7,9 +7,9 @@ describe("getStartingPrice", () => {
         expect(
             getStartingPrice({
                 sizes: [
-                    { width: 60, height: 80, price: 540, edition: 5 },
-                    { width: 30, height: 40, price: 180, edition: 25 },
-                    { width: 45, height: 60, price: 320, edition: 10 },
+                    { width: 60, height: 80, price: 500, edition: 5 },
+                    { width: 30, height: 40, price: 180, edition: 15 },
+                    { width: 45, height: 60, price: 300, edition: 10 },
                 ],
             }),
         ).toBe(180);
@@ -34,7 +34,7 @@ describe("formatPrice", () => {
 describe("formatSize", () => {
     it("puts the width before the height", () => {
         expect(
-            formatSize({ width: 30, height: 40, price: 180, edition: 25 }),
+            formatSize({ width: 30, height: 40, price: 180, edition: 15 }),
         ).toBe("30 × 40 cm");
     });
 });

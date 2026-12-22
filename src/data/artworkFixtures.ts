@@ -40,8 +40,8 @@ export const artworkData: ArtworkData[] = [
         parallax: { kind: "single", depthMap: "third-depth.png" },
         print: {
             sizes: [
-                { width: 30, height: 45, price: 180, edition: 25 },
-                { width: 40, height: 60, price: 320, edition: 10 },
+                { width: 30, height: 45, price: 180, edition: 15 },
+                { width: 40, height: 60, price: 300, edition: 10 },
             ],
         },
         image: {

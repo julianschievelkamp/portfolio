@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getMailtoHref, getPrintRequestSubject } from "./printRequest";
 
 const artwork = { title: "DADA YAGA", year: "2023" };
-const size = { width: 30, height: 40, price: 180, edition: 25 };
+const size = { width: 30, height: 40, price: 180, edition: 15 };
 
 describe("getPrintRequestSubject", () => {
     it("names the artwork and the size", () => {

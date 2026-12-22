@@ -79,7 +79,7 @@ describe("RequestForm", () => {
 
         await userEvent.click(screen.getAllByRole("radio")[1]);
 
-        expect(hiddenValue("fi-text-price")).toBe("€320");
+        expect(hiddenValue("fi-text-price")).toBe("€300");
     });
 
     it("hides the spam trap from people", () => {
