@@ -8,6 +8,7 @@ import {
     getCanvasPixelRatio,
     getPointerTilt,
     useParallaxEffect,
+    ZOOM_DURATION,
 } from "./useParallaxEffect";
 
 vi.mock("utils/parallaxRenderer/parallaxRenderer", () => ({
@@ -149,11 +150,11 @@ describe("useParallaxEffect", () => {
         runFrame(0);
         expect(lastZoom()).toBe(0);
 
-        runFrame(500);
+        runFrame(ZOOM_DURATION / 2);
         expect(lastZoom()).toBeGreaterThan(0);
         expect(lastZoom()).toBeLessThan(1);
 
-        runFrame(1000);
+        runFrame(ZOOM_DURATION);
         expect(lastZoom()).toBe(1);
     });
 
@@ -161,16 +162,18 @@ describe("useParallaxEffect", () => {
         const { result, setActive } = mount(single);
         await waitFor(() => expect(result.current.isReady).toBe(true));
         runFrame(0);
-        runFrame(1000);
+        runFrame(ZOOM_DURATION);
 
+        // The zoom-out starts with the first frame after deactivating
+        const zoomOutStart = ZOOM_DURATION + 100;
         setActive(false);
-        runFrame(1100);
-        runFrame(1600);
+        runFrame(zoomOutStart);
+        runFrame(zoomOutStart + ZOOM_DURATION / 2);
         expect(lastZoom()).toBeGreaterThan(0);
         expect(lastZoom()).toBeLessThan(1);
         expect(result.current.isReady).toBe(true);
 
-        runFrame(2100);
+        runFrame(zoomOutStart + ZOOM_DURATION);
         const { x, y, zoom } = renderer.render.mock.lastCall?.[0] ?? {};
         expect(zoom).toBe(0);
         // Unshifted, so it matches the regular image underneath
@@ -186,7 +189,7 @@ describe("useParallaxEffect", () => {
         runFrame(0);
         setActive(false);
         runFrame(0);
-        runFrame(1000);
+        runFrame(ZOOM_DURATION);
         expect(result.current.isReady).toBe(false);
 
         setActive(true);

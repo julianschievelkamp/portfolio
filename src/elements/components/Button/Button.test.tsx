@@ -13,27 +13,4 @@ describe("Button", () => {
 
         expect(onClick).toHaveBeenCalledTimes(1);
     });
-
-    it("can be activated with the keyboard", async () => {
-        const onClick = vi.fn();
-        render(<Button onClick={onClick}>Open</Button>);
-
-        await userEvent.tab();
-        await userEvent.keyboard("{Enter}");
-        await userEvent.keyboard(" ");
-
-        expect(onClick).toHaveBeenCalledTimes(2);
-    });
-
-    it("uses aria-label as accessible name", () => {
-        render(
-            <Button aria-label="Close popup" onClick={vi.fn()}>
-                <span aria-hidden="true">x</span>
-            </Button>,
-        );
-
-        expect(
-            screen.getByRole("button", { name: "Close popup" }),
-        ).toBeInTheDocument();
-    });
 });

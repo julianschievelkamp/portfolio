@@ -1,6 +1,8 @@
 import { act, fireEvent, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { TRANSITION_DEFAULT } from "styles/variables";
+
 import { useResizeTransition } from "./useResizeTransition";
 
 const INITIAL_WIDTH = 1024;
@@ -38,7 +40,7 @@ describe("useResizeTransition", () => {
         fireEvent(window, new Event("resize"));
         expect(hasNoTransition()).toBe(true);
 
-        advance(400);
+        advance(TRANSITION_DEFAULT);
         expect(hasNoTransition()).toBe(false);
     });
 
@@ -63,13 +65,13 @@ describe("useResizeTransition", () => {
 
         setWidth(800);
         fireEvent(window, new Event("resize"));
-        advance(300);
+        advance(TRANSITION_DEFAULT * 0.75);
         setWidth(700);
         fireEvent(window, new Event("resize"));
-        advance(300);
+        advance(TRANSITION_DEFAULT * 0.75);
         expect(hasNoTransition()).toBe(true);
 
-        advance(100);
+        advance(TRANSITION_DEFAULT * 0.25);
         expect(hasNoTransition()).toBe(false);
     });
 

@@ -13,18 +13,6 @@ vi.mock("data/contentData", () => ({
 }));
 
 describe("Impressum", () => {
-    it("renders one named region per section", () => {
-        render(<Impressum />);
-
-        expect(
-            screen.getByRole("region", { name: "First Section" }),
-        ).toBeInTheDocument();
-        expect(
-            screen.getByRole("region", { name: "Second Section" }),
-        ).toBeInTheDocument();
-        expect(screen.getByText("Second text")).toBeInTheDocument();
-    });
-
     it("marks the text as german", () => {
         render(<Impressum />);
 

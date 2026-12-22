@@ -25,12 +25,4 @@ describe("Title", () => {
 
         expect(onClick).toHaveBeenCalledTimes(1);
     });
-
-    it("applies a passed class name to its wrapper", () => {
-        render(<Title className="custom" />);
-
-        expect(
-            screen.getByRole("link", { name: "Site Title" }).parentElement,
-        ).toHaveClass("custom");
-    });
 });

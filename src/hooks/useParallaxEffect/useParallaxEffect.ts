@@ -21,7 +21,7 @@ const REFERENCE_FRAME = 1000 / 60;
 // input and drifting on its own, e.g. when the mouse leaves or enters the browser window
 const TRANSITION_DURATION = 1000;
 // Duration of the zoom when the effect starts and, reversed, when it ends
-const ZOOM_DURATION = 1000;
+export const ZOOM_DURATION = 1000;
 // Sharper rendering on high-density displays, capped for performance
 const MAX_PIXEL_RATIO = 2;
 // Upper limit of canvas pixels when zoomed in, since every pixel is computed on every frame

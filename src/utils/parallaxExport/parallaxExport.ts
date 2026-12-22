@@ -20,8 +20,8 @@ export const FRAME_RATE = 30;
 export const FRAME_COUNT = (LOOP_DURATION / 1000) * FRAME_RATE;
 const FRAME_DURATION = 1000 / FRAME_RATE;
 // High bitrate, since Instagram compresses the upload once more
-const VIDEO_BITRATE = 20_000_000;
-const STILL_QUALITY = 0.95;
+export const VIDEO_BITRATE = 20_000_000;
+export const STILL_QUALITY = 0.95;
 
 const createCanvas = (width: number, height: number) => {
     const canvas = document.createElement("canvas");

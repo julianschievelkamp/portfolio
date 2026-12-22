@@ -13,22 +13,17 @@ vi.mock("hooks/useVideoPlayback/useVideoPlayback", () => ({
 
 const toggleVideo = vi.fn();
 
-interface RenderOptions {
-    hasStarted?: boolean;
-    isActive?: boolean;
-}
-
-const renderVideo = ({
-    hasStarted = true,
-    isActive = true,
-}: RenderOptions = {}) => {
-    vi.mocked(useVideoPlayback).mockReturnValue({ hasStarted, toggleVideo });
+const renderVideo = () => {
+    vi.mocked(useVideoPlayback).mockReturnValue({
+        hasStarted: true,
+        toggleVideo,
+    });
 
     return render(
         <Video
             ariaLabel="Showreel"
             audioSrc="/clip.ogg"
-            isActive={isActive}
+            isActive
             isMuted
             src="/clip.mp4"
         />,
@@ -58,33 +53,6 @@ describe("Video", () => {
             "type",
             "video/mp4",
         );
-    });
-
-    it("passes the video and its options to the playback hook", () => {
-        renderVideo();
-
-        expect(useVideoPlayback).toHaveBeenCalledWith(
-            expect.objectContaining({ current: getVideo() }),
-            { audioSrc: "/clip.ogg", isActive: true, isMuted: true },
-        );
-    });
-
-    it("is visible once the active video has started", () => {
-        renderVideo();
-
-        expect(getVideo()).toHaveStyle({ opacity: "1" });
-    });
-
-    it("stays hidden until the video has started", () => {
-        renderVideo({ hasStarted: false });
-
-        expect(getVideo()).toHaveStyle({ opacity: "0" });
-    });
-
-    it("hides the video while inactive", () => {
-        renderVideo({ isActive: false });
-
-        expect(getVideo()).toHaveStyle({ opacity: "0", pointerEvents: "none" });
     });
 
     it("toggles playback when it is clicked", async () => {

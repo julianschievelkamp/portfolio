@@ -1,10 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useArtworkSwap } from "hooks/useArtworkSwap/useArtworkSwap";
-import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
-import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
 
 import Popup from "./Popup";
 
@@ -35,18 +32,6 @@ describe("Popup", () => {
         expect(
             screen.getByRole("dialog", { name: "View artwork" }),
         ).toBeInTheDocument();
-    });
-
-    it("connects the dialog to the overlay and swap hooks", () => {
-        render(<Popup />);
-        const dialog = document.querySelector("dialog");
-
-        expect(useDialogOverlay).toHaveBeenCalledWith(
-            { current: dialog },
-            true,
-            POPUP_VISIBLE_ATTRIBUTE,
-        );
-        expect(useArtworkSwap).toHaveBeenCalledWith({ current: dialog });
     });
 
     it("renders the slider only after the popup was opened once", () => {

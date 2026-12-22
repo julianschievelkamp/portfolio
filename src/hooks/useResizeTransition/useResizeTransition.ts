@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 
+import { TRANSITION_DEFAULT } from "styles/variables";
+
 // Disables transitions on width changes or orientation changes (height changes caused by the address bar do not count)
 export const useResizeTransition = () => {
     useEffect(() => {
@@ -15,7 +17,7 @@ export const useResizeTransition = () => {
 
             resizeTimer = setTimeout(() => {
                 document.body.classList.remove("no-transition");
-            }, 400);
+            }, TRANSITION_DEFAULT);
         };
 
         const handleResize = () => {

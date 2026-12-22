@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef } from "react";
 export type AudioFade = "short" | "long";
 
 // Duration of the fade-in and fade-out in seconds
-const FADE_SECONDS: Record<AudioFade, number> = {
+export const FADE_SECONDS: Record<AudioFade, number> = {
     short: 0.02,
     long: 0.3,
 };

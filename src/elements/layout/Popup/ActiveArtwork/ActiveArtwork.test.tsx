@@ -52,9 +52,6 @@ const renderArtwork = (
     return render(<ActiveArtwork />);
 };
 
-const getInnerWrapper = (container: HTMLElement) =>
-    container.firstElementChild?.firstElementChild as HTMLElement;
-
 describe("ActiveArtwork", () => {
     beforeEach(() => {
         setLoadedImage.mockClear();
@@ -98,22 +95,6 @@ describe("ActiveArtwork", () => {
         expect(screen.queryByTestId("parallax")).not.toBeInTheDocument();
     });
 
-    it("is invisible until the artwork is revealed", () => {
-        const { container } = renderArtwork(photo, {
-            isArtworkRevealed: false,
-        });
-
-        expect(getInnerWrapper(container)).toHaveStyle({ opacity: "0" });
-        expect(getInnerWrapper(container)).not.toBeVisible();
-    });
-
-    it("is visible once the artwork is revealed", () => {
-        const { container } = renderArtwork(photo);
-
-        expect(getInnerWrapper(container)).toHaveStyle({ opacity: "1" });
-        expect(getInnerWrapper(container)).toBeVisible();
-    });
-
     it.each(["load", "error"] as const)(
         "reports the image as loaded on the %s event",
         (event) => {
@@ -125,63 +106,68 @@ describe("ActiveArtwork", () => {
         },
     );
 
-    it("activates the video only in motion mode while the popup is open", () => {
-        const { unmount } = renderArtwork(video, { mode: "motion" });
-        expect(screen.getByLabelText(video.title)).toHaveAttribute(
-            "data-active",
-            "true",
-        );
-        unmount();
+    it.each([
+        {
+            effect: "video",
+            mode: "motion",
+            popupOpen: true,
+            printRequestOpen: false,
+            active: true,
+        },
+        {
+            effect: "video",
+            mode: "motion",
+            popupOpen: false,
+            printRequestOpen: false,
+            active: false,
+        },
+        {
+            effect: "video",
+            mode: "motion",
+            popupOpen: true,
+            printRequestOpen: true,
+            active: false,
+        },
+        {
+            effect: "video",
+            mode: "still",
+            popupOpen: true,
+            printRequestOpen: false,
+            active: false,
+        },
+        {
+            effect: "depth",
+            mode: "depth",
+            popupOpen: true,
+            printRequestOpen: false,
+            active: true,
+        },
+        {
+            effect: "depth",
+            mode: "still",
+            popupOpen: true,
+            printRequestOpen: false,
+            active: false,
+        },
+        {
+            effect: "depth",
+            mode: "depth",
+            popupOpen: true,
+            printRequestOpen: true,
+            active: false,
+        },
+    ] as const)(
+        "sets the $effect active to $active in $mode mode (popup open: $popupOpen, print request open: $printRequestOpen)",
+        ({ active, effect, mode, popupOpen, printRequestOpen }) => {
+            useStore.setState({ popupOpen, printRequestOpen });
+            renderArtwork(effect === "video" ? video : withParallax, { mode });
 
-        useStore.setState({ popupOpen: false });
-        renderArtwork(video, { mode: "motion" });
-        expect(screen.getByLabelText(video.title)).toHaveAttribute(
-            "data-active",
-            "false",
-        );
-    });
+            const element =
+                effect === "video"
+                    ? screen.getByLabelText(video.title)
+                    : screen.getByTestId("parallax");
 
-    it("deactivates the video while the print request is open", () => {
-        useStore.setState({ printRequestOpen: true });
-        renderArtwork(video, { mode: "motion" });
-
-        expect(screen.getByLabelText(video.title)).toHaveAttribute(
-            "data-active",
-            "false",
-        );
-    });
-
-    it("keeps the video inactive in other modes", () => {
-        renderArtwork(video, { mode: "still" });
-
-        expect(screen.getByLabelText(video.title)).toHaveAttribute(
-            "data-active",
-            "false",
-        );
-    });
-
-    it("activates the depth effect only in depth mode while the popup is open", () => {
-        const { unmount } = renderArtwork(withParallax, { mode: "depth" });
-        expect(screen.getByTestId("parallax")).toHaveAttribute(
-            "data-active",
-            "true",
-        );
-        unmount();
-
-        renderArtwork(withParallax, { mode: "still" });
-        expect(screen.getByTestId("parallax")).toHaveAttribute(
-            "data-active",
-            "false",
-        );
-    });
-
-    it("deactivates the depth effect while the print request is open", () => {
-        useStore.setState({ printRequestOpen: true });
-        renderArtwork(withParallax, { mode: "depth" });
-
-        expect(screen.getByTestId("parallax")).toHaveAttribute(
-            "data-active",
-            "false",
-        );
-    });
+            expect(element).toHaveAttribute("data-active", String(active));
+        },
+    );
 });

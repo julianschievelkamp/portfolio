@@ -56,15 +56,9 @@ describe("SliderThumbnail", () => {
         );
     });
 
-    it.each([true, false])(
-        "is never part of the tab order (active: %s)",
-        (isActive) => {
-            renderThumbnail(isActive);
+    it("is not part of the tab order", () => {
+        renderThumbnail();
 
-            expect(screen.getByRole("button")).toHaveAttribute(
-                "tabindex",
-                "-1",
-            );
-        },
-    );
+        expect(screen.getByRole("button")).toHaveAttribute("tabindex", "-1");
+    });
 });

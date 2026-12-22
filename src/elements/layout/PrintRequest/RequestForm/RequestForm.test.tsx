@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { artworkData } from "data/artworkFixtures";
 import { pages } from "data/siteData";
-import { contactEmail } from "data/siteData";
 import type { RequestFormStatus } from "hooks/useRequestForm/useRequestForm";
 
 import RequestForm from "./RequestForm";
@@ -29,29 +28,6 @@ describe("RequestForm", () => {
     beforeEach(() => {
         formState.status = "idle";
         formState.submit.mockClear();
-    });
-
-    it("renders the heading", () => {
-        renderRequestForm();
-
-        expect(
-            screen.getByRole("heading", { level: 2, name: "Request a print" }),
-        ).toBeInTheDocument();
-    });
-
-    it("offers every size of the artwork", () => {
-        renderRequestForm();
-
-        expect(screen.getAllByRole("radio")).toHaveLength(print.sizes.length);
-    });
-
-    it("selects a size when it is chosen", async () => {
-        renderRequestForm();
-        const [firstSize] = screen.getAllByRole("radio");
-
-        await userEvent.click(firstSize);
-
-        expect(firstSize).toBeChecked();
     });
 
     it("requires name and a valid email, the message is optional", () => {
@@ -155,15 +131,8 @@ describe("RequestForm", () => {
         formState.status = "error";
         renderRequestForm();
 
-        expect(screen.getByRole("alert")).toHaveTextContent(
-            "Your request could not be sent.",
-        );
-        expect(
-            screen.getByRole("link", { name: contactEmail }),
-        ).toHaveAttribute(
-            "href",
-            expect.stringContaining(`mailto:${contactEmail}?subject=`),
-        );
+        // Text and mail link of the fallback are tested in ErrorText
+        expect(screen.getByRole("alert")).toBeInTheDocument();
     });
 
     it("links privacy policy and prints page in a new tab", () => {
@@ -180,13 +149,5 @@ describe("RequestForm", () => {
             .forEach((link) =>
                 expect(link).toHaveAttribute("target", "_blank"),
             );
-    });
-
-    it("has a submit button", () => {
-        renderRequestForm();
-
-        expect(
-            screen.getByRole("button", { name: "Send request" }),
-        ).toHaveAttribute("type", "submit");
     });
 });

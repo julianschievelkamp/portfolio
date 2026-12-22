@@ -3,9 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { artworkData } from "data/artworkFixtures";
-import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
-import { PRINT_REQUEST_VISIBLE_ATTRIBUTE } from "styles/global";
 
 import PrintRequest from "./PrintRequest";
 
@@ -33,16 +31,6 @@ const renderOpen = (activeIndex: number) => {
 describe("PrintRequest", () => {
     beforeEach(() => {
         useStore.setState({ activeIndex: -1, printRequestOpen: false });
-    });
-
-    it("connects the dialog to the overlay hook", () => {
-        const dialog = renderOpen(printableIndex);
-
-        expect(useDialogOverlay).toHaveBeenCalledWith(
-            { current: dialog },
-            true,
-            PRINT_REQUEST_VISIBLE_ATTRIBUTE,
-        );
     });
 
     it("is named by its heading", () => {

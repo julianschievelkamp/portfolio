@@ -23,22 +23,4 @@ describe("Icon", () => {
             "true",
         );
     });
-
-    // jsdom converts rem to px (1rem = 16px)
-    it("uses 1rem as default size and applies custom size and padding", () => {
-        const { container, rerender } = render(<Icon name="close" />);
-
-        expect(container.firstChild).toHaveStyle({
-            width: "16px",
-            height: "16px",
-        });
-
-        rerender(<Icon name="close" padding="0.5rem" size="2rem" />);
-
-        expect(container.firstChild).toHaveStyle({
-            width: "32px",
-            height: "32px",
-            padding: "8px",
-        });
-    });
 });

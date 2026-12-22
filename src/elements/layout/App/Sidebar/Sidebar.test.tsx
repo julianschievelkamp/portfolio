@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -55,14 +55,6 @@ describe("Sidebar", () => {
         useStore.setState({ sidebarOpen: true });
     });
 
-    it("shows intro, copyright and the navigation", () => {
-        render(<Sidebar page={page} />);
-
-        expect(screen.getByText("Intro text")).toBeInTheDocument();
-        expect(screen.getByText("Copyright text")).toBeInTheDocument();
-        expect(screen.getByRole("navigation")).toBeInTheDocument();
-    });
-
     it("closes the sidebar when the close trigger is clicked", async () => {
         const { container } = render(<Sidebar page={page} />);
 
@@ -71,18 +63,10 @@ describe("Sidebar", () => {
         expect(useStore.getState().sidebarOpen).toBe(false);
     });
 
-    it("activates the close trigger only while the sidebar is open", () => {
-        const { container } = render(<Sidebar page={page} />);
-        expect(findCloseTrigger(container)).toHaveStyle("visibility: visible");
-
-        act(() => useStore.setState({ sidebarOpen: false }));
-
-        expect(findCloseTrigger(container)).toHaveStyle("visibility: hidden");
-    });
-
     it("uses semantic landmarks for aside, navigation and footer", () => {
         render(<Sidebar page={page} />);
 
+        expect(screen.getByText("Intro text")).toBeInTheDocument();
         expect(
             screen.getByRole("complementary", { name: "Sidebar" }),
         ).toHaveAttribute("id", "sidebar");

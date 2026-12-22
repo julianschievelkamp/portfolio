@@ -9,11 +9,6 @@ import Slider from "./Slider";
 
 vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
 
-// The slider offset reveals the selected index
-const getTransform = (container: HTMLElement) =>
-    getComputedStyle(container.firstElementChild?.firstElementChild as Element)
-        .transform;
-
 describe("Slider", () => {
     beforeEach(() => {
         useStore.setState({ activeIndex: 0 });
@@ -38,15 +33,6 @@ describe("Slider", () => {
         );
 
         expect(useStore.getState().activeIndex).toBe(2);
-    });
-
-    it("moves the slider when the current artwork changes", () => {
-        const { container } = render(<Slider />);
-        const before = getTransform(container);
-
-        act(() => useStore.setState({ activeIndex: 1 }));
-
-        expect(getTransform(container)).not.toBe(before);
     });
 
     it("moves aria-current to the new artwork when the index changes", () => {

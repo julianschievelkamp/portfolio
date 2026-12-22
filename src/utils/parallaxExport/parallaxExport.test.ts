@@ -4,7 +4,13 @@ import type { ArtworkData } from "data/artworkData";
 import { loadImage, loadLayers } from "utils/parallaxLayers/parallaxLayers";
 import { createParallaxRenderer } from "utils/parallaxRenderer/parallaxRenderer";
 
-import { FRAME_COUNT, recordVideo, renderStill } from "./parallaxExport";
+import {
+    FRAME_COUNT,
+    STILL_QUALITY,
+    VIDEO_BITRATE,
+    recordVideo,
+    renderStill,
+} from "./parallaxExport";
 
 vi.mock("utils/parallaxRenderer/parallaxRenderer", () => ({
     createParallaxRenderer: vi.fn(),
@@ -105,7 +111,7 @@ describe("parallaxExport", () => {
     });
 
     describe("renderStill", () => {
-        it("draws the artwork between white margins as JPEG", async () => {
+        it("draws the artwork between black margins as JPEG", async () => {
             const blob = await renderStill(artwork);
 
             expect(loadImage).toHaveBeenCalledWith("/image.jpg");
@@ -121,7 +127,7 @@ describe("parallaxExport", () => {
             expect(HTMLCanvasElement.prototype.toBlob).toHaveBeenCalledWith(
                 expect.any(Function),
                 "image/jpeg",
-                0.95,
+                STILL_QUALITY,
             );
             expect(blob).toBeInstanceOf(Blob);
         });
@@ -148,7 +154,7 @@ describe("parallaxExport", () => {
             expect(onProgress).toHaveBeenLastCalledWith(1);
             expect(FakeMediaRecorder.last?.options).toEqual({
                 mimeType: "video/mp4;codecs=avc1.640028",
-                videoBitsPerSecond: 20_000_000,
+                videoBitsPerSecond: VIDEO_BITRATE,
             });
             expect(blob.type).toBe("video/mp4");
             expect(blob.size).toBeGreaterThan(0);

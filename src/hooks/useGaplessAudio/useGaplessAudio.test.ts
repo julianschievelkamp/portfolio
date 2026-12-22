@@ -1,7 +1,10 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { useGaplessAudio as UseGaplessAudio } from "./useGaplessAudio";
+import {
+    FADE_SECONDS,
+    type useGaplessAudio as UseGaplessAudio,
+} from "./useGaplessAudio";
 
 // The shared AudioContext lives at module level, so every test loads a fresh module
 let useGaplessAudio: typeof UseGaplessAudio;
@@ -156,13 +159,13 @@ describe("useGaplessAudio", () => {
         await act(() => result.current.start(() => 0));
 
         expect(gainSet).toHaveBeenCalledWith(0, 0);
-        expect(gainRamp).toHaveBeenCalledWith(1, 0.3);
+        expect(gainRamp).toHaveBeenCalledWith(1, FADE_SECONDS.long);
 
         sourceStop.mockClear();
         act(() => result.current.stop());
 
-        expect(gainRamp).toHaveBeenLastCalledWith(0, 0.3);
-        expect(sourceStop).toHaveBeenCalledWith(0.3);
+        expect(gainRamp).toHaveBeenLastCalledWith(0, FADE_SECONDS.long);
+        expect(sourceStop).toHaveBeenCalledWith(FADE_SECONDS.long);
         expect(result.current.isPlaying()).toBe(false);
     });
 
@@ -174,29 +177,32 @@ describe("useGaplessAudio", () => {
 
         await act(() => result.current.start(() => 0));
 
-        expect(gainRamp).toHaveBeenCalledWith(1, 0.3);
+        expect(gainRamp).toHaveBeenCalledWith(1, FADE_SECONDS.long);
     });
 
     it("fades in and out quickly with a short fade", async () => {
         const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
         await act(() => result.current.start(() => 0, "short"));
 
-        expect(gainRamp).toHaveBeenCalledWith(1, 0.02);
+        expect(gainRamp).toHaveBeenCalledWith(1, FADE_SECONDS.short);
 
         sourceStop.mockClear();
         act(() => result.current.stop("short"));
 
-        expect(gainRamp).toHaveBeenLastCalledWith(0, 0.02);
-        expect(sourceStop).toHaveBeenCalledWith(0.02);
+        expect(gainRamp).toHaveBeenLastCalledWith(0, FADE_SECONDS.short);
+        expect(sourceStop).toHaveBeenCalledWith(FADE_SECONDS.short);
     });
 
     it("does not fade in past the end of the file", async () => {
         const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
 
-        // Only 0.25 s remain until the end of the file
-        await act(() => result.current.start(() => BUFFER_DURATION - 0.25));
+        // Only half the fade-in duration remains until the end of the file
+        const remaining = FADE_SECONDS.long / 2;
+        await act(() =>
+            result.current.start(() => BUFFER_DURATION - remaining),
+        );
 
-        expect(gainRamp).toHaveBeenCalledWith(1, 0.25);
+        expect(gainRamp).toHaveBeenCalledWith(1, expect.closeTo(remaining));
     });
 
     it("keeps scheduling passes while playing", async () => {

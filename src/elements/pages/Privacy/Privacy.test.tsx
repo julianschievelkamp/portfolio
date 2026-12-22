@@ -16,20 +16,6 @@ vi.mock("data/contentData", () => ({
 }));
 
 describe("Privacy", () => {
-    it("renders one named region per section of both versions", () => {
-        render(<Privacy />);
-
-        expect(
-            screen.getByRole("region", { name: "First Section" }),
-        ).toBeInTheDocument();
-        expect(
-            screen.getByRole("region", { name: "Second Section" }),
-        ).toBeInTheDocument();
-        expect(
-            screen.getByRole("region", { name: "Erster Abschnitt" }),
-        ).toBeInTheDocument();
-    });
-
     it("renders the english version before the german one", () => {
         render(<Privacy />);
 

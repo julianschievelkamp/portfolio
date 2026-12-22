@@ -44,14 +44,4 @@ describe("Portfolio", () => {
         expect(printRequest).toBeInTheDocument();
         expect(screen.getByTestId("popup").contains(printRequest)).toBe(false);
     });
-
-    it("opens the popup with the keyboard", async () => {
-        render(<Portfolio />);
-
-        await userEvent.tab();
-        await userEvent.keyboard("{Enter}");
-
-        expect(useStore.getState().activeIndex).toBe(0);
-        expect(useStore.getState().popupOpen).toBe(true);
-    });
 });

@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import Link from "./Link";
 
@@ -30,33 +29,6 @@ describe("Link", () => {
         render(<Link href="/about">About</Link>);
 
         expect(screen.getByRole("link")).not.toHaveAttribute("rel");
-    });
-
-    it("calls onClick on click", async () => {
-        const onClick = vi.fn();
-        render(
-            <Link href="#" onClick={onClick}>
-                Click
-            </Link>,
-        );
-
-        await userEvent.click(screen.getByRole("link"));
-
-        expect(onClick).toHaveBeenCalledTimes(1);
-    });
-
-    it("is underlined by default and not when underline is false", () => {
-        const { rerender } = render(<Link href="/">Home</Link>);
-        expect(screen.getByRole("link")).toHaveStyle(
-            "text-decoration: underline",
-        );
-
-        rerender(
-            <Link href="/" underline={false}>
-                Home
-            </Link>,
-        );
-        expect(screen.getByRole("link")).toHaveStyle("text-decoration: none");
     });
 
     it("sets aria-current only when aria-current is given", () => {

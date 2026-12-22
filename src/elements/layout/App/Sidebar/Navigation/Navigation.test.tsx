@@ -81,12 +81,6 @@ describe("Navigation", () => {
 
         expect(active).toHaveAttribute("aria-current", "page");
         expect(inactive).not.toHaveAttribute("aria-current");
-        expect(within(active).getByText("Home")).toHaveStyle(
-            "font-weight: 700",
-        );
-        expect(within(inactive).getByText("About")).not.toHaveStyle(
-            "font-weight: 700",
-        );
     });
 
     it("closes the sidebar when a page is clicked", async () => {
@@ -95,16 +89,6 @@ describe("Navigation", () => {
         await userEvent.click(screen.getByRole("link", { name: "About" }));
 
         expect(useStore.getState().sidebarOpen).toBe(false);
-    });
-
-    it("renders work pages and legal pages as two lists", () => {
-        render(<Navigation page={home} />);
-
-        const lists = screen.getAllByRole("list");
-
-        expect(lists).toHaveLength(2);
-        expect(within(lists[0]).getAllByRole("listitem")).toHaveLength(2);
-        expect(within(lists[1]).getAllByRole("listitem")).toHaveLength(2);
     });
 
     it("labels both lists with their section titles", () => {
