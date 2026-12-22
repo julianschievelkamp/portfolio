@@ -40,7 +40,7 @@ const RequestForm = ({ artwork, print }: RequestFormProps) => {
 
     return (
         <StyledRequestForm aria-busy={isSending} onSubmit={submit}>
-            <Header showIntro={status !== "success"} />
+            <Header artwork={artwork} showIntro={status !== "success"} />
 
             {status === "success" ? (
                 <SuccessText />
