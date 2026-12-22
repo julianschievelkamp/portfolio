@@ -8,7 +8,7 @@ interface HeaderProps {
 
 const Header = ({ showIntro }: HeaderProps) => (
     <header>
-        <Headline margin="0 2rem 1rem 0" type="h2">
+        <Headline margin="0 0 1rem 0" type="h2">
             Request a print
         </Headline>
 

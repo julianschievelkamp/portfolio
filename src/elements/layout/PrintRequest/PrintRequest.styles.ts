@@ -97,7 +97,7 @@ export const CloseButton = styled(Button)`
     right: -0.25rem;
 
     @media ${queries.md} {
-        top: 1.25rem;
-        right: 1.25rem;
+        top: 0.25rem;
+        right: 0.25rem;
     }
 `;

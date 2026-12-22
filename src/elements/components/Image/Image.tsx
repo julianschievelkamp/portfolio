@@ -5,7 +5,6 @@ import { Fader, StyledImage } from "./Image.styles";
 interface ImageProps {
     alt: string;
     aspectRatio?: string;
-    className?: string;
     decoding?: "sync" | "async" | "auto";
     fadeInOnLoad?: boolean;
     fetchPriority?: "high" | "low" | "auto";
@@ -23,7 +22,6 @@ interface ImageProps {
 const Image = ({
     alt,
     aspectRatio,
-    className,
     decoding = "sync",
     fadeInOnLoad,
     fetchPriority,
@@ -45,7 +43,6 @@ const Image = ({
                 ref={imageRef}
                 alt={alt}
                 $aspectRatio={aspectRatio}
-                className={className}
                 decoding={decoding}
                 fetchPriority={fetchPriority}
                 $height={height}

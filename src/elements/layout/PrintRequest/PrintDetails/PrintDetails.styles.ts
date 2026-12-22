@@ -1,6 +1,5 @@
 import { styled } from "styled-components";
 
-import Image from "elements/components/Image/Image";
 import { colors, queries } from "styles/variables";
 
 export const StyledPrintDetails = styled.aside`
@@ -15,7 +14,10 @@ export const StyledPrintDetails = styled.aside`
     }
 `;
 
-export const Thumbnail = styled(Image)`
-    border: 6px solid black;
-    background-color: black;
+export const Thumbnail = styled.div`
+    position: relative;
+
+    img {
+        border: 6px solid black;
+    }
 `;
