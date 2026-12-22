@@ -14,8 +14,11 @@ export const StyledPrintDetails = styled.aside`
     }
 `;
 
-export const Thumbnail = styled.div`
-    position: relative;
+export const Figure = styled.figure`
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
 
     img {
         border: 6px solid black;

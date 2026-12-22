@@ -31,6 +31,17 @@ describe("PrintDetails", () => {
         ).toHaveAttribute("loading", "lazy");
     });
 
+    it("captions the artwork with its title and year", () => {
+        render(<PrintDetails artwork={artwork} />);
+
+        // Hidden elements get no computed name, so the caption is checked directly
+        expect(screen.getByRole("figure", { hidden })).toContainElement(
+            screen
+                .getByText(`${artwork.title}, ${artwork.year}`)
+                .closest("figcaption"),
+        );
+    });
+
     it("names title, year and type", () => {
         render(<PrintDetails artwork={artwork} />);
 

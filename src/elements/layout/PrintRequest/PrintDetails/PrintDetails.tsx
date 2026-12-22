@@ -6,7 +6,7 @@ import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
 import { colors, thumbnailSize } from "styles/variables";
 
-import { StyledPrintDetails, Thumbnail } from "./PrintDetails.styles";
+import { Figure, StyledPrintDetails } from "./PrintDetails.styles";
 import Image from "elements/components/Image/Image";
 
 interface PrintDetailsProps {
@@ -16,7 +16,7 @@ interface PrintDetailsProps {
 // Hidden on small screens, where the form names the artwork instead
 const PrintDetails = ({ artwork }: PrintDetailsProps) => (
     <StyledPrintDetails aria-label="Print details">
-        <Thumbnail>
+        <Figure>
             <Image
                 alt={artwork.alt}
                 aspectRatio={artwork.aspectRatio}
@@ -26,16 +26,15 @@ const PrintDetails = ({ artwork }: PrintDetailsProps) => (
                 srcSet={artwork.image.srcSet}
                 width="10rem"
             />
-        </Thumbnail>
-
-        <div>
-            <Text fontFamily="playfair">
-                {artwork.title}, {artwork.year}
-            </Text>
-            <Text color={colors.secondary} fontSize="0.875rem">
-                {artworkTypes[artwork.type]}
-            </Text>
-        </div>
+            <figcaption>
+                <Text fontFamily="playfair">
+                    {artwork.title}, {artwork.year}
+                </Text>
+                <Text color={colors.secondary} fontSize="0.875rem">
+                    {artworkTypes[artwork.type]}
+                </Text>
+            </figcaption>
+        </Figure>
 
         <List
             fontSize="0.875rem"

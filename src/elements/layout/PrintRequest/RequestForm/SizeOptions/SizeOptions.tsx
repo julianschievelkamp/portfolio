@@ -1,19 +1,17 @@
 import type { PrintSize } from "data/artworkData";
 import { formatPrice, formatSize } from "utils/printPrice/printPrice";
+import { colors } from "styles/variables";
 
 import {
     Legend,
     Option,
-    OptionEdition,
     OptionGrid,
-    OptionPrice,
-    OptionSize,
+    OptionInfo,
     RadioInput,
     StyledSizeOptions,
 } from "./SizeOptions.styles";
 
 interface SizeOptionsProps {
-    // Field name of the radio group in the submitted form
     name: string;
     selectedIndex: number | null;
     sizes: PrintSize[];
@@ -44,9 +42,14 @@ const SizeOptions = ({
                             value={label}
                             onChange={() => onSelect(index)}
                         />
-                        <OptionSize>{label}</OptionSize>
-                        <OptionPrice>{formatPrice(size.price)}</OptionPrice>
-                        <OptionEdition>edition of {size.edition}</OptionEdition>
+                        <OptionInfo $fontWeight="bold">{label}</OptionInfo>
+                        <OptionInfo>{formatPrice(size.price)}</OptionInfo>
+                        <OptionInfo
+                            $fontSize="0.75rem"
+                            $color={colors.secondary}
+                        >
+                            edition of {size.edition}
+                        </OptionInfo>
                     </Option>
                 );
             })}

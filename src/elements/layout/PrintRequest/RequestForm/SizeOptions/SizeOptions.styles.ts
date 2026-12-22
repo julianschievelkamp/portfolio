@@ -14,8 +14,8 @@ export const Legend = styled.legend`
     line-height: 1.5;
     font-size: 0.875rem;
 
-    padding: 0;
     margin-bottom: 0.25rem;
+    padding: 0;
 `;
 
 export const OptionGrid = styled.div`
@@ -25,10 +25,10 @@ export const OptionGrid = styled.div`
     gap: 0.5rem;
 `;
 
-// The selected border is drawn inside, so the card does not change its size
 export const Option = styled.label<{ $isSelected: boolean }>`
     font-family: "Poppins", sans-serif;
     line-height: 1.5;
+    font-size: 0.875rem;
 
     display: flex;
     flex-direction: column;
@@ -53,20 +53,17 @@ export const Option = styled.label<{ $isSelected: boolean }>`
 // validation bubble points to the middle beneath the cards
 export const RadioInput = styled.input`
     ${visuallyHidden}
+
     top: 100%;
     left: 50%;
 `;
 
-export const OptionSize = styled.span`
-    font-size: 0.875rem;
-    font-weight: bold;
-`;
-
-export const OptionPrice = styled.span`
-    font-size: 0.875rem;
-`;
-
-export const OptionEdition = styled.span`
-    font-size: 0.75rem;
-    color: ${colors.secondary};
+export const OptionInfo = styled.span<{
+    $fontSize?: string;
+    $fontWeight?: string;
+    $color?: string;
+}>`
+    font-size: ${({ $fontSize = "inherit" }) => $fontSize};
+    font-weight: ${({ $fontWeight = "inherit" }) => $fontWeight};
+    color: ${({ $color = "inherit" }) => $color};
 `;
