@@ -332,98 +332,208 @@ export const contentData = {
             ],
         },
     ],
-    // Update when a service is added, removed or changes its terms
-    privacy: [
-        {
-            headline: "1. Verantwortlicher",
-            paragraphs: [
-                "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:",
-                ...contactDetails,
-            ],
-        },
-        {
-            headline: "2. Überblick",
-            paragraphs: [
-                "Diese Website ist ein Portfolio. Sie setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste und bindet keine Inhalte fremder Anbieter ein. Schriften, Bilder und Videos werden vom Server dieser Website geladen.",
-                "Personenbezogene Daten werden nur verarbeitet, wenn Sie die Website aufrufen (Abschnitt 3), einen Druck anfragen (Abschnitt 4) oder mir eine E-Mail schreiben (Abschnitt 5).",
-            ],
-        },
-        {
-            headline: "3. Hosting",
-            paragraphs: [
-                "Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.",
-                "Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, um die Seiten auszuliefern und den Dienst vor Missbrauch zu schützen. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite, die zuvor besuchte Seite sowie Angaben zu Browser und Betriebssystem.",
-                "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.",
-                <>
-                    Dabei können Daten in die USA übermittelt werden. GitHub ist
-                    nach dem EU-U.S. Data Privacy Framework zertifiziert, für
-                    das ein Angemessenheitsbeschluss der EU-Kommission besteht
-                    (Art. 45 DSGVO). Weitere Informationen finden Sie in der{" "}
-                    <Link
-                        href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
-                        target="_blank"
-                    >
-                        Datenschutzerklärung von GitHub
-                    </Link>
-                    .
-                </>,
-            ],
-        },
-        {
-            headline: "4. Anfragen zu Drucken",
-            paragraphs: [
-                "Wenn Sie über das Formular einen Druck anfragen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, das Werk, die gewählte Größe und, falls angegeben, Ihre Nachricht. Ich nutze diese Daten ausschließlich, um Ihre Anfrage zu beantworten und einen möglichen Kauf abzuwickeln.",
-                "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Anfrage der Anbahnung eines Vertrags dient. Name und E-Mail-Adresse sind erforderlich, damit ich Ihnen antworten kann.",
-                "Für das Formular nutze ich den Dienst Forminit der UXPLUS LTD, 86–90 Paul Street, London EC2A 4NE, Vereinigtes Königreich. Forminit speichert Ihre Anfrage in meinem Auftrag auf Servern von Amazon Web Services in Irland und benachrichtigt mich per E-Mail. Mit Forminit besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.",
-                "Zusätzlich erfasst Forminit zu jeder Anfrage technische Daten: den Zeitpunkt, Ihre IP-Adresse und die daraus abgeleitete ungefähre Herkunft, Gerätetyp, Betriebssystem, Browser und die Seite, von der das Formular gesendet wurde. Diese Daten dienen auch dazu, Spam zu erkennen. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt im Schutz vor missbräuchlichen Anfragen.",
-                <>
-                    Für das Vereinigte Königreich besteht ein
-                    Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).
-                    Weitere Informationen finden Sie in der{" "}
-                    <Link
-                        href="https://forminit.com/privacy-policy/"
-                        target="_blank"
-                    >
-                        Datenschutzerklärung von Forminit
-                    </Link>
-                    .
-                </>,
-                "Ich lösche Ihre Anfrage, sobald sie abschließend bearbeitet ist, spätestens jedoch sechs Monate nach der letzten Nachricht. Kommt ein Kauf zustande, bewahre ich die dafür nötigen Angaben so lange auf, wie gesetzliche Aufbewahrungspflichten es verlangen, in der Regel sechs bis zehn Jahre.",
-            ],
-        },
-        {
-            headline: "5. Kontakt per E-Mail",
-            paragraphs: [
-                "Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre E-Mail-Adresse, Ihren Namen, falls angegeben, und den Inhalt Ihrer Nachricht, um Ihr Anliegen zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen möglichen Vertrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Anfragen beantworten zu können.",
-                "Ich lösche Ihre Nachricht, sobald Ihr Anliegen erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.",
-            ],
-        },
-        {
-            headline: "6. Bewegungssensor",
-            paragraphs: [
-                "Auf Smartphones und Tablets kann die Website den Bewegungssensor Ihres Geräts nutzen, um Bilder beim Neigen leicht zu bewegen. Manche Geräte fragen Sie vorher um Erlaubnis. Die Sensordaten werden ausschließlich auf Ihrem Gerät verarbeitet und weder gespeichert noch übertragen.",
-            ],
-        },
-        {
-            headline: "7. Ihre Rechte",
-            paragraphs: [
-                "Sie haben das Recht auf Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), auf Löschung (Art. 17 DSGVO), auf Einschränkung der Verarbeitung (Art. 18 DSGVO) und auf Datenübertragbarkeit (Art. 20 DSGVO).",
-                "Soweit eine Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO beruht, können Sie ihr aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).",
-                "Wenden Sie sich dazu einfach per E-Mail an mich. Die Adresse finden Sie in Abschnitt 1.",
-                <>
-                    Außerdem können Sie sich bei einer
-                    Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für
-                    mich zuständig ist die Landesbeauftragte für Datenschutz und
-                    Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße
-                    2–4, 40213 Düsseldorf.
-                </>,
-            ],
-        },
-        {
-            headline: "8. Stand",
-            paragraphs: ["Dezember 2026"],
-        },
-    ],
+    // Update both versions when a service is added, removed or changes its terms
+    privacy: {
+        en: [
+            {
+                headline: "Privacy Policy",
+                paragraphs: [
+                    "This is an English translation of the German privacy policy further down this page. In case of any discrepancy, the German version prevails.",
+                ],
+            },
+            {
+                headline: "1. Controller",
+                paragraphs: [
+                    "The controller responsible for the processing of personal data on this website is:",
+                    ...contactDetails,
+                ],
+            },
+            {
+                headline: "2. Overview",
+                paragraphs: [
+                    "This website is a portfolio. It sets no cookies, uses no analytics or tracking services and embeds no content from third-party providers. Fonts, images and videos are loaded from this website's server.",
+                    "Personal data is only processed when you visit the website (section 3), request a print (section 4) or send me an email (section 5).",
+                ],
+            },
+            {
+                headline: "3. Hosting",
+                paragraphs: [
+                    "This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.",
+                    "When you visit the website, GitHub processes technically necessary data in order to deliver the pages and to protect the service against abuse. This includes your IP address, the date and time of access, the requested page, the previously visited page and information about your browser and operating system.",
+                    "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest lies in providing the website securely and reliably.",
+                    <>
+                        In the process, data may be transferred to the USA.
+                        GitHub is certified under the EU-U.S. Data Privacy
+                        Framework, for which an adequacy decision of the
+                        European Commission exists (Art. 45 GDPR). For more
+                        information, see the{" "}
+                        <Link
+                            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                            target="_blank"
+                        >
+                            privacy statement of GitHub
+                        </Link>
+                        .
+                    </>,
+                ],
+            },
+            {
+                headline: "4. Print requests",
+                paragraphs: [
+                    "When you request a print via the form, I process your name, your email address, the artwork, the selected size and, if provided, your message. I use this data solely to answer your request and to handle a possible purchase.",
+                    "The legal basis is Art. 6(1)(b) GDPR, as the request serves to prepare a contract. Your name and email address are required so that I can reply to you.",
+                    "For the form I use the service Forminit by UXPLUS LTD, 86–90 Paul Street, London EC2A 4NE, United Kingdom. On my behalf, Forminit stores your request on servers of Amazon Web Services in Ireland and notifies me by email. A data processing agreement pursuant to Art. 28 GDPR is in place with Forminit.",
+                    "In addition, Forminit records technical data with every request: the time, your IP address and the approximate location derived from it, device type, operating system, browser and the page from which the form was sent. This data also serves to detect spam. The legal basis for this is Art. 6(1)(f) GDPR. My legitimate interest lies in protection against abusive requests.",
+                    <>
+                        An adequacy decision of the European Commission exists
+                        for the United Kingdom (Art. 45 GDPR). For more
+                        information, see the{" "}
+                        <Link
+                            href="https://forminit.com/privacy-policy/"
+                            target="_blank"
+                        >
+                            privacy policy of Forminit
+                        </Link>
+                        .
+                    </>,
+                    "I delete your request as soon as it has been fully dealt with, but no later than six months after the last message. If a purchase is made, I keep the necessary details for as long as statutory retention obligations require, usually six to ten years.",
+                ],
+            },
+            {
+                headline: "5. Contact by email",
+                paragraphs: [
+                    "When you send me an email, I process your email address, your name if provided, and the content of your message in order to respond to your enquiry. The legal basis is Art. 6(1)(b) GDPR if it concerns a possible contract, otherwise Art. 6(1)(f) GDPR. My legitimate interest lies in being able to answer enquiries.",
+                    "I delete your message as soon as your enquiry has been dealt with and no statutory retention obligations apply.",
+                ],
+            },
+            {
+                headline: "6. Motion sensor",
+                paragraphs: [
+                    "On smartphones and tablets, the website may use the motion sensor of your device to move images slightly as you tilt it. Some devices ask for your permission first. The sensor data is processed exclusively on your device and is neither stored nor transmitted.",
+                ],
+            },
+            {
+                headline: "7. Your rights",
+                paragraphs: [
+                    "You have the right of access to your stored data (Art. 15 GDPR), to rectification (Art. 16 GDPR), to erasure (Art. 17 GDPR), to restriction of processing (Art. 18 GDPR) and to data portability (Art. 20 GDPR).",
+                    "Where processing is based on Art. 6(1)(f) GDPR, you may object to it at any time on grounds relating to your particular situation (Art. 21 GDPR).",
+                    "To exercise these rights, simply contact me by email. You will find the address in section 1.",
+                    <>
+                        You also have the right to lodge a complaint with a data
+                        protection supervisory authority (Art. 77 GDPR). The
+                        authority responsible for me is the State Commissioner
+                        for Data Protection and Freedom of Information of North
+                        Rhine-Westphalia (Landesbeauftragte für Datenschutz und
+                        Informationsfreiheit Nordrhein-Westfalen),
+                        Kavalleriestraße 2–4, 40213 Düsseldorf, Germany.
+                    </>,
+                ],
+            },
+            {
+                headline: "8. Last updated",
+                paragraphs: ["December 2026"],
+            },
+        ],
+        de: [
+            {
+                headline: "Datenschutzerklärung",
+                paragraphs: [
+                    "Deutsche Fassung. Bei Abweichungen zur englischen Übersetzung ist diese Fassung maßgeblich.",
+                ],
+            },
+            {
+                headline: "1. Verantwortlicher",
+                paragraphs: [
+                    "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:",
+                    ...contactDetails,
+                ],
+            },
+            {
+                headline: "2. Überblick",
+                paragraphs: [
+                    "Diese Website ist ein Portfolio. Sie setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste und bindet keine Inhalte fremder Anbieter ein. Schriften, Bilder und Videos werden vom Server dieser Website geladen.",
+                    "Personenbezogene Daten werden nur verarbeitet, wenn Sie die Website aufrufen (Abschnitt 3), einen Druck anfragen (Abschnitt 4) oder mir eine E-Mail schreiben (Abschnitt 5).",
+                ],
+            },
+            {
+                headline: "3. Hosting",
+                paragraphs: [
+                    "Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.",
+                    "Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, um die Seiten auszuliefern und den Dienst vor Missbrauch zu schützen. Dazu gehören Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite, die zuvor besuchte Seite sowie Angaben zu Browser und Betriebssystem.",
+                    "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.",
+                    <>
+                        Dabei können Daten in die USA übermittelt werden. GitHub
+                        ist nach dem EU-U.S. Data Privacy Framework
+                        zertifiziert, für das ein Angemessenheitsbeschluss der
+                        EU-Kommission besteht (Art. 45 DSGVO). Weitere
+                        Informationen finden Sie in der{" "}
+                        <Link
+                            href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+                            target="_blank"
+                        >
+                            Datenschutzerklärung von GitHub
+                        </Link>
+                        .
+                    </>,
+                ],
+            },
+            {
+                headline: "4. Anfragen zu Drucken",
+                paragraphs: [
+                    "Wenn Sie über das Formular einen Druck anfragen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse, das Werk, die gewählte Größe und, falls angegeben, Ihre Nachricht. Ich nutze diese Daten ausschließlich, um Ihre Anfrage zu beantworten und einen möglichen Kauf abzuwickeln.",
+                    "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Anfrage der Anbahnung eines Vertrags dient. Name und E-Mail-Adresse sind erforderlich, damit ich Ihnen antworten kann.",
+                    "Für das Formular nutze ich den Dienst Forminit der UXPLUS LTD, 86–90 Paul Street, London EC2A 4NE, Vereinigtes Königreich. Forminit speichert Ihre Anfrage in meinem Auftrag auf Servern von Amazon Web Services in Irland und benachrichtigt mich per E-Mail. Mit Forminit besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.",
+                    "Zusätzlich erfasst Forminit zu jeder Anfrage technische Daten: den Zeitpunkt, Ihre IP-Adresse und die daraus abgeleitete ungefähre Herkunft, Gerätetyp, Betriebssystem, Browser und die Seite, von der das Formular gesendet wurde. Diese Daten dienen auch dazu, Spam zu erkennen. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt im Schutz vor missbräuchlichen Anfragen.",
+                    <>
+                        Für das Vereinigte Königreich besteht ein
+                        Angemessenheitsbeschluss der EU-Kommission (Art. 45
+                        DSGVO). Weitere Informationen finden Sie in der{" "}
+                        <Link
+                            href="https://forminit.com/privacy-policy/"
+                            target="_blank"
+                        >
+                            Datenschutzerklärung von Forminit
+                        </Link>
+                        .
+                    </>,
+                    "Ich lösche Ihre Anfrage, sobald sie abschließend bearbeitet ist, spätestens jedoch sechs Monate nach der letzten Nachricht. Kommt ein Kauf zustande, bewahre ich die dafür nötigen Angaben so lange auf, wie gesetzliche Aufbewahrungspflichten es verlangen, in der Regel sechs bis zehn Jahre.",
+                ],
+            },
+            {
+                headline: "5. Kontakt per E-Mail",
+                paragraphs: [
+                    "Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre E-Mail-Adresse, Ihren Namen, falls angegeben, und den Inhalt Ihrer Nachricht, um Ihr Anliegen zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen möglichen Vertrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Anfragen beantworten zu können.",
+                    "Ich lösche Ihre Nachricht, sobald Ihr Anliegen erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.",
+                ],
+            },
+            {
+                headline: "6. Bewegungssensor",
+                paragraphs: [
+                    "Auf Smartphones und Tablets kann die Website den Bewegungssensor Ihres Geräts nutzen, um Bilder beim Neigen leicht zu bewegen. Manche Geräte fragen Sie vorher um Erlaubnis. Die Sensordaten werden ausschließlich auf Ihrem Gerät verarbeitet und weder gespeichert noch übertragen.",
+                ],
+            },
+            {
+                headline: "7. Ihre Rechte",
+                paragraphs: [
+                    "Sie haben das Recht auf Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), auf Löschung (Art. 17 DSGVO), auf Einschränkung der Verarbeitung (Art. 18 DSGVO) und auf Datenübertragbarkeit (Art. 20 DSGVO).",
+                    "Soweit eine Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO beruht, können Sie ihr aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).",
+                    "Wenden Sie sich dazu einfach per E-Mail an mich. Die Adresse finden Sie in Abschnitt 1.",
+                    <>
+                        Außerdem können Sie sich bei einer
+                        Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
+                        Für mich zuständig ist die Landesbeauftragte für
+                        Datenschutz und Informationsfreiheit
+                        Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213
+                        Düsseldorf.
+                    </>,
+                ],
+            },
+            {
+                headline: "8. Stand",
+                paragraphs: ["Dezember 2026"],
+            },
+        ],
+    },
     impressum: [
         {
             headline: "Angaben gemäß § 5 DDG",

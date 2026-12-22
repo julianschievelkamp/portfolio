@@ -1,7 +1,12 @@
 import { contentData } from "data/contentData";
 import TextPage from "elements/layout/TextPage/TextPage";
 
-// The privacy policy is German like the legal notice, so the language is declared
-const Privacy = () => <TextPage lang="de" sections={contentData.privacy} />;
+// English translation first, followed by the binding German version with its language declared
+const Privacy = () => (
+    <>
+        <TextPage sections={contentData.privacy.en} />
+        <TextPage lang="de" sections={contentData.privacy.de} />
+    </>
+);
 
 export default Privacy;
