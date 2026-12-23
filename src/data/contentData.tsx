@@ -93,7 +93,7 @@ export const contentData = {
                         fine art prints
                     </Link>{" "}
                     are available in various formats and sizes. For
-                    collaborations, commissions or just to say hello, reach out
+                    collaborations, exhibitions or just to say hello, reach out
                     via{" "}
                     <Link href={`mailto:${contactEmail}`} target="_blank">
                         email
