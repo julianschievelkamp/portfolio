@@ -203,7 +203,7 @@ export const artworkData: ArtworkData[] = [
             srcSet: `${DadaYagaThumbnail} 600w, ${DadaYaga} 1200w`,
         },
         parallax: {
-            focus: 1,
+            focus: 0.65,
             strength: 0.015,
             kind: "single",
             depthMap: DadaYagaDepth,
