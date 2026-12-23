@@ -21,7 +21,9 @@ describe("Privacy", () => {
 
         const regions = screen.getAllByRole("region");
         expect(regions[0]).toHaveAccessibleName("First Section");
-        expect(regions.at(-1)).toHaveAccessibleName("Erster Abschnitt");
+        expect(regions[regions.length - 1]).toHaveAccessibleName(
+            "Erster Abschnitt",
+        );
     });
 
     it("marks only the german version as german", () => {
