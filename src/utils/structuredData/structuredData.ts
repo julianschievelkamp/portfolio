@@ -5,9 +5,10 @@ import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
 
-// External profiles of the person (Instagram, PhotoVogue)
+// External profiles of the person
 const sameAs = [
     "https://www.instagram.com/julianschievelkamp/",
+    "https://www.facebook.com/julian.schievelkamp",
     "https://www.vogue.com/photovogue/photographers/71498",
 ];
 
