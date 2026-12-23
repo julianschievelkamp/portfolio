@@ -30,7 +30,6 @@ export default createGlobalStyle`
     html {
         text-size-adjust: 100%;
         -webkit-text-size-adjust: 100%;
-        scrollbar-gutter: stable;
         overflow-y: auto;
 
         &[${PAGE_LOCKED_ATTRIBUTE}] {
