@@ -68,33 +68,35 @@ export const contentData = {
                     Julian Schievelkamp (b. 1994) makes images of things that
                     don't quite exist. Based in Cologne, he moves freely between
                     analog film and the computer, and his favourite part is
-                    where the two run into each other.
+                    where the two run into each other. That's where a photograph
+                    picks up something no camera could have seen, and something
+                    built on a screen starts to feel as if it had really been
+                    there.
                 </>,
                 <>
-                    His work keeps returning to something that's hard to
-                    photograph: what it feels like when the senses blur. A sound
-                    has a colour, a memory has a texture, and everything you
-                    perceive folds into one single picture. Synaesthetic and
-                    psychedelic experiences have shaped the way he sees, and his
-                    images try to hold on to those moments just long enough to
-                    look at them.
+                    His work keeps returning to moments that are hard to
+                    photograph: when the senses blur into one another, when a
+                    sound has a colour, a memory has a texture, and everything
+                    you perceive folds into a single picture. Many of his images
+                    begin with synaesthetic and psychedelic experiences, and try
+                    to hold on to those moments just long enough to look at
+                    them.
                 </>,
                 <>
-                    Along the way the work has found an audience. It won the
-                    Prix de la Photographie Paris in 2017 and earned him the
+                    Along the way the work has found an audience. It won Gold at
+                    the Prix de la Photographie Paris in 2017 and earned him the
                     title <i>Fine Art Photographer of the Year</i> at the 5th
                     Fine Art Photography Awards in 2019. It has been shown in
                     London, Berlin and Cologne, and in more than 100
                     YellowKorner galleries around the world.
                 </>,
                 <i>
-                    If one of his images stays with you:{" "}
+                    If one of his images stays with you, signed and limited{" "}
                     <Link href={pages.prints.path} target="_blank">
                         fine art prints
                     </Link>{" "}
-                    are available in various formats and sizes. For
-                    collaborations, exhibitions or just to say hello, reach out
-                    via{" "}
+                    are available in various sizes. For collaborations,
+                    exhibitions or just to say hello, reach out via{" "}
                     <Link href={`mailto:${contactEmail}`} target="_blank">
                         email
                     </Link>{" "}
