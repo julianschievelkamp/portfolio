@@ -350,7 +350,7 @@ export const artworkData: ArtworkData[] = [
         },
         parallax: {
             focus: 1,
-            strength: 0.02,
+            strength: 0.015,
             kind: "layers",
             background: ACuriousThingBack,
             backgroundDepthMap: ACuriousThingBackDepth,
