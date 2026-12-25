@@ -3,7 +3,8 @@ import Badge2 from "assets/img/badge2.jpg";
 import Badge3 from "assets/img/badge3.png";
 import SelfPortrait from "assets/img/self_portrait.jpg";
 import Link from "elements/components/Link/Link";
-import { contactEmail, pages } from "./siteData";
+// import { contactEmail, pages } from "./siteData";
+import { contactEmail } from "./siteData";
 
 export const printFacts = [
     "Limited edition per size",
@@ -88,16 +89,20 @@ export const contentData = {
                     title <i>Fine Art Photographer of the Year</i> at the 5th
                     Fine Art Photography Awards in 2019. It has been shown in
                     London, Berlin and Cologne.
+                    {/* TODO after deployment */}
                     {/* London, Berlin and Cologne, and in more than 100
                     YellowKorner galleries around the world. */}
                 </>,
                 <i>
-                    If one of his images stays with you, signed and limited{" "}
-                    <Link href={pages.prints.path} target="_blank">
+                    If one of his images stays with you, signed and limited fine
+                    art prints will be available soon.{" "}
+                    {/* TODO after deployment */}
+                    {/* <Link href={pages.prints.path} target="_blank">
                         fine art prints
                     </Link>{" "}
-                    are available in various sizes. For collaborations,
-                    exhibitions or just to say hello, reach out via{" "}
+                    are available in various sizes. */}
+                    For collaborations, exhibitions or just to say hello, reach
+                    out via{" "}
                     <Link href={`mailto:${contactEmail}`} target="_blank">
                         email
                     </Link>{" "}
