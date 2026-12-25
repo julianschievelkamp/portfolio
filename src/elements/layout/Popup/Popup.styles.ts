@@ -1,7 +1,11 @@
 import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
-import { PINCHING_ATTRIBUTE, POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
+import {
+    PINCHING_ATTRIBUTE,
+    POPUP_VISIBLE_ATTRIBUTE,
+    ZOOMED_ATTRIBUTE,
+} from "styles/global";
 import { transition } from "styles/variables";
 
 export const StyledPopup = styled.dialog`
@@ -21,6 +25,12 @@ export const StyledPopup = styled.dialog`
     max-height: none;
     color: inherit;
     user-select: none;
+
+    /* Prevents Safari from expanding the address bar on swipes;
+       a zoomed page must remain pannable */
+    html:not([${ZOOMED_ATTRIBUTE}]) & {
+        touch-action: pinch-zoom;
+    }
 
     opacity: 0;
     transition: opacity ${transition.defaultExit};
