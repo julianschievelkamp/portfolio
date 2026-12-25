@@ -87,8 +87,9 @@ export const contentData = {
                     the Prix de la Photographie Paris in 2017 and earned him the
                     title <i>Fine Art Photographer of the Year</i> at the 5th
                     Fine Art Photography Awards in 2019. It has been shown in
-                    London, Berlin and Cologne, and in more than 100
-                    YellowKorner galleries around the world.
+                    London, Berlin and Cologne.
+                    {/* London, Berlin and Cologne, and in more than 100
+                    YellowKorner galleries around the world. */}
                 </>,
                 <i>
                     If one of his images stays with you, signed and limited{" "}
@@ -124,17 +125,17 @@ export const contentData = {
                     ),
                     lists: [
                         [
-                            <>
-                                Foundation
-                                <br />
-                                <span>NFT Auctions</span>
-                            </>,
-                            <>
-                                Singulart
-                                <br />
-                                <span>Limited Edition Prints</span>
-                            </>,
-                            <>YellowKorner Galleries</>,
+                            // TODO after deployment
+                            // <>
+                            //     Singulart
+                            //     <br />
+                            //     <span>Limited Edition Prints</span>
+                            // </>,
+                            // <>
+                            //     YellowKorner
+                            //     <br />
+                            //     <span>Limited Edition Prints</span>
+                            // </>,
                             <>
                                 <Link
                                     href="https://www.vogue.com/photovogue/photographers/71498"
@@ -200,15 +201,16 @@ export const contentData = {
                         </>
                     ),
                     lists: [
-                        [
-                            <>
-                                ProfiFoto Scholarship
-                                <br />
-                                <span>Fotoakademie-Koeln</span>
-                            </>,
-                            <>Canon Sponsoring Award</>,
-                            <>PIC Förderpreis Selected 2018</>,
-                        ],
+                        // TODO after deployment
+                        // [
+                        //     <>
+                        //         ProfiFoto Scholarship
+                        //         <br />
+                        //         <span>Fotoakademie-Koeln</span>
+                        //     </>,
+                        //     <>Canon Sponsoring Award</>,
+                        //     <>PIC Förderpreis Selected 2018</>,
+                        // ],
                         [
                             <>
                                 Fine Art Photography Awards

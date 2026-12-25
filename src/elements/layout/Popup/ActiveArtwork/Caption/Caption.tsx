@@ -5,7 +5,7 @@ import { colors, queries } from "styles/variables";
 
 import { StyledCaption, CaptionWrapper, TypeLine } from "./Caption.styles";
 import Controls from "./Controls/Controls";
-import PrintLink from "./PrintLink/PrintLink";
+// import PrintLink from "./PrintLink/PrintLink";
 
 interface CaptionProps {
     loadedArtwork: ArtworkData;
@@ -27,14 +27,17 @@ const Caption = ({ loadedArtwork }: CaptionProps) => {
                 </Text>
                 <TypeLine>
                     <Text color={colors.secondary} fontSize="0.875rem">
-                        {isPortrait
+                        {/* TODO after deployment */}
+                        {/* {isPortrait
                             ? loadedArtwork.type
-                            : artworkTypes[loadedArtwork.type]}
+                            : artworkTypes[loadedArtwork.type]} */}
+                        {artworkTypes[loadedArtwork.type]}
                     </Text>
 
-                    {loadedArtwork.print && (
+                    {/* TODO after deployment */}
+                    {/* {loadedArtwork.print && (
                         <PrintLink print={loadedArtwork.print} />
-                    )}
+                    )} */}
                 </TypeLine>
             </CaptionWrapper>
 

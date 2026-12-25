@@ -53,6 +53,9 @@ const PageList = ({ currentPage, labelledBy, list }: PageListProps) => {
             {list.map(({ name, path }) => {
                 const isActive = path === currentPage.path;
 
+                // TODO after deployment
+                if (path === "/prints/") return null;
+
                 return (
                     <NavElement key={name}>
                         <NavLink
