@@ -39,6 +39,7 @@ export const artworkData: ArtworkData[] = [
         aspectRatio: "2/3",
         parallax: { kind: "single", depthMap: "third-depth.png" },
         print: {
+            preview: "third-preview.jpg",
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },

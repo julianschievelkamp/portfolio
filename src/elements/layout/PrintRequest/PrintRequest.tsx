@@ -56,7 +56,7 @@ const PrintRequest = () => {
             >
                 {artwork?.print && (
                     <Panel>
-                        <PrintDetails artwork={artwork} />
+                        <PrintDetails artwork={artwork} print={artwork.print} />
 
                         <CloseButton
                             aria-label="Close print request"

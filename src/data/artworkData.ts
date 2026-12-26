@@ -3,6 +3,7 @@ import ACuriousThingFront from "assets/artworks/a_curious_thing/a_curious_thing_
 import ACuriousThingFrontDepth from "assets/artworks/a_curious_thing/a_curious_thing_front_depth.png";
 import ACuriousThingBack from "assets/artworks/a_curious_thing/a_curious_thing_back.jpg";
 import ACuriousThingBackDepth from "assets/artworks/a_curious_thing/a_curious_thing_back_depth.png";
+import ACuriousThingPreview from "assets/artworks/a_curious_thing/a_curious_thing_preview.jpg";
 import ACuriousThingThumbnail from "assets/artworks/a_curious_thing/a_curious_thing_thumbnail.jpg";
 
 import Andromeda from "assets/artworks/andromeda/andromeda.jpg";
@@ -42,6 +43,7 @@ import CoriolisThumbnail from "assets/artworks/coriolis/coriolis_thumbnail.jpg";
 
 import DadaYaga from "assets/artworks/dada_yaga/dada_yaga.jpg";
 import DadaYagaDepth from "assets/artworks/dada_yaga/dada_yaga_depth.png";
+import DadaYagaPreview from "assets/artworks/dada_yaga/dada_yaga_preview.jpg";
 import DadaYagaThumbnail from "assets/artworks/dada_yaga/dada_yaga_thumbnail.jpg";
 
 import Daniela from "assets/artworks/daniela/daniela.jpg";
@@ -179,6 +181,7 @@ export type PrintSize = {
 };
 
 export type PrintData = {
+    preview: string;
     sizes: PrintSize[];
 };
 
@@ -209,6 +212,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: DadaYagaDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -231,6 +235,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: AndromedaDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -257,6 +262,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: Versus1FrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -281,6 +287,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: Versus2Depth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -305,6 +312,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: ViscosityDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -330,6 +338,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: AuraDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -358,6 +367,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: ACuriousThingFrontDepth,
         },
         print: {
+            preview: ACuriousThingPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -385,6 +395,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DopplerFrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -411,6 +422,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: MimikryFrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -437,6 +449,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: KiyoshiFrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 15 },
                 { width: 45, height: 60, price: 300, edition: 10 },
@@ -459,6 +472,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: XVIIDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 15 },
                 { width: 45, height: 60, price: 300, edition: 10 },
@@ -485,6 +499,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: TranscendingEgoFrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -502,13 +517,6 @@ export const artworkData: ArtworkData[] = [
             src: Consciousness,
             srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
         },
-        print: {
-            sizes: [
-                { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 300, edition: 10 },
-                { width: 60, height: 90, price: 500, edition: 5 },
-            ],
-        },
         title: "CONSCIOUSNESS",
         type: "digital",
         video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
@@ -520,13 +528,6 @@ export const artworkData: ArtworkData[] = [
         image: {
             src: Maya1,
             srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
-        },
-        print: {
-            sizes: [
-                { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 300, edition: 10 },
-                { width: 60, height: 90, price: 500, edition: 5 },
-            ],
         },
         title: "MAYA I",
         type: "digital",
@@ -548,6 +549,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: Maya2FrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -576,6 +578,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: ApopheniaFrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -602,6 +605,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: BiancaFrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -626,6 +630,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: CoriolisDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -651,6 +656,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DNA1FrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -678,6 +684,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DNA2FrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -701,6 +708,7 @@ export const artworkData: ArtworkData[] = [
             thumbnailMargin: "-6% 0 0",
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -726,6 +734,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: EpilogueFrontDepth,
         },
         print: {
+            preview: DadaYagaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },

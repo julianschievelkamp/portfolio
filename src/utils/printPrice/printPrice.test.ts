@@ -6,6 +6,7 @@ describe("getStartingPrice", () => {
     it("returns the lowest price regardless of the order of sizes", () => {
         expect(
             getStartingPrice({
+                preview: "preview.jpg",
                 sizes: [
                     { width: 60, height: 80, price: 500, edition: 5 },
                     { width: 30, height: 40, price: 180, edition: 15 },
@@ -16,7 +17,9 @@ describe("getStartingPrice", () => {
     });
 
     it("returns null without sizes", () => {
-        expect(getStartingPrice({ sizes: [] })).toBeNull();
+        expect(
+            getStartingPrice({ preview: "preview.jpg", sizes: [] }),
+        ).toBeNull();
     });
 });
 

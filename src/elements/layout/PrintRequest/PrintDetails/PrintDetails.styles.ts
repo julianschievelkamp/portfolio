@@ -13,14 +13,3 @@ export const StyledPrintDetails = styled.aside`
         background-color: ${colors.background};
     }
 `;
-
-export const Figure = styled.figure`
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin: 0;
-
-    img {
-        border: 6px solid black;
-    }
-`;

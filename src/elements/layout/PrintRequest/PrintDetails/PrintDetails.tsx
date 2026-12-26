@@ -1,40 +1,22 @@
-import { artworkTypes, type ArtworkData } from "data/artworkData";
+import { type ArtworkData, type PrintData } from "data/artworkData";
 import { pages } from "data/siteData";
 import { printFacts } from "data/contentData";
 import Link from "elements/components/Link/Link";
 import List from "elements/components/List/List";
 import Text from "elements/components/Text/Text";
-import { colors, thumbnailSize } from "styles/variables";
 
-import { Figure, StyledPrintDetails } from "./PrintDetails.styles";
-import Image from "elements/components/Image/Image";
+import { StyledPrintDetails } from "./PrintDetails.styles";
+import PrintPreview from "../PrintPreview/PrintPreview";
 
 interface PrintDetailsProps {
     artwork: ArtworkData;
+    print: PrintData;
 }
 
-// Hidden on small screens, where the form names the artwork instead
-const PrintDetails = ({ artwork }: PrintDetailsProps) => (
+// Hidden on small screens, where the form shows the artwork instead
+const PrintDetails = ({ artwork, print }: PrintDetailsProps) => (
     <StyledPrintDetails aria-label="Print details">
-        <Figure>
-            <Image
-                alt={artwork.alt}
-                aspectRatio={artwork.aspectRatio}
-                loading="lazy"
-                sizes={thumbnailSize}
-                src={artwork.image.src}
-                srcSet={artwork.image.srcSet}
-                width="10rem"
-            />
-            <figcaption>
-                <Text fontFamily="playfair">
-                    {artwork.title}, {artwork.year}
-                </Text>
-                <Text color={colors.secondary} fontSize="0.875rem">
-                    {artworkTypes[artwork.type]}
-                </Text>
-            </figcaption>
-        </Figure>
+        <PrintPreview artwork={artwork} print={print} />
 
         <List
             fontSize="0.875rem"

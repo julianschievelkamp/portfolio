@@ -8,6 +8,7 @@ import { useStore } from "hooks/useStore";
 import PrintLink from "./PrintLink";
 
 const print: PrintData = {
+    preview: "preview.jpg",
     sizes: [
         { width: 45, height: 60, price: 300, edition: 10 },
         { width: 30, height: 40, price: 180, edition: 15 },
@@ -45,7 +46,9 @@ describe("PrintLink", () => {
     });
 
     it("renders nothing without sizes", () => {
-        const { container } = render(<PrintLink print={{ sizes: [] }} />);
+        const { container } = render(
+            <PrintLink print={{ ...print, sizes: [] }} />,
+        );
 
         expect(container).toBeEmptyDOMElement();
     });

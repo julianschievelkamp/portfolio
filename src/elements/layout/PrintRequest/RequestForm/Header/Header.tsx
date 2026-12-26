@@ -1,27 +1,22 @@
-import { artworkTypes, type ArtworkData } from "data/artworkData";
+import { PrintData, type ArtworkData } from "data/artworkData";
 import Headline from "elements/components/Headline/Headline";
 import Text from "elements/components/Text/Text";
 import { colors } from "styles/variables";
 
-import { MobileOnly, StyledHeader } from "./Header.styles";
+import { StyledHeader } from "./Header.styles";
+import PrintPreview from "../../PrintPreview/PrintPreview";
 
 interface HeaderProps {
     artwork: ArtworkData;
+    print: PrintData;
     showIntro: boolean;
 }
 
-const Header = ({ artwork, showIntro }: HeaderProps) => (
+const Header = ({ artwork, print, showIntro }: HeaderProps) => (
     <StyledHeader>
         <Headline type="h2">Request a print</Headline>
 
-        <MobileOnly>
-            <Text bold fontSize="0.875rem">
-                {artwork.title}, {artwork.year}
-            </Text>
-            <Text color={colors.secondary} fontSize="0.875rem">
-                {artworkTypes[artwork.type]}
-            </Text>
-        </MobileOnly>
+        <PrintPreview artwork={artwork} print={print} />
 
         {showIntro && (
             <Text color={colors.secondary} fontSize="0.875rem">
