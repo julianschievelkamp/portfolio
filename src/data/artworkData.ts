@@ -471,10 +471,11 @@ export const artworkData: ArtworkData[] = [
     },
     {
         alt: "Bust whose head is replaced by a bouquet of white roses and pale leaves on a dark olive background.",
-        aspectRatio: "7/10",
+        aspectRatio: "2/3",
         image: {
             src: TranscendingEgo,
             srcSet: `${TranscendingEgoThumbnail} 600w, ${TranscendingEgo} 1200w`,
+            thumbnailMargin: "-5% 0 0",
         },
         parallax: {
             kind: "layers",
@@ -559,10 +560,11 @@ export const artworkData: ArtworkData[] = [
     },
     {
         alt: "Portrait of a young woman with curly auburn hair and an intense gaze against a dark background.",
-        aspectRatio: "83/120",
+        aspectRatio: "2/3",
         image: {
             src: Apophenia,
             srcSet: `${ApopheniaThumbnail} 600w, ${Apophenia} 1200w`,
+            thumbnailMargin: "-2% 0 0",
         },
         parallax: {
             focus: 0.7,
