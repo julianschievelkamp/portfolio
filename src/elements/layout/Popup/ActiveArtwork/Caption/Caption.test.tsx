@@ -34,14 +34,24 @@ describe("Caption", () => {
         expect(screen.queryByText(photo.type)).not.toBeInTheDocument();
     });
 
-    it("renders the short type of the artwork in portrait", () => {
+    it("renders the short type of printable artworks in portrait", () => {
+        if (!printable) throw new Error("Missing fixture");
+        vi.mocked(useMediaQuery).mockReturnValue(true);
+
+        render(<Caption loadedArtwork={printable} />);
+
+        expect(screen.getByText(printable.type)).toBeInTheDocument();
+        expect(
+            screen.queryByText(artworkTypes[printable.type]),
+        ).not.toBeInTheDocument();
+    });
+
+    it("keeps the long type of artworks without print data in portrait", () => {
         vi.mocked(useMediaQuery).mockReturnValue(true);
         renderCaption();
 
-        expect(screen.getByText(photo.type)).toBeInTheDocument();
-        expect(
-            screen.queryByText(artworkTypes[photo.type]),
-        ).not.toBeInTheDocument();
+        expect(screen.getByText(artworkTypes[photo.type])).toBeInTheDocument();
+        expect(screen.queryByText(photo.type)).not.toBeInTheDocument();
     });
 
     it("offers a print request only for artworks with print data", () => {

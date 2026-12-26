@@ -5,7 +5,7 @@ import { colors, queries } from "styles/variables";
 
 import { StyledCaption, CaptionWrapper, TypeLine } from "./Caption.styles";
 import Controls from "./Controls/Controls";
-// import PrintLink from "./PrintLink/PrintLink";
+import PrintLink from "./PrintLink/PrintLink";
 
 interface CaptionProps {
     loadedArtwork: ArtworkData;
@@ -14,6 +14,7 @@ interface CaptionProps {
 const Caption = ({ loadedArtwork }: CaptionProps) => {
     // In portrait the info sits above the artwork, so it comes first in the tab order
     const isPortrait = useMediaQuery(queries.portrait);
+    const shortType = isPortrait && loadedArtwork.print;
 
     const controls = <Controls loadedArtwork={loadedArtwork} />;
 
@@ -27,17 +28,15 @@ const Caption = ({ loadedArtwork }: CaptionProps) => {
                 </Text>
                 <TypeLine>
                     <Text color={colors.secondary} fontSize="0.875rem">
-                        {/* TODO after deployment */}
-                        {/* {isPortrait
+                        {shortType
                             ? loadedArtwork.type
-                            : artworkTypes[loadedArtwork.type]} */}
-                        {artworkTypes[loadedArtwork.type]}
+                            : artworkTypes[loadedArtwork.type]}
                     </Text>
 
                     {/* TODO after deployment */}
-                    {/* {loadedArtwork.print && (
+                    {loadedArtwork.print && (
                         <PrintLink print={loadedArtwork.print} />
-                    )} */}
+                    )}
                 </TypeLine>
             </CaptionWrapper>
 
