@@ -614,7 +614,7 @@ export const artworkData: ArtworkData[] = [
     },
     {
         alt: "Woman in silver trousers and a woven harness top posing among large industrial pipes.",
-        aspectRatio: "49/75",
+        aspectRatio: "2/3",
         image: {
             src: Coriolis,
             srcSet: `${CoriolisThumbnail} 600w, ${Coriolis} 1200w`,
