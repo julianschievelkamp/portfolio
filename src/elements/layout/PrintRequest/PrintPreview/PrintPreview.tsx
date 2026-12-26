@@ -7,7 +7,7 @@ import Text from "elements/components/Text/Text";
 import Image from "elements/components/Image/Image";
 import { colors } from "styles/variables";
 
-import { Figure } from "./PrintPreview.styles";
+import { Figure, StyledPrintPreview } from "./PrintPreview.styles";
 
 interface PrintPreviewProps {
     artwork: ArtworkData;
@@ -15,7 +15,7 @@ interface PrintPreviewProps {
 }
 
 const PrintPreview = ({ artwork, print }: PrintPreviewProps) => (
-    <>
+    <StyledPrintPreview>
         <Figure>
             <Image
                 alt={artwork.alt}
@@ -40,7 +40,7 @@ const PrintPreview = ({ artwork, print }: PrintPreviewProps) => (
                 {artworkTypes[artwork.type]}
             </Text>
         </div>
-    </>
+    </StyledPrintPreview>
 );
 
 export default PrintPreview;

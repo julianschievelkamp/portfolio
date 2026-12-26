@@ -1,6 +1,12 @@
 import { styled } from "styled-components";
 import { colors, queries } from "styles/variables";
 
+export const StyledPrintPreview = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+`;
+
 export const Figure = styled.figure`
     position: relative;
     display: flex;

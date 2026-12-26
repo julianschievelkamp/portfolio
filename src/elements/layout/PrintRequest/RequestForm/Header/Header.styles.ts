@@ -7,7 +7,6 @@ export const StyledHeader = styled.header`
     flex-direction: column;
     gap: 1rem;
 
-    > figure,
     > div {
         @media ${queries.md} {
             display: none;

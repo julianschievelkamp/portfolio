@@ -23,6 +23,7 @@ const PrintDetails = ({ artwork, print }: PrintDetailsProps) => (
             items={printFacts}
             lineHeight={2}
             listStyleNone
+            margin="0 0 1rem 0"
         />
 
         <Text fontSize="0.875rem" margin="auto 0 0 0">
