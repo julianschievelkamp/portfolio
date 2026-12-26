@@ -588,7 +588,7 @@ export const artworkData: ArtworkData[] = [
     },
     {
         alt: "Portrait of a young woman with long light brown hair in a black turtleneck against a dark background.",
-        aspectRatio: "137/200",
+        aspectRatio: "2/3",
         image: {
             src: Bianca,
             srcSet: `${BiancaThumbnail} 600w, ${Bianca} 1200w`,
