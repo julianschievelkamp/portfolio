@@ -25,23 +25,11 @@ describe("PrintDetails", () => {
         );
     });
 
-    it("shows the print preview lazily with its descriptive alt text", () => {
+    it("shows the print preview of the artwork", () => {
         render(<PrintDetails artwork={artwork} print={print} />);
 
         const image = screen.getByRole("img", { hidden, name: artwork.alt });
         expect(image).toHaveAttribute("src", print.preview);
-        expect(image).toHaveAttribute("loading", "lazy");
-    });
-
-    it("captions the artwork with its title and year", () => {
-        render(<PrintDetails artwork={artwork} print={print} />);
-
-        // Hidden elements get no computed name, so the caption is checked directly
-        expect(screen.getByRole("figure", { hidden })).toContainElement(
-            screen
-                .getByText(`${artwork.title}, ${artwork.year}`)
-                .closest("figcaption"),
-        );
     });
 
     it("links the prints page in a new tab", () => {

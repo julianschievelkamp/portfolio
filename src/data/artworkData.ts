@@ -8,6 +8,7 @@ import ACuriousThingThumbnail from "assets/artworks/a_curious_thing/a_curious_th
 
 import Andromeda from "assets/artworks/andromeda/andromeda.jpg";
 import AndromedaDepth from "assets/artworks/andromeda/andromeda_depth.png";
+import AndromedaPreview from "assets/artworks/andromeda/andromeda_preview.jpg";
 import AndromedaThumbnail from "assets/artworks/andromeda/andromeda_thumbnail.jpg";
 import AndromedaVideo from "assets/artworks/andromeda/andromeda.mp4";
 import AndromedaAudio from "assets/artworks/andromeda/andromeda.ogg";
@@ -17,10 +18,12 @@ import ApopheniaFront from "assets/artworks/apophenia/apophenia_front.png";
 import ApopheniaFrontDepth from "assets/artworks/apophenia/apophenia_front_depth.png";
 import ApopheniaBack from "assets/artworks/apophenia/apophenia_back.jpg";
 import ApopheniaBackDepth from "assets/artworks/apophenia/apophenia_back_depth.png";
+import ApopheniaPreview from "assets/artworks/apophenia/apophenia_preview.jpg";
 import ApopheniaThumbnail from "assets/artworks/apophenia/apophenia_thumbnail.jpg";
 
 import Aura from "assets/artworks/aura/aura.jpg";
 import AuraDepth from "assets/artworks/aura/aura_depth.png";
+import AuraPreview from "assets/artworks/aura/aura_preview.jpg";
 import AuraThumbnail from "assets/artworks/aura/aura_thumbnail.jpg";
 import AuraVideo from "assets/artworks/aura/aura.mp4";
 import AuraAudio from "assets/artworks/aura/aura.ogg";
@@ -30,6 +33,7 @@ import BiancaFront from "assets/artworks/bianca/bianca_front.png";
 import BiancaFrontDepth from "assets/artworks/bianca/bianca_front_depth.png";
 import BiancaBack from "assets/artworks/bianca/bianca_back.jpg";
 import BiancaBackDepth from "assets/artworks/bianca/bianca_back_depth.png";
+import BiancaPreview from "assets/artworks/bianca/bianca_preview.jpg";
 import BiancaThumbnail from "assets/artworks/bianca/bianca_thumbnail.jpg";
 
 import Consciousness from "assets/artworks/consciousness/consciousness.jpg";
@@ -39,6 +43,7 @@ import ConsciousnessAudio from "assets/artworks/consciousness/consciousness.ogg"
 
 import Coriolis from "assets/artworks/coriolis/coriolis.jpg";
 import CoriolisDepth from "assets/artworks/coriolis/coriolis_depth.png";
+import CoriolisPreview from "assets/artworks/coriolis/coriolis_preview.jpg";
 import CoriolisThumbnail from "assets/artworks/coriolis/coriolis_thumbnail.jpg";
 
 import DadaYaga from "assets/artworks/dada_yaga/dada_yaga.jpg";
@@ -48,6 +53,7 @@ import DadaYagaThumbnail from "assets/artworks/dada_yaga/dada_yaga_thumbnail.jpg
 
 import Daniela from "assets/artworks/daniela/daniela.jpg";
 import DanielaDepth from "assets/artworks/daniela/daniela_depth.png";
+import DanielaPreview from "assets/artworks/daniela/daniela_preview.jpg";
 import DanielaThumbnail from "assets/artworks/daniela/daniela_thumbnail.jpg";
 
 import DNA1 from "assets/artworks/dna_1/dna_1.jpg";
@@ -55,6 +61,7 @@ import DNA1Front from "assets/artworks/dna_1/dna_1_front.png";
 import DNA1FrontDepth from "assets/artworks/dna_1/dna_1_front_depth.png";
 import DNA1Back from "assets/artworks/dna_1/dna_1_back.jpg";
 import DNA1BackDepth from "assets/artworks/dna_1/dna_1_back_depth.png";
+import DNA1Preview from "assets/artworks/dna_1/dna_1_preview.jpg";
 import DNA1Thumbnail from "assets/artworks/dna_1/dna_1_thumbnail.jpg";
 
 import DNA2 from "assets/artworks/dna_2/dna_2.jpg";
@@ -62,6 +69,7 @@ import DNA2Front from "assets/artworks/dna_2/dna_2_front.png";
 import DNA2FrontDepth from "assets/artworks/dna_2/dna_2_front_depth.png";
 import DNA2Back from "assets/artworks/dna_2/dna_2_back.jpg";
 import DNA2BackDepth from "assets/artworks/dna_2/dna_2_back_depth.png";
+import DNA2Preview from "assets/artworks/dna_2/dna_2_preview.jpg";
 import DNA2Thumbnail from "assets/artworks/dna_2/dna_2_thumbnail.jpg";
 
 import Doppler from "assets/artworks/doppler/doppler.jpg";
@@ -69,6 +77,7 @@ import DopplerFront from "assets/artworks/doppler/doppler_front.png";
 import DopplerFrontDepth from "assets/artworks/doppler/doppler_front_depth.png";
 import DopplerBack from "assets/artworks/doppler/doppler_back.jpg";
 import DopplerBackDepth from "assets/artworks/doppler/doppler_back_depth.png";
+import DopplerPreview from "assets/artworks/doppler/doppler_preview.jpg";
 import DopplerThumbnail from "assets/artworks/doppler/doppler_thumbnail.jpg";
 import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
 import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
@@ -78,6 +87,7 @@ import EpilogueFront from "assets/artworks/epilogue/epilogue_front.png";
 import EpilogueFrontDepth from "assets/artworks/epilogue/epilogue_front_depth.png";
 import EpilogueBack from "assets/artworks/epilogue/epilogue_back.jpg";
 import EpilogueBackDepth from "assets/artworks/epilogue/epilogue_back_depth.png";
+import EpiloguePreview from "assets/artworks/epilogue/epilogue_preview.jpg";
 import EpilogueThumbnail from "assets/artworks/epilogue/epilogue_thumbnail.jpg";
 
 import Kiyoshi from "assets/artworks/kiyoshi/kiyoshi.jpg";
@@ -85,6 +95,7 @@ import KiyoshiFront from "assets/artworks/kiyoshi/kiyoshi_front.png";
 import KiyoshiFrontDepth from "assets/artworks/kiyoshi/kiyoshi_front_depth.png";
 import KiyoshiBack from "assets/artworks/kiyoshi/kiyoshi_back.jpg";
 import KiyoshiBackDepth from "assets/artworks/kiyoshi/kiyoshi_back_depth.png";
+import KiyoshiPreview from "assets/artworks/kiyoshi/kiyoshi_preview.jpg";
 import KiyoshiThumbnail from "assets/artworks/kiyoshi/kiyoshi_thumbnail.jpg";
 
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
@@ -95,6 +106,7 @@ import Maya2Front from "assets/artworks/maya_2/maya_2_front.png";
 import Maya2FrontDepth from "assets/artworks/maya_2/maya_2_front_depth.png";
 import Maya2Back from "assets/artworks/maya_2/maya_2_back.jpg";
 import Maya2BackDepth from "assets/artworks/maya_2/maya_2_back_depth.png";
+import Maya2Preview from "assets/artworks/maya_2/maya_2_preview.jpg";
 import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
 
 import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
@@ -102,6 +114,7 @@ import MimikryFront from "assets/artworks/mimikry/mimikry_front.png";
 import MimikryFrontDepth from "assets/artworks/mimikry/mimikry_front_depth.png";
 import MimikryBack from "assets/artworks/mimikry/mimikry_back.jpg";
 import MimikryBackDepth from "assets/artworks/mimikry/mimikry_back_depth.png";
+import MimikryPreview from "assets/artworks/mimikry/mimikry_preview.jpg";
 import MimikryThumbnail from "assets/artworks/mimikry/mimikry_thumbnail.jpg";
 
 import TranscendingEgo from "assets/artworks/transcending_ego/transcending_ego.jpg";
@@ -109,6 +122,7 @@ import TranscendingEgoFront from "assets/artworks/transcending_ego/transcending_
 import TranscendingEgoFrontDepth from "assets/artworks/transcending_ego/transcending_ego_front_depth.png";
 import TranscendingEgoBack from "assets/artworks/transcending_ego/transcending_ego_back.jpg";
 import TranscendingEgoBackDepth from "assets/artworks/transcending_ego/transcending_ego_back_depth.png";
+import TranscendingEgoPreview from "assets/artworks/transcending_ego/transcending_ego_preview.jpg";
 import TranscendingEgoThumbnail from "assets/artworks/transcending_ego/transcending_ego_thumbnail.jpg";
 
 import Versus1 from "assets/artworks/versus_1/versus_1.jpg";
@@ -116,22 +130,26 @@ import Versus1Front from "assets/artworks/versus_1/versus_1_front.png";
 import Versus1FrontDepth from "assets/artworks/versus_1/versus_1_front_depth.png";
 import Versus1Back from "assets/artworks/versus_1/versus_1_back.jpg";
 import Versus1BackDepth from "assets/artworks/versus_1/versus_1_back_depth.png";
+import Versus1Preview from "assets/artworks/versus_1/versus_1_preview.jpg";
 import Versus1Thumbnail from "assets/artworks/versus_1/versus_1_thumbnail.jpg";
 import Versus1Video from "assets/artworks/versus_1/versus_1.mp4";
 import Versus1Audio from "assets/artworks/versus_1/versus_1.ogg";
 
 import Versus2 from "assets/artworks/versus_2/versus_2.jpg";
 import Versus2Depth from "assets/artworks/versus_2/versus_2_depth.png";
+import Versus2Preview from "assets/artworks/versus_2/versus_2_preview.jpg";
 import Versus2Thumbnail from "assets/artworks/versus_2/versus_2_thumbnail.jpg";
 
 import Viscosity from "assets/artworks/viscosity/viscosity.jpg";
 import ViscosityDepth from "assets/artworks/viscosity/viscosity_depth.png";
+import ViscosityPreview from "assets/artworks/viscosity/viscosity_preview.jpg";
 import ViscosityThumbnail from "assets/artworks/viscosity/viscosity_thumbnail.jpg";
 import ViscosityVideo from "assets/artworks/viscosity/viscosity.mp4";
 import ViscosityAudio from "assets/artworks/viscosity/viscosity.ogg";
 
 import XVII from "assets/artworks/xvii/xvii.jpg";
 import XVIIDepth from "assets/artworks/xvii/xvii_depth.png";
+import XVIIPreview from "assets/artworks/xvii/xvii_preview.jpg";
 import XVIIThumbnail from "assets/artworks/xvii/xvii_thumbnail.jpg";
 
 export const artworkTypes = {
@@ -235,7 +253,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: AndromedaDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: AndromedaPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -262,7 +280,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: Versus1FrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: Versus1Preview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -287,7 +305,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: Versus2Depth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: Versus2Preview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -312,7 +330,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: ViscosityDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: ViscosityPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -338,7 +356,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: AuraDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: AuraPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -395,7 +413,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DopplerFrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: DopplerPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -422,7 +440,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: MimikryFrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: MimikryPreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
@@ -449,7 +467,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: KiyoshiFrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: KiyoshiPreview,
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 15 },
                 { width: 45, height: 60, price: 300, edition: 10 },
@@ -472,7 +490,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: XVIIDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: XVIIPreview,
             sizes: [
                 { width: 30, height: 40, price: 180, edition: 15 },
                 { width: 45, height: 60, price: 300, edition: 10 },
@@ -499,7 +517,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: TranscendingEgoFrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: TranscendingEgoPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -549,7 +567,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: Maya2FrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: Maya2Preview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -578,7 +596,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: ApopheniaFrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: ApopheniaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -605,7 +623,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: BiancaFrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: BiancaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -630,7 +648,7 @@ export const artworkData: ArtworkData[] = [
             depthMap: CoriolisDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: CoriolisPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -656,7 +674,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DNA1FrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: DNA1Preview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -684,7 +702,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: DNA2FrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: DNA2Preview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -708,7 +726,7 @@ export const artworkData: ArtworkData[] = [
             thumbnailMargin: "-6% 0 0",
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: DanielaPreview,
             sizes: [
                 { width: 30, height: 45, price: 180, edition: 15 },
                 { width: 40, height: 60, price: 300, edition: 10 },
@@ -734,7 +752,7 @@ export const artworkData: ArtworkData[] = [
             foregroundDepthMap: EpilogueFrontDepth,
         },
         print: {
-            preview: DadaYagaPreview,
+            preview: EpiloguePreview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
