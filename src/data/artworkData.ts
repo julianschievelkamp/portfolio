@@ -90,14 +90,6 @@ import EpilogueBackDepth from "assets/artworks/epilogue/epilogue_back_depth.png"
 import EpiloguePreview from "assets/artworks/epilogue/epilogue_preview.jpg";
 import EpilogueThumbnail from "assets/artworks/epilogue/epilogue_thumbnail.jpg";
 
-import Kiyoshi from "assets/artworks/kiyoshi/kiyoshi.jpg";
-import KiyoshiFront from "assets/artworks/kiyoshi/kiyoshi_front.png";
-import KiyoshiFrontDepth from "assets/artworks/kiyoshi/kiyoshi_front_depth.png";
-import KiyoshiBack from "assets/artworks/kiyoshi/kiyoshi_back.jpg";
-import KiyoshiBackDepth from "assets/artworks/kiyoshi/kiyoshi_back_depth.png";
-import KiyoshiPreview from "assets/artworks/kiyoshi/kiyoshi_preview.jpg";
-import KiyoshiThumbnail from "assets/artworks/kiyoshi/kiyoshi_thumbnail.jpg";
-
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
 import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 
@@ -450,33 +442,6 @@ export const artworkData: ArtworkData[] = [
         title: "MIMIKRY",
         type: "analog",
         year: "2018",
-    },
-    {
-        alt: "Figure from behind in a sculptural camouflage garment with horn shapes, a red apple falling beside them.",
-        aspectRatio: "3/4",
-        image: {
-            src: Kiyoshi,
-            srcSet: `${KiyoshiThumbnail} 600w, ${Kiyoshi} 1200w`,
-        },
-        parallax: {
-            strength: 0.04,
-            kind: "layers",
-            background: KiyoshiBack,
-            backgroundDepthMap: KiyoshiBackDepth,
-            foreground: KiyoshiFront,
-            foregroundDepthMap: KiyoshiFrontDepth,
-        },
-        print: {
-            preview: KiyoshiPreview,
-            sizes: [
-                { width: 30, height: 40, price: 180, edition: 15 },
-                { width: 45, height: 60, price: 300, edition: 10 },
-                { width: 60, height: 80, price: 500, edition: 5 },
-            ],
-        },
-        title: "KIYOSHI",
-        type: "render",
-        year: "2022",
     },
     {
         alt: "3D render of an ornate metallic mask with filigree and spikes in warm golden light.",
