@@ -82,14 +82,6 @@ import DopplerThumbnail from "assets/artworks/doppler/doppler_thumbnail.jpg";
 import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
 import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
 
-import Epilogue from "assets/artworks/epilogue/epilogue.jpg";
-import EpilogueFront from "assets/artworks/epilogue/epilogue_front.png";
-import EpilogueFrontDepth from "assets/artworks/epilogue/epilogue_front_depth.png";
-import EpilogueBack from "assets/artworks/epilogue/epilogue_back.jpg";
-import EpilogueBackDepth from "assets/artworks/epilogue/epilogue_back_depth.png";
-import EpiloguePreview from "assets/artworks/epilogue/epilogue_preview.jpg";
-import EpilogueThumbnail from "assets/artworks/epilogue/epilogue_thumbnail.jpg";
-
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
 import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 
@@ -361,34 +353,6 @@ export const artworkData: ArtworkData[] = [
         year: "2019",
     },
     {
-        alt: "Silver-clad figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
-        aspectRatio: "1/1",
-        image: {
-            src: ACuriousThing,
-            srcSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
-        },
-        parallax: {
-            focus: 1,
-            strength: 0.015,
-            kind: "layers",
-            background: ACuriousThingBack,
-            backgroundDepthMap: ACuriousThingBackDepth,
-            foreground: ACuriousThingFront,
-            foregroundDepthMap: ACuriousThingFrontDepth,
-        },
-        print: {
-            preview: ACuriousThingPreview,
-            sizes: [
-                { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 300, edition: 10 },
-                { width: 70, height: 70, price: 500, edition: 5 },
-            ],
-        },
-        title: "A CURIOUS THING",
-        type: "digital",
-        year: "2017",
-    },
-    {
         alt: "Glowing rainbow-colored holographic figure floating above rocks against a deep blue twilight sky.",
         aspectRatio: "1/1",
         image: {
@@ -416,6 +380,34 @@ export const artworkData: ArtworkData[] = [
         type: "render",
         video: { src: DopplerVideo, audioSrc: DopplerAudio },
         year: "2021",
+    },
+    {
+        alt: "Silver-clad figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
+        aspectRatio: "1/1",
+        image: {
+            src: ACuriousThing,
+            srcSet: `${ACuriousThingThumbnail} 600w, ${ACuriousThing} 1200w`,
+        },
+        parallax: {
+            focus: 1,
+            strength: 0.015,
+            kind: "layers",
+            background: ACuriousThingBack,
+            backgroundDepthMap: ACuriousThingBackDepth,
+            foreground: ACuriousThingFront,
+            foregroundDepthMap: ACuriousThingFrontDepth,
+        },
+        print: {
+            preview: ACuriousThingPreview,
+            sizes: [
+                { width: 30, height: 30, price: 180, edition: 15 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
+            ],
+        },
+        title: "A CURIOUS THING",
+        type: "digital",
+        year: "2017",
     },
     {
         alt: "Figure in a teddy bear costume walking through sand dunes, a faint rainbow in the sky.",
@@ -701,31 +693,5 @@ export const artworkData: ArtworkData[] = [
         title: "DANIELA",
         type: "analog",
         year: "2016",
-    },
-    {
-        alt: "Woman in a white dress at the shore embracing a horned creature covered in dark seaweed.",
-        aspectRatio: "1/1",
-        image: {
-            src: Epilogue,
-            srcSet: `${EpilogueThumbnail} 600w, ${Epilogue} 1200w`,
-        },
-        parallax: {
-            kind: "layers",
-            background: EpilogueBack,
-            backgroundDepthMap: EpilogueBackDepth,
-            foreground: EpilogueFront,
-            foregroundDepthMap: EpilogueFrontDepth,
-        },
-        print: {
-            preview: EpiloguePreview,
-            sizes: [
-                { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 300, edition: 10 },
-                { width: 70, height: 70, price: 500, edition: 5 },
-            ],
-        },
-        title: "EPILOGUE",
-        type: "analog",
-        year: "2018",
     },
 ];
