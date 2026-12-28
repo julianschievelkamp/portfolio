@@ -1,10 +1,3 @@
-import Icon from "elements/components/Icon/Icon";
-import {
-    ModeButton,
-    ModeLabel,
-    MuteButton,
-    StyledControls,
-} from "./Controls.styles";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 import { useArtworkMode } from "hooks/useArtworkMode/useArtworkMode";
 import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
@@ -12,6 +5,15 @@ import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
 import { isModeSupported } from "utils/artworkMode/artworkMode";
 import { ArtworkData } from "data/artworkData";
+import Icon from "elements/components/Icon/Icon";
+
+import {
+    ModeIcon,
+    ModeButton,
+    ModeLabel,
+    MuteButton,
+    StyledControls,
+} from "./Controls.styles";
 
 interface ControlsProps {
     loadedArtwork: ArtworkData;
@@ -53,7 +55,7 @@ const Controls = ({ loadedArtwork }: ControlsProps) => {
                         aria-pressed={isActive}
                         onClick={() => selectMode(mode)}
                     >
-                        <Icon
+                        <ModeIcon
                             color={isActive ? "black" : colors.secondary}
                             name={mode}
                             padding="0 0.25rem 0 0"

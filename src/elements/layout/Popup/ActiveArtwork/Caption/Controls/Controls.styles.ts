@@ -2,6 +2,7 @@ import { styled } from "styled-components";
 
 import Button from "elements/components/Button/Button";
 import Text from "elements/components/Text/Text";
+import Icon from "elements/components/Icon/Icon";
 import { colors, queries } from "styles/variables";
 
 export const StyledControls = styled.div`
@@ -34,6 +35,17 @@ export const ModeButton = styled(Button)`
             position: absolute;
             left: 0;
         }
+
+        /* Active label is on the right of the line */
+        &[aria-pressed="true"]::before {
+            left: -1px;
+        }
+    }
+`;
+
+export const ModeIcon = styled(Icon)`
+    @media ${queries.portrait} {
+        display: none;
     }
 `;
 
@@ -42,14 +54,16 @@ export const ModeLabel = styled(Text)<{ $label: string }>`
     display: inline-flex;
     flex-direction: column;
 
-    &::after {
-        content: "${({ $label }) => $label}";
-        font-weight: bold;
-        height: 0;
-        overflow: hidden;
-        visibility: hidden;
-        user-select: none;
-        pointer-events: none;
+    @media ${queries.portrait} {
+        &::after {
+            content: "${({ $label }) => $label}";
+            font-weight: bold;
+            height: 0;
+            overflow: hidden;
+            visibility: hidden;
+            user-select: none;
+            pointer-events: none;
+        }
     }
 `;
 
