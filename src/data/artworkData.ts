@@ -327,32 +327,6 @@ export const artworkData: ArtworkData[] = [
         year: "2021",
     },
     {
-        alt: "Translucent glass figure with a skull-like face emerging from white smoke.",
-        aspectRatio: "1/1",
-        image: {
-            src: Aura,
-            srcSet: `${AuraThumbnail} 600w, ${Aura} 1200w`,
-        },
-        parallax: {
-            focus: 1,
-            strength: 0.015,
-            kind: "single",
-            depthMap: AuraDepth,
-        },
-        print: {
-            preview: AuraPreview,
-            sizes: [
-                { width: 30, height: 30, price: 180, edition: 15 },
-                { width: 50, height: 50, price: 300, edition: 10 },
-                { width: 70, height: 70, price: 500, edition: 5 },
-            ],
-        },
-        title: "AURA",
-        type: "analog",
-        video: { src: AuraVideo, audioSrc: AuraAudio },
-        year: "2019",
-    },
-    {
         alt: "Glowing rainbow-colored holographic figure floating above rocks against a deep blue twilight sky.",
         aspectRatio: "1/1",
         image: {
@@ -380,6 +354,32 @@ export const artworkData: ArtworkData[] = [
         type: "render",
         video: { src: DopplerVideo, audioSrc: DopplerAudio },
         year: "2021",
+    },
+    {
+        alt: "Translucent glass figure with a skull-like face emerging from white smoke.",
+        aspectRatio: "1/1",
+        image: {
+            src: Aura,
+            srcSet: `${AuraThumbnail} 600w, ${Aura} 1200w`,
+        },
+        parallax: {
+            focus: 1,
+            strength: 0.015,
+            kind: "single",
+            depthMap: AuraDepth,
+        },
+        print: {
+            preview: AuraPreview,
+            sizes: [
+                { width: 30, height: 30, price: 180, edition: 15 },
+                { width: 50, height: 50, price: 300, edition: 10 },
+                { width: 70, height: 70, price: 500, edition: 5 },
+            ],
+        },
+        title: "AURA",
+        type: "analog",
+        video: { src: AuraVideo, audioSrc: AuraAudio },
+        year: "2019",
     },
     {
         alt: "Figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
