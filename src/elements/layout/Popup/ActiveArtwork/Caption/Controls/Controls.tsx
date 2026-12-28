@@ -46,6 +46,7 @@ const Controls = ({ loadedArtwork }: ControlsProps) => {
         <StyledControls>
             {artworkModes.map((mode) => {
                 const isActive = activeMode === mode;
+                const color = isActive ? "black" : colors.secondary;
 
                 if (!isModeSupported(loadedArtwork, mode)) return null;
 
@@ -56,16 +57,12 @@ const Controls = ({ loadedArtwork }: ControlsProps) => {
                         onClick={() => selectMode(mode)}
                     >
                         <ModeIcon
-                            color={isActive ? "black" : colors.secondary}
+                            color={color}
                             name={mode}
                             padding="0 0.25rem 0 0"
                             size="1rem"
                         />
-                        <ModeLabel
-                            $label={mode}
-                            bold={isActive}
-                            color={isActive ? "black" : colors.secondary}
-                        >
+                        <ModeLabel $label={mode} bold={isActive} color={color}>
                             {mode}
                         </ModeLabel>
                     </ModeButton>
