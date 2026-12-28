@@ -592,31 +592,6 @@ export const artworkData: ArtworkData[] = [
         year: "2016",
     },
     {
-        alt: "Woman in silver trousers and a woven harness top posing among large industrial pipes.",
-        aspectRatio: "2/3",
-        image: {
-            src: Coriolis,
-            srcSet: `${CoriolisThumbnail} 600w, ${Coriolis} 1200w`,
-            thumbnailMargin: "-10% 0 0",
-        },
-        parallax: {
-            strength: 0.02,
-            kind: "single",
-            depthMap: CoriolisDepth,
-        },
-        print: {
-            preview: CoriolisPreview,
-            sizes: [
-                { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 300, edition: 10 },
-                { width: 60, height: 90, price: 500, edition: 5 },
-            ],
-        },
-        title: "CORIOLIS",
-        type: "digital",
-        year: "2017",
-    },
-    {
         alt: "Shirtless black man with glistening skin, head turned aside and one arm raised, on light grey.",
         aspectRatio: "2/3",
         image: {
@@ -667,6 +642,31 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "DNA (XY) II",
+        type: "digital",
+        year: "2017",
+    },
+    {
+        alt: "Woman in silver trousers and a woven harness top posing among large industrial pipes.",
+        aspectRatio: "2/3",
+        image: {
+            src: Coriolis,
+            srcSet: `${CoriolisThumbnail} 600w, ${Coriolis} 1200w`,
+            thumbnailMargin: "-10% 0 0",
+        },
+        parallax: {
+            strength: 0.02,
+            kind: "single",
+            depthMap: CoriolisDepth,
+        },
+        print: {
+            preview: CoriolisPreview,
+            sizes: [
+                { width: 30, height: 45, price: 180, edition: 15 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
+            ],
+        },
+        title: "CORIOLIS",
         type: "digital",
         year: "2017",
     },
