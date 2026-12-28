@@ -464,7 +464,7 @@ export const artworkData: ArtworkData[] = [
         image: {
             src: TranscendingEgo,
             srcSet: `${TranscendingEgoThumbnail} 600w, ${TranscendingEgo} 1200w`,
-            thumbnailMargin: "-5% 0 0",
+            thumbnailMargin: "-2% 0 0",
         },
         parallax: {
             kind: "layers",
@@ -597,6 +597,7 @@ export const artworkData: ArtworkData[] = [
         image: {
             src: DNA1,
             srcSet: `${DNA1Thumbnail} 600w, ${DNA1} 1200w`,
+            thumbnailMargin: "-5% 0 0",
         },
         parallax: {
             kind: "layers",
