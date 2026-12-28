@@ -382,7 +382,7 @@ export const artworkData: ArtworkData[] = [
         year: "2021",
     },
     {
-        alt: "Silver-clad figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
+        alt: "Figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
         aspectRatio: "1/1",
         image: {
             src: ACuriousThing,
@@ -410,7 +410,7 @@ export const artworkData: ArtworkData[] = [
         year: "2017",
     },
     {
-        alt: "Figure in a teddy bear costume walking through sand dunes, a faint rainbow in the sky.",
+        alt: "Figure in a teddy bear costume walking through sand dunes, distant flames and smoke in the sky.",
         aspectRatio: "1/1",
         image: {
             src: Mimikry,
