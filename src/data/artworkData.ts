@@ -83,14 +83,14 @@ import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
 import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
 
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
+import Maya1Front from "assets/artworks/maya_1/maya_1_front.png";
+import Maya1FrontDepth from "assets/artworks/maya_1/maya_1_front_depth.png";
+import Maya1Back from "assets/artworks/maya_1/maya_1_back.jpg";
+import Maya1BackDepth from "assets/artworks/maya_1/maya_1_back_depth.png";
+import Maya1Preview from "assets/artworks/maya_1/maya_1_preview.jpg";
 import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 
 import Maya2 from "assets/artworks/maya_2/maya_2.jpg";
-import Maya2Front from "assets/artworks/maya_2/maya_2_front.png";
-import Maya2FrontDepth from "assets/artworks/maya_2/maya_2_front_depth.png";
-import Maya2Back from "assets/artworks/maya_2/maya_2_back.jpg";
-import Maya2BackDepth from "assets/artworks/maya_2/maya_2_back_depth.png";
-import Maya2Preview from "assets/artworks/maya_2/maya_2_preview.jpg";
 import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
 
 import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
@@ -436,27 +436,54 @@ export const artworkData: ArtworkData[] = [
         year: "2018",
     },
     {
-        alt: "3D render of an ornate metallic mask with filigree and spikes in warm golden light.",
-        aspectRatio: "3/4",
+        alt: "Abstract collage of marble and terracotta tiles with a single human eye and white rope.",
+        aspectRatio: "2/3",
         image: {
-            src: XVII,
-            srcSet: `${XVIIThumbnail} 600w, ${XVII} 1200w`,
+            src: Maya1,
+            srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
         },
         parallax: {
-            kind: "single",
-            depthMap: XVIIDepth,
+            strength: 0.01,
+            kind: "layers",
+            background: Maya1Back,
+            backgroundDepthMap: Maya1BackDepth,
+            foreground: Maya1Front,
+            foregroundDepthMap: Maya1FrontDepth,
         },
         print: {
-            preview: XVIIPreview,
+            preview: Maya1Preview,
             sizes: [
-                { width: 30, height: 40, price: 180, edition: 15 },
-                { width: 45, height: 60, price: 300, edition: 10 },
-                { width: 60, height: 80, price: 500, edition: 5 },
+                { width: 30, height: 45, price: 180, edition: 15 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
-        title: "XVII",
-        type: "render",
-        year: "2022",
+        title: "MAYA I",
+        type: "digital",
+        year: "2017",
+    },
+    {
+        alt: "Collage of small square tiles like a stained-glass window, showing fragments of a face.",
+        aspectRatio: "7/10",
+        image: {
+            src: Maya2,
+            srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
+        },
+        title: "MAYA II",
+        type: "digital",
+        year: "2017",
+    },
+    {
+        alt: "Person hidden behind a red oriental carpet, one hand reaching out holding a red mask.",
+        aspectRatio: "49/75",
+        image: {
+            src: Consciousness,
+            srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
+        },
+        title: "CONSCIOUSNESS",
+        type: "digital",
+        video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
+        year: "2017",
     },
     {
         alt: "Bust whose head is replaced by a bouquet of white roses and pale leaves on a dark olive background.",
@@ -482,56 +509,6 @@ export const artworkData: ArtworkData[] = [
             ],
         },
         title: "TRANSCENDING EGO",
-        type: "digital",
-        year: "2017",
-    },
-    {
-        alt: "Person hidden behind a red oriental carpet, one hand reaching out holding a red mask.",
-        aspectRatio: "49/75",
-        image: {
-            src: Consciousness,
-            srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
-        },
-        title: "CONSCIOUSNESS",
-        type: "digital",
-        video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
-        year: "2017",
-    },
-    {
-        alt: "Collage of small square tiles like a stained-glass window, showing fragments of a face.",
-        aspectRatio: "7/10",
-        image: {
-            src: Maya1,
-            srcSet: `${Maya1Thumbnail} 600w, ${Maya1} 1200w`,
-        },
-        title: "MAYA I",
-        type: "digital",
-        year: "2017",
-    },
-    {
-        alt: "Abstract collage of marble and terracotta tiles with a single human eye and white rope.",
-        aspectRatio: "2/3",
-        image: {
-            src: Maya2,
-            srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
-        },
-        parallax: {
-            strength: 0.01,
-            kind: "layers",
-            background: Maya2Back,
-            backgroundDepthMap: Maya2BackDepth,
-            foreground: Maya2Front,
-            foregroundDepthMap: Maya2FrontDepth,
-        },
-        print: {
-            preview: Maya2Preview,
-            sizes: [
-                { width: 30, height: 45, price: 180, edition: 15 },
-                { width: 40, height: 60, price: 300, edition: 10 },
-                { width: 60, height: 90, price: 500, edition: 5 },
-            ],
-        },
-        title: "MAYA II",
         type: "digital",
         year: "2017",
     },
@@ -563,6 +540,29 @@ export const artworkData: ArtworkData[] = [
         title: "APOPHENIA",
         type: "digital",
         year: "2016",
+    },
+    {
+        alt: "3D render of an ornate metallic mask with filigree and spikes in warm golden light.",
+        aspectRatio: "3/4",
+        image: {
+            src: XVII,
+            srcSet: `${XVIIThumbnail} 600w, ${XVII} 1200w`,
+        },
+        parallax: {
+            kind: "single",
+            depthMap: XVIIDepth,
+        },
+        print: {
+            preview: XVIIPreview,
+            sizes: [
+                { width: 30, height: 40, price: 180, edition: 15 },
+                { width: 45, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 80, price: 500, edition: 5 },
+            ],
+        },
+        title: "XVII",
+        type: "render",
+        year: "2022",
     },
     {
         alt: "Portrait of a young woman with long light brown hair in a black turtleneck against a dark background.",
