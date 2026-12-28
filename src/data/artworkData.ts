@@ -37,6 +37,7 @@ import BiancaPreview from "assets/artworks/bianca/bianca_preview.jpg";
 import BiancaThumbnail from "assets/artworks/bianca/bianca_thumbnail.jpg";
 
 import Consciousness from "assets/artworks/consciousness/consciousness.jpg";
+import ConsciousnessPreview from "assets/artworks/consciousness/consciousness_preview.jpg";
 import ConsciousnessThumbnail from "assets/artworks/consciousness/consciousness_thumbnail.jpg";
 import ConsciousnessVideo from "assets/artworks/consciousness/consciousness.mp4";
 import ConsciousnessAudio from "assets/artworks/consciousness/consciousness.ogg";
@@ -91,6 +92,7 @@ import Maya1Preview from "assets/artworks/maya_1/maya_1_preview.jpg";
 import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 
 import Maya2 from "assets/artworks/maya_2/maya_2.jpg";
+import Maya2Preview from "assets/artworks/maya_2/maya_2_preview.jpg";
 import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
 
 import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
@@ -464,10 +466,18 @@ export const artworkData: ArtworkData[] = [
     },
     {
         alt: "Collage of small square tiles like a stained-glass window, showing fragments of a face.",
-        aspectRatio: "7/10",
+        aspectRatio: "5/7",
         image: {
             src: Maya2,
             srcSet: `${Maya2Thumbnail} 600w, ${Maya2} 1200w`,
+        },
+        print: {
+            preview: Maya2Preview,
+            sizes: [
+                { width: 30, height: 42, price: 180, edition: 15 },
+                { width: 42, height: 59, price: 300, edition: 10 },
+                { width: 60, height: 84, price: 500, edition: 5 },
+            ],
         },
         title: "MAYA II",
         type: "digital",
@@ -479,6 +489,14 @@ export const artworkData: ArtworkData[] = [
         image: {
             src: Consciousness,
             srcSet: `${ConsciousnessThumbnail} 600w, ${Consciousness} 1200w`,
+        },
+        print: {
+            preview: ConsciousnessPreview,
+            sizes: [
+                { width: 30, height: 45, price: 180, edition: 15 },
+                { width: 40, height: 60, price: 300, edition: 10 },
+                { width: 60, height: 90, price: 500, edition: 5 },
+            ],
         },
         title: "CONSCIOUSNESS",
         type: "digital",
