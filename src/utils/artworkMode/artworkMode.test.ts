@@ -53,13 +53,18 @@ describe("getActiveMode", () => {
         expect(getActiveMode(withParallax, "motion", false)).toBe("still");
     });
 
+    it("falls back from depth to motion if the artwork has a video", () => {
+        expect(getActiveMode(withVideo, "depth", true)).toBe("motion");
+        expect(getActiveMode(withVideo, "depth", false)).toBe("motion");
+    });
+
     it("falls back to still for artworks without parallax or video", () => {
         expect(getActiveMode(plain, "motion", true)).toBe("still");
         expect(getActiveMode(plain, "depth", true)).toBe("still");
     });
 
-    it("never goes up from the selected mode", () => {
+    it("never leaves a selected still", () => {
         expect(getActiveMode(withBoth, "still", true)).toBe("still");
-        expect(getActiveMode(withBoth, "depth", true)).toBe("depth");
+        expect(getActiveMode(withVideo, "still", true)).toBe("still");
     });
 });
