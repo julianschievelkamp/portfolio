@@ -512,6 +512,8 @@ export const artworkData: ArtworkData[] = [
             thumbnailMargin: "-2% 0 0",
         },
         parallax: {
+            focus: 0.7,
+            strength: 0.025,
             kind: "layers",
             background: TranscendingEgoBack,
             backgroundDepthMap: TranscendingEgoBackDepth,
