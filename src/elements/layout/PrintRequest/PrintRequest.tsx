@@ -15,7 +15,7 @@ import {
 } from "./PrintRequest.styles";
 import RequestForm from "./RequestForm/RequestForm";
 
-// Rendered beside the popup dialog: nested dialogs would pass their close events up to it
+// Rendered beside the lightbox dialog: nested dialogs would pass their close events up to it
 const PrintRequest = () => {
     const activeIndex = useStore((state) => state.activeIndex);
     const printRequestOpen = useStore((state) => state.printRequestOpen);

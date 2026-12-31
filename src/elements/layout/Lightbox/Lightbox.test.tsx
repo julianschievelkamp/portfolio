@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useStore } from "hooks/useStore";
 
-import Popup from "./Popup";
+import Lightbox from "./Lightbox";
 
 // Opening, closing and swapping are tested in their hooks
 vi.mock("hooks/useArtworkSwap/useArtworkSwap", () => ({
@@ -15,17 +15,17 @@ vi.mock("hooks/useDialogOverlay/useDialogOverlay", () => ({
 vi.mock("./Slider/Slider", () => ({
     default: () => <div data-testid="slider" />,
 }));
-vi.mock("./ActiveArtwork/ActiveArtwork", () => ({
+vi.mock("./Artwork/Artwork", () => ({
     default: () => <div data-testid="active-artwork" />,
 }));
 
-describe("Popup", () => {
+describe("Lightbox", () => {
     beforeEach(() => {
-        useStore.setState({ popupOpen: true });
+        useStore.setState({ lightboxOpen: true });
     });
 
     it("renders a named dialog", () => {
-        render(<Popup />);
+        render(<Lightbox />);
         // The dialog is only opened by useDialogOverlay
         document.querySelector("dialog")?.showModal();
 
@@ -34,21 +34,21 @@ describe("Popup", () => {
         ).toBeInTheDocument();
     });
 
-    it("renders the slider only after the popup was opened once", () => {
-        useStore.setState({ popupOpen: false });
-        render(<Popup />);
+    it("renders the slider only after the lightbox was opened once", () => {
+        useStore.setState({ lightboxOpen: false });
+        render(<Lightbox />);
 
         expect(screen.queryByTestId("slider")).not.toBeInTheDocument();
 
-        act(() => useStore.setState({ popupOpen: true }));
+        act(() => useStore.setState({ lightboxOpen: true }));
         expect(screen.getByTestId("slider")).toBeInTheDocument();
 
-        act(() => useStore.setState({ popupOpen: false }));
+        act(() => useStore.setState({ lightboxOpen: false }));
         expect(screen.getByTestId("slider")).toBeInTheDocument();
     });
 
     it("closes through the store on ESC instead of closing immediately", () => {
-        render(<Popup />);
+        render(<Lightbox />);
         const dialog = document.querySelector("dialog") as HTMLDialogElement;
 
         const event = new Event("cancel", { cancelable: true });
@@ -57,28 +57,28 @@ describe("Popup", () => {
         });
 
         expect(event.defaultPrevented).toBe(true);
-        expect(useStore.getState().popupOpen).toBe(false);
+        expect(useStore.getState().lightboxOpen).toBe(false);
     });
 
     it("updates the store when the dialog closes itself, e.g. via ESC", () => {
-        render(<Popup />);
+        render(<Lightbox />);
         const dialog = document.querySelector("dialog") as HTMLDialogElement;
         dialog.showModal();
 
         act(() => dialog.close());
 
-        expect(useStore.getState().popupOpen).toBe(false);
+        expect(useStore.getState().lightboxOpen).toBe(false);
     });
 
     // The backdrop has neither role nor label, it is the first child of the dialog
     const getBackdrop = () =>
         document.querySelector("dialog")?.firstElementChild as HTMLElement;
 
-    it("closes the popup via the backdrop", () => {
-        render(<Popup />);
+    it("closes the lightbox via the backdrop", () => {
+        render(<Lightbox />);
 
         act(() => getBackdrop().click());
 
-        expect(useStore.getState().popupOpen).toBe(false);
+        expect(useStore.getState().lightboxOpen).toBe(false);
     });
 });

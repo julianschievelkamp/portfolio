@@ -24,7 +24,7 @@ const variables = css`
     --border-total: calc(var(--border-width) * 2);
 `;
 
-export const ArtworkWrapper = styled.div`
+export const StyledArtwork = styled.div`
     ${variables}
 
     position: relative;
@@ -80,7 +80,7 @@ export const Figure = styled.figure<{ $isArtworkRevealed: boolean }>`
     }
 `;
 
-export const Artwork = styled.div`
+export const ArtworkWrapper = styled.div`
     border: var(--border-width) solid transparent;
     position: relative;
     overflow: clip;

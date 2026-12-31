@@ -6,12 +6,12 @@ import { useArtworkLoad } from "hooks/useArtworkLoad/useArtworkLoad";
 import { usePinchZoom } from "hooks/usePinchZoom/usePinchZoom";
 import { useStore } from "hooks/useStore";
 
-import { Artwork, Figure, ArtworkWrapper } from "./ActiveArtwork.styles";
+import { ArtworkWrapper, Figure, StyledArtwork } from "./Artwork.styles";
 import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
 
-const ActiveArtwork = () => {
-    const popupOpen = useStore((state) => state.popupOpen);
+const Artwork = () => {
+    const lightboxOpen = useStore((state) => state.lightboxOpen);
     const isMuted = useStore((state) => state.isMuted);
     const printRequestOpen = useStore((state) => state.printRequestOpen);
 
@@ -22,16 +22,16 @@ const ActiveArtwork = () => {
     const activeMode = useArtworkMode(loadedArtwork);
 
     // The print request covers the artwork, so its effects rest meanwhile
-    const isPlaying = popupOpen && !printRequestOpen;
+    const isPlaying = lightboxOpen && !printRequestOpen;
 
     if (!loadedArtwork) return null;
 
     return (
-        <ArtworkWrapper>
+        <StyledArtwork>
             <Figure $isArtworkRevealed={isArtworkRevealed}>
                 <ClickAreas />
 
-                <Artwork ref={pinchZoomRef}>
+                <ArtworkWrapper ref={pinchZoomRef}>
                     <Image
                         alt={loadedArtwork.alt}
                         src={loadedArtwork.image.src}
@@ -58,12 +58,12 @@ const ActiveArtwork = () => {
                             src={loadedArtwork.video.src}
                         />
                     )}
-                </Artwork>
+                </ArtworkWrapper>
 
                 <Caption loadedArtwork={loadedArtwork} />
             </Figure>
-        </ArtworkWrapper>
+        </StyledArtwork>
     );
 };
 
-export default ActiveArtwork;
+export default Artwork;

@@ -24,7 +24,7 @@ const page = {
 
 describe("App", () => {
     beforeEach(() => {
-        useStore.setState({ sidebarOpen: false, popupOpen: false });
+        useStore.setState({ sidebarOpen: false, lightboxOpen: false });
         vi.mocked(useMediaQuery).mockReturnValue(false);
     });
 
@@ -49,35 +49,35 @@ describe("App", () => {
         {
             name: "sidebar closed on mobile",
             sidebar: false,
-            popup: false,
+            lightbox: false,
             desktop: false,
             inert: false,
         },
         {
             name: "sidebar open on desktop",
             sidebar: true,
-            popup: false,
+            lightbox: false,
             desktop: true,
             inert: false,
         },
         {
             name: "sidebar open on mobile",
             sidebar: true,
-            popup: false,
+            lightbox: false,
             desktop: false,
             inert: true,
         },
         {
-            name: "popup open",
+            name: "lightbox open",
             sidebar: false,
-            popup: true,
+            lightbox: true,
             desktop: true,
             inert: true,
         },
     ])(
         "sets inert on the page to $inert with $name",
-        ({ desktop, inert, popup, sidebar }) => {
-            useStore.setState({ sidebarOpen: sidebar, popupOpen: popup });
+        ({ desktop, inert, lightbox, sidebar }) => {
+            useStore.setState({ sidebarOpen: sidebar, lightboxOpen: lightbox });
             vi.mocked(useMediaQuery).mockReturnValue(desktop);
             render(
                 <App page={page}>

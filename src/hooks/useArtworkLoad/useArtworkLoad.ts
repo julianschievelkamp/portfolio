@@ -6,7 +6,7 @@ import { useArtworkPreload } from "hooks/useArtworkPreload/useArtworkPreload";
 import { useStore } from "hooks/useStore";
 
 export const useArtworkLoad = () => {
-    const popupOpen = useStore((state) => state.popupOpen);
+    const lightboxOpen = useStore((state) => state.lightboxOpen);
     const activeIndex = useStore((state) => state.activeIndex);
 
     const activeArtwork = artworkData[activeIndex];
@@ -20,12 +20,12 @@ export const useArtworkLoad = () => {
         !!loadedArtwork && loadedImage === loadedArtwork.image.src;
     // The selected artwork is displayed and its image is fully loaded
     const isArtworkReady =
-        popupOpen && isImageLoaded && loadedArtwork === activeArtwork;
+        lightboxOpen && isImageLoaded && loadedArtwork === activeArtwork;
 
     useArtworkNeighbors(activeIndex, isArtworkReady);
 
-    // Reset on closing so the ActiveArtwork fades in again the next time it opens
-    if (!popupOpen && isArtworkRevealed) {
+    // Reset on closing so the Artwork fades in again the next time it opens
+    if (!lightboxOpen && isArtworkRevealed) {
         setIsArtworkRevealed(false);
     }
 

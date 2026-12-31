@@ -25,10 +25,10 @@ interface AppProps {
 const App = ({ children, page }: AppProps) => {
     const isMd = useMediaQuery(queries.md);
     const sidebarOpen = useStore((state) => state.sidebarOpen);
-    const popupOpen = useStore((state) => state.popupOpen);
+    const lightboxOpen = useStore((state) => state.lightboxOpen);
 
     const isZoomed = useVisualViewport();
-    const isPageLocked = popupOpen || (!isMd && sidebarOpen);
+    const isPageLocked = lightboxOpen || (!isMd && sidebarOpen);
 
     useDocumentAttribute("html", ZOOMED_ATTRIBUTE, isZoomed);
     useDocumentAttribute("html", PAGE_LOCKED_ATTRIBUTE, isPageLocked);

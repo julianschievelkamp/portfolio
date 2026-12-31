@@ -8,8 +8,8 @@ import { useStore } from "hooks/useStore";
 import Portfolio from "./Portfolio";
 
 vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
-vi.mock("elements/layout/Popup/Popup", () => ({
-    default: () => <div data-testid="popup" />,
+vi.mock("elements/layout/Lightbox/Lightbox", () => ({
+    default: () => <div data-testid="lightbox" />,
 }));
 vi.mock("elements/layout/PrintRequest/PrintRequest", () => ({
     default: () => <div data-testid="print-request" />,
@@ -19,12 +19,12 @@ describe("Portfolio", () => {
     beforeEach(() => {
         useStore.setState({
             activeIndex: 0,
-            popupOpen: false,
+            lightboxOpen: false,
             sidebarOpen: false,
         });
     });
 
-    it("selects the artwork and opens the popup on click", async () => {
+    it("selects the artwork and opens the lightbox on click", async () => {
         render(<Portfolio />);
 
         await userEvent.click(
@@ -34,14 +34,16 @@ describe("Portfolio", () => {
         );
 
         expect(useStore.getState().activeIndex).toBe(2);
-        expect(useStore.getState().popupOpen).toBe(true);
+        expect(useStore.getState().lightboxOpen).toBe(true);
     });
 
-    it("renders the print request outside of the popup", () => {
+    it("renders the print request outside of the lightbox", () => {
         render(<Portfolio />);
 
         const printRequest = screen.getByTestId("print-request");
         expect(printRequest).toBeInTheDocument();
-        expect(screen.getByTestId("popup").contains(printRequest)).toBe(false);
+        expect(screen.getByTestId("lightbox").contains(printRequest)).toBe(
+            false,
+        );
     });
 });

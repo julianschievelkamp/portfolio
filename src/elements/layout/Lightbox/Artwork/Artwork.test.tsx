@@ -8,7 +8,7 @@ import { useArtworkLoad } from "hooks/useArtworkLoad/useArtworkLoad";
 import { useArtworkMode } from "hooks/useArtworkMode/useArtworkMode";
 import { useStore } from "hooks/useStore";
 
-import ActiveArtwork from "./ActiveArtwork";
+import Artwork from "./Artwork";
 
 // Loading, reveal and mode logic are tested in their hooks
 vi.mock("hooks/useArtworkLoad/useArtworkLoad", () => ({
@@ -49,14 +49,14 @@ const renderArtwork = (
     });
     vi.mocked(useArtworkMode).mockReturnValue(mode);
 
-    return render(<ActiveArtwork />);
+    return render(<Artwork />);
 };
 
-describe("ActiveArtwork", () => {
+describe("Artwork", () => {
     beforeEach(() => {
         setLoadedImage.mockClear();
         useStore.setState({
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: false,
             isMuted: true,
         });
@@ -110,56 +110,56 @@ describe("ActiveArtwork", () => {
         {
             effect: "video",
             mode: "motion",
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: false,
             active: true,
         },
         {
             effect: "video",
             mode: "motion",
-            popupOpen: false,
+            lightboxOpen: false,
             printRequestOpen: false,
             active: false,
         },
         {
             effect: "video",
             mode: "motion",
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: true,
             active: false,
         },
         {
             effect: "video",
             mode: "still",
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: false,
             active: false,
         },
         {
             effect: "depth",
             mode: "depth",
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: false,
             active: true,
         },
         {
             effect: "depth",
             mode: "still",
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: false,
             active: false,
         },
         {
             effect: "depth",
             mode: "depth",
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: true,
             active: false,
         },
     ] as const)(
-        "sets the $effect active to $active in $mode mode (popup open: $popupOpen, print request open: $printRequestOpen)",
-        ({ active, effect, mode, popupOpen, printRequestOpen }) => {
-            useStore.setState({ popupOpen, printRequestOpen });
+        "sets the $effect active to $active in $mode mode (lightbox open: $lightboxOpen, print request open: $printRequestOpen)",
+        ({ active, effect, mode, lightboxOpen, printRequestOpen }) => {
+            useStore.setState({ lightboxOpen, printRequestOpen });
             renderArtwork(effect === "video" ? video : withParallax, { mode });
 
             const element =

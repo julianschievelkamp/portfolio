@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import { contentData } from "data/contentData";
 import { artworkData } from "data/artworkData";
 import Headline from "elements/components/Headline/Headline";
-import Popup from "elements/layout/Popup/Popup";
+import Lightbox from "elements/layout/Lightbox/Lightbox";
 import { useStore } from "hooks/useStore";
 import PrintRequest from "elements/layout/PrintRequest/PrintRequest";
 
@@ -12,15 +12,15 @@ import PortfolioThumbnail from "./PortfolioThumbnail/PortfolioThumbnail";
 
 const Portfolio = () => {
     const setActiveIndex = useStore((state) => state.setActiveIndex);
-    const setPopupOpen = useStore((state) => state.setPopupOpen);
+    const setLightboxOpen = useStore((state) => state.setLightboxOpen);
 
     // Referentially stable so the memoized thumbnails do not re-render
     const handleSelect = useCallback(
         (index: number) => {
             setActiveIndex(index);
-            setPopupOpen(true);
+            setLightboxOpen(true);
         },
-        [setActiveIndex, setPopupOpen],
+        [setActiveIndex, setLightboxOpen],
     );
 
     return (
@@ -41,7 +41,7 @@ const Portfolio = () => {
                 </PortfolioGrid>
             </PortfolioSection>
 
-            <Popup />
+            <Lightbox />
 
             <PrintRequest />
         </>

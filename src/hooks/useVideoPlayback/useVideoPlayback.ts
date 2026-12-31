@@ -54,7 +54,7 @@ export const useVideoPlayback = (
         return () => video.removeEventListener("playing", handlePlaying);
     }, [videoRef]);
 
-    // An active video starts automatically, an inactive one (e.g. when the popup is closed) is paused
+    // An active video starts automatically, an inactive one (e.g. when the lightbox is closed) is paused
     useEffect(() => {
         const video = videoRef.current;
 
@@ -69,7 +69,7 @@ export const useVideoPlayback = (
     }, [isActive, videoRef]);
 
     // The audio starts at the video position and then loops independently.
-    // Without a click (autoplay, closing the popup, unmount) it fades in and out slowly.
+    // Without a click (autoplay, closing the lightbox, unmount) it fades in and out slowly.
     useEffect(() => {
         const video = videoRef.current;
 

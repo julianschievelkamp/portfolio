@@ -3,12 +3,12 @@ import { styled } from "styled-components";
 import Button from "elements/components/Button/Button";
 import {
     PINCHING_ATTRIBUTE,
-    POPUP_VISIBLE_ATTRIBUTE,
+    LIGHTBOX_VISIBLE_ATTRIBUTE,
     ZOOMED_ATTRIBUTE,
 } from "styles/global";
 import { transition } from "styles/variables";
 
-export const StyledPopup = styled.dialog`
+export const StyledLightbox = styled.dialog`
     position: fixed;
     top: 0;
     left: 0;
@@ -35,7 +35,7 @@ export const StyledPopup = styled.dialog`
     opacity: 0;
     transition: opacity ${transition.defaultExit};
 
-    &[${POPUP_VISIBLE_ATTRIBUTE}="true"] {
+    &[${LIGHTBOX_VISIBLE_ATTRIBUTE}="true"] {
         opacity: 1;
         transition: opacity ${transition.default};
     }
@@ -58,7 +58,7 @@ export const Background = styled.div`
         opacity ${transition.defaultExit},
         background-color ${transition.defaultExit};
 
-    html:has([${POPUP_VISIBLE_ATTRIBUTE}="true"]) & {
+    html:has([${LIGHTBOX_VISIBLE_ATTRIBUTE}="true"]) & {
         opacity: 1;
         transition:
             opacity ${transition.default},

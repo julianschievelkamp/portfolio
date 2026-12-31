@@ -106,7 +106,7 @@ const getIdleDrift = (time: number): Tilt => ({
 
 // Renders the parallax effect into the canvas. Follows the mouse on desktop and the tilt
 // sensor on phones. Callback ref, since everything is set up and cleaned up with the canvas.
-// Activating zooms the effect in, deactivating (e.g. closing the popup) zooms it out again.
+// Activating zooms the effect in, deactivating (e.g. closing the lightbox) zooms it out again.
 // Only then does it stop, so the canvas matches the regular image exactly at that moment.
 export const useParallaxEffect = (
     image: string,

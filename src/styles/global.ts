@@ -6,7 +6,7 @@ import { transition } from "./variables";
 export const PAGE_LOCKED_ATTRIBUTE = "data-page-locked";
 export const ZOOMED_ATTRIBUTE = "data-zoomed";
 export const PINCHING_ATTRIBUTE = "data-pinching";
-export const POPUP_VISIBLE_ATTRIBUTE = "data-popup";
+export const LIGHTBOX_VISIBLE_ATTRIBUTE = "data-lightbox";
 export const PRINT_REQUEST_VISIBLE_ATTRIBUTE = "data-print-request";
 
 export default createGlobalStyle`

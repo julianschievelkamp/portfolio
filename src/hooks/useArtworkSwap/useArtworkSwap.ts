@@ -16,15 +16,15 @@ const showRelative = (offset: number) => {
 };
 
 export const useArtworkSwap = (
-    popupRef: RefObject<HTMLDialogElement | null>,
+    lightboxRef: RefObject<HTMLDialogElement | null>,
 ) => {
     const isMobileLandscape = useMediaQuery(queries.mobileLandscape);
-    const popupOpen = useStore((state) => state.popupOpen);
+    const lightboxOpen = useStore((state) => state.lightboxOpen);
     const printRequestOpen = useStore((state) => state.printRequestOpen);
 
     useEffect(() => {
         // The print request needs the arrow keys for its size options and inputs
-        if (!popupOpen || printRequestOpen) return;
+        if (!lightboxOpen || printRequestOpen) return;
 
         // Touch coordinates are only read in event handlers and need no rendering
         let touchStart: number | null = null;
@@ -77,7 +77,7 @@ export const useArtworkSwap = (
             showRelative(e.key === prevKey ? -1 : 1);
 
             // Always focus the dialog after an image change via keyboard
-            popupRef.current?.focus({ preventScroll: true });
+            lightboxRef.current?.focus({ preventScroll: true });
         };
 
         document.addEventListener("keydown", onKeyDown);
@@ -97,5 +97,5 @@ export const useArtworkSwap = (
             document.removeEventListener("touchmove", onTouchMove);
             document.removeEventListener("touchend", onTouchEnd);
         };
-    }, [popupOpen, printRequestOpen, isMobileLandscape, popupRef]);
+    }, [lightboxOpen, printRequestOpen, isMobileLandscape, lightboxRef]);
 };

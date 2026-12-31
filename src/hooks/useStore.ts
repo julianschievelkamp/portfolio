@@ -11,7 +11,7 @@ interface State {
     activeIndex: number;
     selectedMode: ArtworkMode | null;
     isMuted: boolean;
-    popupOpen: boolean;
+    lightboxOpen: boolean;
     printRequestOpen: boolean;
     sidebarOpen: boolean;
 }
@@ -20,7 +20,7 @@ interface Actions {
     setActiveIndex: (index: number) => void;
     setSelectedMode: (mode: ArtworkMode) => void;
     setIsMuted: (isMuted: boolean) => void;
-    setPopupOpen: (open: boolean) => void;
+    setLightboxOpen: (open: boolean) => void;
     setPrintRequestOpen: (open: boolean) => void;
     setSidebarOpen: (open: boolean) => void;
 }
@@ -29,7 +29,7 @@ export const useStore = create<State & Actions>((set) => ({
     activeIndex: -1,
     selectedMode: null,
     isMuted: true,
-    popupOpen: false,
+    lightboxOpen: false,
     printRequestOpen: false,
     sidebarOpen: false,
 
@@ -44,12 +44,12 @@ export const useStore = create<State & Actions>((set) => ({
 
     setIsMuted: (isMuted) => set({ isMuted }),
 
-    // The print request only exists inside the popup
-    setPopupOpen: (open) =>
+    // The print request only exists inside the lightbox
+    setLightboxOpen: (open) =>
         set(
             open
-                ? { popupOpen: true }
-                : { popupOpen: false, printRequestOpen: false },
+                ? { lightboxOpen: true }
+                : { lightboxOpen: false, printRequestOpen: false },
         ),
 
     setPrintRequestOpen: (open) => set({ printRequestOpen: open }),

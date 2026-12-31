@@ -4,40 +4,40 @@ import Icon from "elements/components/Icon/Icon";
 import { useArtworkSwap } from "hooks/useArtworkSwap/useArtworkSwap";
 import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
-import { POPUP_VISIBLE_ATTRIBUTE } from "styles/global";
+import { LIGHTBOX_VISIBLE_ATTRIBUTE } from "styles/global";
 
-import ActiveArtwork from "./ActiveArtwork/ActiveArtwork";
+import Artwork from "./Artwork/Artwork";
 import {
     Background,
     CloseArea,
     CloseButton,
-    StyledPopup,
-} from "./Popup.styles";
+    StyledLightbox,
+} from "./Lightbox.styles";
 import Slider from "./Slider/Slider";
 
-const Popup = () => {
-    const setPopupOpen = useStore((state) => state.setPopupOpen);
-    const popupOpen = useStore((state) => state.popupOpen);
+const Lightbox = () => {
+    const setLightboxOpen = useStore((state) => state.setLightboxOpen);
+    const lightboxOpen = useStore((state) => state.lightboxOpen);
 
-    const [hasBeenOpened, setHasBeenOpened] = useState(popupOpen);
+    const [hasBeenOpened, setHasBeenOpened] = useState(lightboxOpen);
 
-    if (popupOpen && !hasBeenOpened) {
+    if (lightboxOpen && !hasBeenOpened) {
         setHasBeenOpened(true);
     }
 
-    const popupRef = useRef<HTMLDialogElement>(null);
+    const lightboxRef = useRef<HTMLDialogElement>(null);
 
-    useDialogOverlay(popupRef, popupOpen, POPUP_VISIBLE_ATTRIBUTE);
-    useArtworkSwap(popupRef);
+    useDialogOverlay(lightboxRef, lightboxOpen, LIGHTBOX_VISIBLE_ATTRIBUTE);
+    useArtworkSwap(lightboxRef);
 
-    const close = () => setPopupOpen(false);
+    const close = () => setLightboxOpen(false);
 
     return (
         <>
             <Background />
 
-            <StyledPopup
-                ref={popupRef}
+            <StyledLightbox
+                ref={lightboxRef}
                 aria-label="View artwork"
                 tabIndex={-1}
                 // Keeps the store in sync in case the dialog closes otherwise
@@ -54,12 +54,12 @@ const Popup = () => {
                     <Icon name="close" size="1.5rem" padding="0.75rem" />
                 </CloseButton>
 
-                <ActiveArtwork />
+                <Artwork />
 
                 {hasBeenOpened && <Slider />}
-            </StyledPopup>
+            </StyledLightbox>
         </>
     );
 };
 
-export default Popup;
+export default Lightbox;

@@ -32,7 +32,7 @@ const renderRevealed = async () => {
 
 describe("useArtworkLoad", () => {
     beforeEach(() => {
-        useStore.setState({ activeIndex: 1, popupOpen: true });
+        useStore.setState({ activeIndex: 1, lightboxOpen: true });
         vi.mocked(useArtworkPreload).mockReturnValue(video);
     });
 
@@ -74,8 +74,8 @@ describe("useArtworkLoad", () => {
         expect(result.current.isArtworkRevealed).toBe(false);
     });
 
-    it("stays hidden while the popup is closed", async () => {
-        useStore.setState({ popupOpen: false });
+    it("stays hidden while the lightbox is closed", async () => {
+        useStore.setState({ lightboxOpen: false });
         const { result } = renderHook(() => useArtworkLoad());
 
         act(() => result.current.setLoadedImage(video.image.src));
@@ -87,11 +87,11 @@ describe("useArtworkLoad", () => {
     it("hides on closing and reveals again on the next opening", async () => {
         const { result } = await renderRevealed();
 
-        act(() => useStore.setState({ popupOpen: false }));
+        act(() => useStore.setState({ lightboxOpen: false }));
         expect(result.current.isArtworkRevealed).toBe(false);
 
         // The image is already loaded, so there is no further load event
-        act(() => useStore.setState({ popupOpen: true }));
+        act(() => useStore.setState({ lightboxOpen: true }));
         expect(result.current.isArtworkRevealed).toBe(false);
         await waitFor(() =>
             expect(result.current.isArtworkRevealed).toBe(true),

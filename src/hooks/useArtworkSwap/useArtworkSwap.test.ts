@@ -26,16 +26,16 @@ describe("useArtworkSwap", () => {
     let dialog: HTMLDialogElement;
 
     const renderSwap = () => {
-        const popupRef = { current: dialog };
+        const lightboxRef = { current: dialog };
 
-        return renderHook(() => useArtworkSwap(popupRef));
+        return renderHook(() => useArtworkSwap(lightboxRef));
     };
 
     beforeEach(() => {
         dialog = document.createElement("dialog");
         useStore.setState({
             activeIndex: 1,
-            popupOpen: true,
+            lightboxOpen: true,
             printRequestOpen: false,
         });
         vi.mocked(useMediaQuery).mockReturnValue(false);
@@ -147,8 +147,8 @@ describe("useArtworkSwap", () => {
         expect(getIndex()).toBe(1);
     });
 
-    it("does nothing while the popup is closed", () => {
-        useStore.setState({ popupOpen: false });
+    it("does nothing while the lightbox is closed", () => {
+        useStore.setState({ lightboxOpen: false });
         renderSwap();
 
         fireEvent.keyDown(document, { key: "ArrowRight" });
