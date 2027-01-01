@@ -437,7 +437,7 @@ export const artworkData: ArtworkData[] = [
         },
         title: "MIMIKRY",
         type: "analog",
-        year: "2018",
+        year: "2027",
     },
     {
         alt: "Abstract collage of marble and terracotta tiles with a single human eye and white rope.",
@@ -484,7 +484,7 @@ export const artworkData: ArtworkData[] = [
         title: "MAYA II",
         type: "digital",
         video: { src: Maya2Video, audioSrc: Maya2Audio },
-        year: "2017",
+        year: "2017 / 2027",
     },
     {
         alt: "Person hidden behind a red oriental carpet, one hand reaching out holding a red mask.",
