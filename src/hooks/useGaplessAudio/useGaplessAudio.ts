@@ -9,11 +9,12 @@ export const FADE_SECONDS: Record<AudioFade, number> = {
     short: 0.02,
     long: 0.3,
 };
-// Duration of the crossfade between the end and start of the loop in seconds (adjustable for testing)
-const CROSSFADE_SECONDS = 0.1;
-// How far ahead runs are scheduled and how often rescheduling happens
-const LOOKAHEAD_SECONDS = 20;
-const SCHEDULER_INTERVAL_MS = 1000;
+// Overlap of the old and new position when the audio is realigned with the video
+const RESYNC_FADE_SECONDS = 0.05;
+// Deviations below this are not perceived as out of sync
+const MAX_DRIFT_SECONDS = 0.05;
+// A single deviation may just be a hiccup of the video (e.g. at its loop point)
+const DRIFTS_BEFORE_RESYNC = 2;
 
 // The Audio Session API (Safari 16.4+) is not yet part of the TypeScript DOM types
 interface AudioSession {
@@ -28,15 +29,13 @@ interface AudioSession {
 
 type NavigatorWithAudioSession = Navigator & { audioSession?: AudioSession };
 
-interface PlayingSource {
-    gain: GainNode;
-    source: AudioBufferSourceNode;
-}
-
-// A running loop consists of several scheduled runs that crossfade
 interface PlayingLoop {
-    timer: ReturnType<typeof setInterval>;
-    voices: Set<PlayingSource>;
+    buffer: AudioBuffer;
+    driftCount: number;
+    gain: GainNode;
+    // Context time at which the file would have started at position 0
+    origin: number;
+    source: AudioBufferSourceNode;
 }
 
 // One AudioContext is shared by all videos. Safari only unlocks a context within a click,
@@ -64,10 +63,70 @@ export const unlockAudio = () => {
         .catch(() => undefined);
 };
 
+// Time until a scheduled sample is actually heard, e.g. noticeable with Bluetooth headphones
+const getLatency = (context: AudioContext) =>
+    context.outputLatency || context.baseLatency || 0;
+
+// Starts an endless loop so that the given position (seconds) is heard right now
+const startLoop = (
+    context: AudioContext,
+    buffer: AudioBuffer,
+    position: number,
+    fadeSeconds: number,
+): PlayingLoop => {
+    const now = context.currentTime;
+    const offset = (position + getLatency(context)) % buffer.duration;
+
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(1, now + fadeSeconds);
+
+    source.connect(gain);
+    gain.connect(context.destination);
+    source.onended = () => {
+        source.disconnect();
+        gain.disconnect();
+    };
+    source.start(now, offset);
+
+    return { buffer, driftCount: 0, gain, origin: now - offset, source };
+};
+
+const stopLoop = (
+    context: AudioContext,
+    { gain, source }: PlayingLoop,
+    fadeSeconds: number,
+) => {
+    const now = context.currentTime;
+    const stopTime = now + fadeSeconds;
+
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
+    gain.gain.linearRampToValueAtTime(0, stopTime);
+    source.stop(stopTime);
+};
+
+// Distance from the audible audio position to the video position in seconds.
+// Measured the short way around the loop, so 0.1 s and 14.9 s of a 15 s file are 0.2 s apart.
+const getDrift = (
+    context: AudioContext,
+    { buffer: { duration }, origin }: PlayingLoop,
+    position: number,
+) => {
+    const heard = context.currentTime - origin - getLatency(context);
+    const drift = (position - heard) % duration;
+
+    return drift - duration * Math.round(drift / duration);
+};
+
 // Plays an audio file in a gapless loop (Web Audio API).
 // Depending on the browser, an <audio loop> element produces an audible pause at the loop point.
-// Each run is scheduled individually and crossfaded with the next one,
-// so files with a silent ending also blend into each other cleanly.
+// The file repeats sample-accurately without a crossfade, so it has to loop seamlessly by itself
+// and be exactly as long as its video.
 export const useGaplessAudio = (src?: string) => {
     const contextRef = useRef<AudioContext | null>(null);
     const bufferPromiseRef = useRef<Promise<AudioBuffer | null> | null>(null);
@@ -82,19 +141,8 @@ export const useGaplessAudio = (src?: string) => {
         const playing = playingRef.current;
         if (!playing || !context) return;
 
-        clearInterval(playing.timer);
-
-        const now = context.currentTime;
-        const stopTime = now + FADE_SECONDS[fade];
-
-        // All runs fade out on detached references, a new start is possible immediately
-        playing.voices.forEach(({ gain, source }) => {
-            gain.gain.cancelScheduledValues(now);
-            gain.gain.setValueAtTime(gain.gain.value, now);
-            gain.gain.linearRampToValueAtTime(0, stopTime);
-            source.stop(stopTime);
-        });
-
+        // The loop fades out on a detached reference, a new start is possible immediately
+        stopLoop(context, playing, FADE_SECONDS[fade]);
         playingRef.current = null;
     }, []);
 
@@ -135,70 +183,46 @@ export const useGaplessAudio = (src?: string) => {
                 if (request !== requestRef.current) return;
             }
 
-            const voices = new Set<PlayingSource>();
-            let nextStart = context.currentTime;
-            let nextOffset = getOffset() % buffer.duration;
-            let nextFadeIn = FADE_SECONDS[fade];
-
-            // Schedules a run from the offset. Its end fades out while the next one fades in.
-            const scheduleVoice = () => {
-                const remaining = buffer.duration - nextOffset;
-                const crossfade = Math.min(CROSSFADE_SECONDS, remaining);
-                const startTime = nextStart;
-                const endTime = startTime + remaining;
-                // Starting shortly before the end of the file must not fade in past the end
-                const fadeIn = Math.min(nextFadeIn, remaining);
-                const fadeOutStart = Math.max(
-                    endTime - crossfade,
-                    startTime + fadeIn,
-                );
-
-                const source = context.createBufferSource();
-                source.buffer = buffer;
-
-                const gain = context.createGain();
-                gain.gain.setValueAtTime(0, startTime);
-                gain.gain.linearRampToValueAtTime(1, startTime + fadeIn);
-                gain.gain.setValueAtTime(1, fadeOutStart);
-                gain.gain.linearRampToValueAtTime(0, endTime);
-
-                source.connect(gain);
-                gain.connect(context.destination);
-                source.start(startTime, nextOffset);
-                source.stop(endTime);
-
-                const voice = { source, gain };
-                voices.add(voice);
-                source.onended = () => {
-                    source.disconnect();
-                    gain.disconnect();
-                    voices.delete(voice);
-                };
-
-                // The next run already begins during the crossfade
-                nextStart = endTime - crossfade;
-                nextOffset = 0;
-                nextFadeIn = crossfade;
-            };
-
-            // Keeps enough runs scheduled in advance without relying on precise timers
-            const fillSchedule = () => {
-                while (nextStart < context.currentTime + LOOKAHEAD_SECONDS)
-                    scheduleVoice();
-            };
-
-            fillSchedule();
-            const timer = setInterval(fillSchedule, SCHEDULER_INTERVAL_MS);
-
-            playingRef.current = { voices, timer };
+            playingRef.current = startLoop(
+                context,
+                buffer,
+                getOffset(),
+                FADE_SECONDS[fade],
+            );
         },
         [prepare, stop],
     );
+
+    // Audio and video run on different clocks and the video may stutter, so they slowly drift apart.
+    // Called regularly with the video position, this realigns the audio once the drift becomes noticeable.
+    const sync = useCallback((position: number) => {
+        const context = contextRef.current;
+        const playing = playingRef.current;
+        if (!playing || !context || context.state !== "running") return;
+
+        if (
+            Math.abs(getDrift(context, playing, position)) <= MAX_DRIFT_SECONDS
+        ) {
+            playing.driftCount = 0;
+            return;
+        }
+
+        playing.driftCount += 1;
+        if (playing.driftCount < DRIFTS_BEFORE_RESYNC) return;
+
+        stopLoop(context, playing, RESYNC_FADE_SECONDS);
+        playingRef.current = startLoop(
+            context,
+            playing.buffer,
+            position,
+            RESYNC_FADE_SECONDS,
+        );
+    }, []);
 
     const isPlaying = useCallback(() => playingRef.current !== null, []);
 
     // The shared context stays open for the next video, only this loop fades out
     useEffect(() => stop, [stop]);
 
-    return { prepare, start, stop, isPlaying };
+    return { prepare, start, stop, sync, isPlaying };
 };

@@ -16,10 +16,12 @@ const sourceStop = vi.fn();
 const gainSet = vi.fn();
 const gainRamp = vi.fn();
 let fakeContexts: FakeAudioContext[] = [];
+let fakeSources: { loop: boolean }[] = [];
 
 class FakeAudioContext {
     state = "running";
     currentTime = 0;
+    outputLatency = 0;
     destination = {};
     resume = vi.fn().mockResolvedValue(undefined);
     close = vi.fn().mockResolvedValue(undefined);
@@ -43,14 +45,18 @@ class FakeAudioContext {
     }
 
     createBufferSource() {
-        return {
+        const source = {
             buffer: null,
+            loop: false,
             connect: vi.fn(),
             disconnect: vi.fn(),
             start: sourceStart,
             stop: sourceStop,
             onended: null,
         };
+        fakeSources.push(source);
+
+        return source;
     }
 }
 
@@ -63,6 +69,7 @@ describe("useGaplessAudio", () => {
         gainSet.mockClear();
         gainRamp.mockClear();
         fakeContexts = [];
+        fakeSources = [];
         vi.stubGlobal("AudioContext", FakeAudioContext);
         vi.stubGlobal(
             "fetch",
@@ -74,7 +81,6 @@ describe("useGaplessAudio", () => {
 
     afterEach(() => {
         vi.unstubAllGlobals();
-        vi.useRealTimers();
     });
 
     it("does not touch the Web Audio API without a source", async () => {
@@ -142,16 +148,23 @@ describe("useGaplessAudio", () => {
         expect(sourceStart).toHaveBeenCalledWith(0, 7);
     });
 
-    it("crossfades into the next pass before the file ends", async () => {
+    it("loops the file natively with a single source", async () => {
         const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
 
-        // Of 60 s, 10 s remain until the end from second 50
         await act(() => result.current.start(() => 50));
 
-        const [secondStart, secondOffset] = sourceStart.mock.calls[1];
-        expect(secondStart).toBeLessThan(10);
-        expect(secondStart).toBeGreaterThan(9);
-        expect(secondOffset).toBe(0);
+        expect(fakeSources).toHaveLength(1);
+        expect(fakeSources[0].loop).toBe(true);
+    });
+
+    it("starts ahead by the output latency", async () => {
+        const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
+        await act(() => result.current.prepare());
+        fakeContexts[0].outputLatency = 0.2;
+
+        await act(() => result.current.start(() => 5));
+
+        expect(sourceStart).toHaveBeenCalledWith(0, 5.2);
     });
 
     it("fades in on start and out on stop slowly by default", async () => {
@@ -193,43 +206,6 @@ describe("useGaplessAudio", () => {
         expect(sourceStop).toHaveBeenCalledWith(FADE_SECONDS.short);
     });
 
-    it("does not fade in past the end of the file", async () => {
-        const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
-
-        // Only half the fade-in duration remains until the end of the file
-        const remaining = FADE_SECONDS.long / 2;
-        await act(() =>
-            result.current.start(() => BUFFER_DURATION - remaining),
-        );
-
-        expect(gainRamp).toHaveBeenCalledWith(1, expect.closeTo(remaining));
-    });
-
-    it("keeps scheduling passes while playing", async () => {
-        vi.useFakeTimers();
-        const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
-        await act(() => result.current.start(() => 0));
-        const scheduled = sourceStart.mock.calls.length;
-
-        fakeContexts[0].currentTime = 100;
-        await act(() => vi.advanceTimersByTimeAsync(1000));
-
-        expect(sourceStart.mock.calls.length).toBeGreaterThan(scheduled);
-    });
-
-    it("stops scheduling after stop", async () => {
-        vi.useFakeTimers();
-        const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
-        await act(() => result.current.start(() => 0));
-        act(() => result.current.stop());
-        const scheduled = sourceStart.mock.calls.length;
-
-        fakeContexts[0].currentTime = 100;
-        await act(() => vi.advanceTimersByTimeAsync(5000));
-
-        expect(sourceStart).toHaveBeenCalledTimes(scheduled);
-    });
-
     it("discards a start that was stopped while still loading", async () => {
         const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
 
@@ -268,6 +244,83 @@ describe("useGaplessAudio", () => {
             expect.any(Number),
         );
         expect(result.current.isPlaying()).toBe(true);
+    });
+
+    describe("sync", () => {
+        // Starts at position 0 and then lets the given time pass
+        const startAndWait = async (seconds: number) => {
+            const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
+            await act(() => result.current.start(() => 0));
+            fakeContexts[0].currentTime = seconds;
+            sourceStart.mockClear();
+            sourceStop.mockClear();
+
+            return result;
+        };
+
+        it("does nothing while no audio is playing", () => {
+            const { result } = renderHook(() => useGaplessAudio("/clip.ogg"));
+
+            result.current.sync(5);
+
+            expect(sourceStart).not.toHaveBeenCalled();
+        });
+
+        it("leaves the audio untouched while the drift is not noticeable", async () => {
+            const result = await startAndWait(10);
+
+            for (let i = 0; i < 5; i += 1) result.current.sync(10.03);
+
+            expect(sourceStart).not.toHaveBeenCalled();
+        });
+
+        it("realigns the audio with the video on lasting drift", async () => {
+            const result = await startAndWait(10);
+
+            result.current.sync(10.2);
+            expect(sourceStart).not.toHaveBeenCalled();
+            result.current.sync(10.2);
+
+            expect(sourceStop).toHaveBeenCalledTimes(1);
+            expect(sourceStart).toHaveBeenCalledTimes(1);
+            expect(sourceStart).toHaveBeenCalledWith(10, 10.2);
+            expect(result.current.isPlaying()).toBe(true);
+
+            // The new loop is aligned, so nothing has to be corrected anymore
+            result.current.sync(10.2);
+            result.current.sync(10.2);
+            expect(sourceStart).toHaveBeenCalledTimes(1);
+        });
+
+        it("ignores a single hiccup of the video", async () => {
+            const result = await startAndWait(10);
+
+            result.current.sync(10.2);
+            result.current.sync(10);
+            result.current.sync(10.2);
+
+            expect(sourceStart).not.toHaveBeenCalled();
+        });
+
+        it("compares positions across the loop point", async () => {
+            // The audio has just restarted while the video is right before its end
+            const result = await startAndWait(3 * BUFFER_DURATION + 0.01);
+
+            result.current.sync(BUFFER_DURATION - 0.02);
+            result.current.sync(BUFFER_DURATION - 0.02);
+
+            expect(sourceStart).not.toHaveBeenCalled();
+        });
+
+        it("waits while the context is suspended", async () => {
+            const result = await startAndWait(10);
+            fakeContexts[0].state = "suspended";
+
+            result.current.sync(20);
+            result.current.sync(20);
+
+            expect(sourceStart).not.toHaveBeenCalled();
+        });
     });
 
     it("stops the loop on unmount but keeps the context open", async () => {

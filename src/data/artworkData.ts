@@ -94,6 +94,8 @@ import Maya1Thumbnail from "assets/artworks/maya_1/maya_1_thumbnail.jpg";
 import Maya2 from "assets/artworks/maya_2/maya_2.jpg";
 import Maya2Preview from "assets/artworks/maya_2/maya_2_preview.jpg";
 import Maya2Thumbnail from "assets/artworks/maya_2/maya_2_thumbnail.jpg";
+import Maya2Video from "assets/artworks/maya_2/maya_2.mp4";
+import Maya2Audio from "assets/artworks/maya_2/maya_2.ogg";
 
 import Mimikry from "assets/artworks/mimikry/mimikry.jpg";
 import MimikryFront from "assets/artworks/mimikry/mimikry_front.png";
@@ -481,6 +483,7 @@ export const artworkData: ArtworkData[] = [
         },
         title: "MAYA II",
         type: "digital",
+        video: { src: Maya2Video, audioSrc: Maya2Audio },
         year: "2017",
     },
     {

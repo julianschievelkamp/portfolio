@@ -5,6 +5,9 @@ import {
     useGaplessAudio,
 } from "hooks/useGaplessAudio/useGaplessAudio";
 
+// How often the audio is compared with the video position
+const SYNC_INTERVAL_MS = 500;
+
 interface VideoPlaybackOptions {
     audioSrc: string;
     isActive: boolean;
@@ -21,7 +24,7 @@ export const useVideoPlayback = (
     // Fade for the next "playing" or "pause" event: short after a click, otherwise long
     const nextFadeRef = useRef<AudioFade>("long");
 
-    const { isPlaying, prepare, start, stop } = useGaplessAudio(audioSrc);
+    const { isPlaying, prepare, start, stop, sync } = useGaplessAudio(audioSrc);
 
     const toggleVideo = () => {
         nextFadeRef.current = "short";
@@ -68,7 +71,7 @@ export const useVideoPlayback = (
         }
     }, [isActive, videoRef]);
 
-    // The audio starts at the video position and then loops independently.
+    // The audio starts at the video position and then loops on its own, see the sync below.
     // Without a click (autoplay, closing the lightbox, unmount) it fades in and out slowly.
     useEffect(() => {
         const video = videoRef.current;
@@ -106,6 +109,26 @@ export const useVideoPlayback = (
             stop();
         };
     }, [videoRef, audioSrc, start, stop, isPlaying]);
+
+    // Keeps the audio aligned with the video. While the video is buffering or seeking,
+    // its position stands still and must not pull the audio back again and again.
+    useEffect(() => {
+        const timer = setInterval(() => {
+            const video = videoRef.current;
+
+            if (
+                !video ||
+                video.paused ||
+                video.seeking ||
+                video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
+            )
+                return;
+
+            sync(video.currentTime);
+        }, SYNC_INTERVAL_MS);
+
+        return () => clearInterval(timer);
+    }, [videoRef, sync]);
 
     // Muting and unmuting by the user fades the audio quickly
     useEffect(() => {

@@ -8,6 +8,7 @@ const audio = vi.hoisted(() => ({
     prepare: vi.fn(),
     start: vi.fn(),
     stop: vi.fn(),
+    sync: vi.fn(),
     isPlaying: vi.fn(),
 }));
 vi.mock("hooks/useGaplessAudio/useGaplessAudio", () => ({
@@ -46,6 +47,7 @@ describe("useVideoPlayback", () => {
         audio.prepare.mockReset().mockResolvedValue(null);
         audio.start.mockReset().mockResolvedValue(undefined);
         audio.stop.mockReset();
+        audio.sync.mockReset();
         audio.isPlaying.mockReset().mockReturnValue(false);
 
         // jsdom does not implement play/pause, so the playback state is simulated
@@ -281,6 +283,60 @@ describe("useVideoPlayback", () => {
             act(() => result.current.toggleVideo());
 
             expect(audio.prepare).not.toHaveBeenCalled();
+        });
+    });
+
+    describe("sync", () => {
+        let readyState: number;
+
+        beforeEach(() => {
+            vi.useFakeTimers();
+            readyState = HTMLMediaElement.HAVE_ENOUGH_DATA;
+            vi.spyOn(
+                HTMLMediaElement.prototype,
+                "readyState",
+                "get",
+            ).mockImplementation(() => readyState);
+        });
+
+        afterEach(() => {
+            vi.useRealTimers();
+        });
+
+        it("regularly compares the audio with the video position", () => {
+            renderPlayback({ isMuted: false });
+            video.currentTime = 7;
+
+            vi.advanceTimersByTime(1000);
+
+            expect(audio.sync).toHaveBeenCalledTimes(2);
+            expect(audio.sync).toHaveBeenCalledWith(7);
+        });
+
+        it("does not sync while the video is paused", () => {
+            renderPlayback({ isActive: false, isMuted: false });
+
+            vi.advanceTimersByTime(1000);
+
+            expect(audio.sync).not.toHaveBeenCalled();
+        });
+
+        it("does not sync while the video is buffering", () => {
+            renderPlayback({ isMuted: false });
+            readyState = HTMLMediaElement.HAVE_CURRENT_DATA;
+
+            vi.advanceTimersByTime(1000);
+
+            expect(audio.sync).not.toHaveBeenCalled();
+        });
+
+        it("stops comparing after unmount", () => {
+            const { unmount } = renderPlayback({ isMuted: false });
+            unmount();
+
+            vi.advanceTimersByTime(1000);
+
+            expect(audio.sync).not.toHaveBeenCalled();
         });
     });
 });
