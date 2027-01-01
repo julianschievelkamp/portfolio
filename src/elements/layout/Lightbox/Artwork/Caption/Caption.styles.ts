@@ -40,6 +40,10 @@ export const CaptionWrapper = styled.div`
     }
 `;
 
+export const Year = styled.span`
+    font-weight: normal;
+`;
+
 // Print link below the type, in portrait on the same line to save height
 export const TypeLine = styled.div`
     display: flex;

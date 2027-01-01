@@ -7,7 +7,7 @@ import Text from "elements/components/Text/Text";
 import Image from "elements/components/Image/Image";
 import { colors } from "styles/variables";
 
-import { Figure, StyledPrintPreview } from "./PrintPreview.styles";
+import { Figure, StyledPrintPreview, Year } from "./PrintPreview.styles";
 
 interface PrintPreviewProps {
     artwork: ArtworkData;
@@ -34,7 +34,7 @@ const PrintPreview = ({ artwork, print }: PrintPreviewProps) => (
 
         <div>
             <Text bold fontSize="0.875rem">
-                {artwork.title}, {artwork.year}
+                {artwork.title} <Year>{artwork.year}</Year>
             </Text>
             <Text color={colors.secondary} fontSize="0.875rem">
                 {artworkTypes[artwork.type]}

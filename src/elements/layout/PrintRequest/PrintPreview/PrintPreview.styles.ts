@@ -19,3 +19,7 @@ export const Figure = styled.figure`
         --fader-color: ${colors.background};
     }
 `;
+
+export const Year = styled.span`
+    font-weight: normal;
+`;
