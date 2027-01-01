@@ -251,7 +251,7 @@ export const artworkData: ArtworkData[] = [
         title: "ANDROMEDA",
         type: "analog",
         video: { src: AndromedaVideo, audioSrc: AndromedaAudio },
-        year: "2018",
+        year: "2018 / 2022",
     },
     {
         alt: "Woman in a silver outfit on a rock in the dunes, reaching toward a bright blue sky.",
@@ -328,7 +328,7 @@ export const artworkData: ArtworkData[] = [
         title: "VISCOSITY",
         type: "render",
         video: { src: ViscosityVideo, audioSrc: ViscosityAudio },
-        year: "2021",
+        year: "2022",
     },
     {
         alt: "Glowing rainbow-colored holographic figure floating above rocks against a deep blue twilight sky.",
@@ -357,7 +357,7 @@ export const artworkData: ArtworkData[] = [
         title: "DOPPLER I",
         type: "render",
         video: { src: DopplerVideo, audioSrc: DopplerAudio },
-        year: "2021",
+        year: "2022",
     },
     {
         alt: "Translucent glass figure with a skull-like face emerging from white smoke.",
@@ -383,7 +383,7 @@ export const artworkData: ArtworkData[] = [
         title: "AURA",
         type: "analog",
         video: { src: AuraVideo, audioSrc: AuraAudio },
-        year: "2019",
+        year: "2018 / 2022",
     },
     {
         alt: "Figure with a cloud for a head, sitting on a black and white checkerboard among clouds.",
@@ -504,7 +504,7 @@ export const artworkData: ArtworkData[] = [
         title: "CONSCIOUSNESS",
         type: "digital",
         video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
-        year: "2017",
+        year: "2017 / 2022",
     },
     {
         alt: "Bust whose head is replaced by a bouquet of white roses and pale leaves on a dark olive background.",
