@@ -1,5 +1,6 @@
 import { usePageContext } from "vike-react/usePageContext";
 
+import { artworkData } from "data/artworkData/artworkData";
 import { contentData } from "data/contentData";
 import { siteName, siteUrl } from "data/siteData";
 import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
@@ -43,7 +44,7 @@ export const Head = () => {
                 </>
             )}
             <meta
-                content={artwork?.alt ?? "Artwork by Julian Schievelkamp"}
+                content={artwork?.alt ?? artworkData[0].alt}
                 property="og:image:alt"
             />
             {structuredData && (
