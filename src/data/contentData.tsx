@@ -30,6 +30,12 @@ const contactDetails = [
     </>,
 ];
 
+const germanVersionHint = (
+    <span lang="de">
+        Eine deutsche Fassung finden Sie weiter unten auf dieser Seite.
+    </span>
+);
+
 export const contentData = {
     title: (
         <>
@@ -283,66 +289,130 @@ export const contentData = {
             },
         },
     },
-    prints: [
-        {
-            headline: "Fine Art Prints",
-            paragraphs: [
-                "Selected works are available as limited fine art prints. Every print is made to order, signed and numbered by hand and comes with a certificate of authenticity.",
-            ],
-            items: printFacts,
-        },
-        {
-            headline: "How it works",
-            ordered: true,
-            items: [
-                "Open an artwork in the portfolio and choose “print from …” below its title.",
-                "Pick a size and send your request. It is not an order yet and costs nothing.",
-                "I'll reply by email with availability, shipping costs and delivery time.",
-                "Once you confirm, you receive an invoice, payable by bank transfer or PayPal. Your print is produced after payment.",
-                "Your print is signed, numbered and shipped together with its certificate.",
-            ],
-        },
-        {
-            headline: "Limited editions",
-            paragraphs: [
-                "Every size of an artwork is printed in its own limited edition, with no more than 30 prints of an artwork across all sizes. Once an edition is sold out, that size will never be printed again. The edition size is shown with each size when you request a print.",
-            ],
-        },
-        {
-            headline: "Paper & printing",
-            paragraphs: [
-                "Every print is made by a professional fine art lab as an archival pigment print on Hahnemühle Photo Rag, 308 g/m².",
-                "This matte fine art paper is made from 100% cotton and is free of acid and lignin. Its soft, velvety surface renders fine details and subtle tones without glare. Together with pigment inks, it keeps the print stable for decades.",
-            ],
-        },
-        {
-            headline: "Framing",
-            paragraphs: [
-                "Prints are shipped unframed by default. On request, I frame them by hand in a black, white or oak-effect frame, with or without a mat. Framed prints are glazed with acrylic glass, which is light and shatterproof and therefore safe to ship.",
-                "Framing is available for the small and medium sizes. The largest size is shipped unframed only. Just mention your preferred frame in the message of your request, and I'll include it in my offer.",
-            ],
-        },
-        {
-            headline: "Shipping",
-            paragraphs: [
-                "I ship within Germany as standard. Delivery to other countries, within the EU and beyond, is available on request. Just mention your country in the message of your request, and I'll check whether I can ship there. Shipping costs depend on the size and the destination and are part of my offer.",
-                "Unframed prints are carefully rolled and shipped in a sturdy tube, framed prints are packed flat and well protected. Every shipment is insured and comes with tracking.",
-                "For deliveries outside the EU, import duties and taxes may apply. They are not included in my offer and are paid by the recipient.",
-            ],
-        },
-        {
-            headline: "Prices",
-            // TODO: Add the note on § 19 UStG once registered as a small business
-            paragraphs: [
-                "All prices are final prices in euros, plus shipping. Consumers have a 14-day right of withdrawal. The cancellation policy is sent along with every offer.",
-            ],
-        },
-    ],
+    prints: {
+        en: [
+            {
+                headline: "Fine Art Prints",
+                paragraphs: [
+                    germanVersionHint,
+                    "Selected works are available as limited fine art prints. Every print is made to order, signed and numbered by hand and comes with a certificate of authenticity.",
+                ],
+                items: printFacts,
+            },
+            {
+                headline: "How it works",
+                ordered: true,
+                items: [
+                    "Open an artwork in the portfolio and choose “print from …” below its title.",
+                    "Pick a size and send your request. It is not an order yet and costs nothing.",
+                    "I'll reply by email with availability, shipping costs and delivery time.",
+                    "Once you confirm, you receive an invoice, payable by bank transfer or PayPal. Your print is produced after payment.",
+                    "Your print is signed, numbered and shipped together with its certificate.",
+                ],
+            },
+            {
+                headline: "Limited editions",
+                paragraphs: [
+                    "Every size of an artwork is printed in its own limited edition, with no more than 30 prints of an artwork across all sizes. Once an edition is sold out, that size will never be printed again. The edition size is shown with each size when you request a print.",
+                ],
+            },
+            {
+                headline: "Paper & printing",
+                paragraphs: [
+                    "Every print is made by a professional fine art lab as an archival pigment print on Hahnemühle Photo Rag, 308 g/m².",
+                    "This matte fine art paper is made from 100% cotton and is free of acid and lignin. Its soft, velvety surface renders fine details and subtle tones without glare. Together with pigment inks, it keeps the print stable for decades.",
+                ],
+            },
+            {
+                headline: "Framing",
+                paragraphs: [
+                    "Prints are shipped unframed by default. On request, I frame them by hand in a black, white or oak-effect frame, with or without a mat. Framed prints are glazed with acrylic glass, which is light and shatterproof and therefore safe to ship.",
+                    "Framing is available for the small and medium sizes. The largest size is shipped unframed only. Just mention your preferred frame in the message of your request, and I'll include it in my offer.",
+                ],
+            },
+            {
+                headline: "Shipping",
+                paragraphs: [
+                    "I ship within Germany as standard. Delivery to other countries, within the EU and beyond, is available on request. Just mention your country in the message of your request, and I'll check whether I can ship there. Shipping costs depend on the size and the destination and are part of my offer.",
+                    "Unframed prints are carefully rolled and shipped in a sturdy tube, framed prints are packed flat and well protected. Every shipment is insured and comes with tracking.",
+                    "For deliveries outside the EU, import duties and taxes may apply. They are not included in my offer and are paid by the recipient.",
+                ],
+            },
+            {
+                headline: "Prices",
+                // TODO: Add the note on § 19 UStG once registered as a small business
+                paragraphs: [
+                    "All prices are final prices in euros, plus shipping. Consumers have a 14-day right of withdrawal. The cancellation policy is sent along with every offer.",
+                ],
+            },
+        ],
+        de: [
+            {
+                headline: "Fine-Art-Drucke",
+                paragraphs: [
+                    "Ausgewählte Werke sind als limitierte Fine-Art-Drucke erhältlich. Jeder Druck wird auf Bestellung gefertigt, von Hand signiert und nummeriert und mit einem Echtheitszertifikat geliefert.",
+                ],
+                items: [
+                    "Limitierte Auflage pro Größe",
+                    "Signiert & nummeriert",
+                    "Echtheitszertifikat",
+                    "Archivfester Pigmentdruck",
+                ],
+            },
+            {
+                headline: "So funktioniert es",
+                ordered: true,
+                items: [
+                    "Öffnen Sie ein Werk im Portfolio und wählen Sie „print from …“ unter dem Titel.",
+                    "Wählen Sie eine Größe und senden Sie Ihre Anfrage ab. Sie ist noch keine Bestellung und kostet nichts.",
+                    "Ich antworte Ihnen per E-Mail mit Verfügbarkeit, Versandkosten und Lieferzeit.",
+                    "Nach Ihrer Zusage erhalten Sie eine Rechnung, zahlbar per Überweisung oder PayPal. Ihr Druck wird nach Zahlungseingang gefertigt.",
+                    "Ihr Druck wird signiert, nummeriert und zusammen mit seinem Zertifikat verschickt.",
+                ],
+            },
+            {
+                headline: "Limitierte Auflagen",
+                paragraphs: [
+                    "Jede Größe eines Werks wird in einer eigenen limitierten Auflage gedruckt, mit insgesamt höchstens 30 Drucken eines Werks über alle Größen hinweg. Ist eine Auflage ausverkauft, wird diese Größe nie wieder gedruckt. Die Auflagenhöhe wird bei der Anfrage zu jeder Größe angezeigt.",
+                ],
+            },
+            {
+                headline: "Papier & Druck",
+                paragraphs: [
+                    "Jeder Druck wird von einem professionellen Fine-Art-Labor als archivfester Pigmentdruck auf Hahnemühle Photo Rag, 308 g/m², gefertigt.",
+                    "Dieses matte Fine-Art-Papier besteht zu 100 % aus Baumwolle und ist säure- und ligninfrei. Seine weiche, samtige Oberfläche gibt feine Details und zarte Tonwerte ohne störende Reflexionen wieder. Zusammen mit den Pigmenttinten bleibt der Druck so über Jahrzehnte beständig.",
+                ],
+            },
+            {
+                headline: "Rahmung",
+                paragraphs: [
+                    "Drucke werden standardmäßig ungerahmt verschickt. Auf Wunsch rahme ich sie von Hand in einem Rahmen in Schwarz, Weiß oder Eichenoptik, mit oder ohne Passepartout. Gerahmte Drucke werden mit Acrylglas verglast, das leicht und bruchsicher ist und sich daher gut für den Versand eignet.",
+                    "Eine Rahmung ist für die kleine und die mittlere Größe möglich. Die größte Größe wird nur ungerahmt verschickt. Nennen Sie Ihren Wunschrahmen einfach in der Nachricht Ihrer Anfrage, dann berücksichtige ich ihn in meinem Angebot.",
+                ],
+            },
+            {
+                headline: "Versand",
+                paragraphs: [
+                    "Standardmäßig versende ich innerhalb Deutschlands. Eine Lieferung in andere Länder, innerhalb und außerhalb der EU, ist auf Anfrage möglich. Nennen Sie Ihr Land einfach in der Nachricht Ihrer Anfrage, dann prüfe ich, ob ich dorthin versenden kann. Die Versandkosten hängen von Größe und Zielort ab und sind Teil meines Angebots.",
+                    "Ungerahmte Drucke werden sorgfältig gerollt und in einer stabilen Versandröhre verschickt, gerahmte Drucke flach und gut geschützt verpackt. Jede Sendung ist versichert und mit Sendungsverfolgung unterwegs.",
+                    "Bei Lieferungen außerhalb der EU können Einfuhrzölle und Steuern anfallen. Sie sind nicht in meinem Angebot enthalten und werden vom Empfänger getragen.",
+                ],
+            },
+            {
+                headline: "Preise",
+                // TODO: Add the note on § 19 UStG once registered as a small business
+                paragraphs: [
+                    "Alle Preise sind Endpreise in Euro, zuzüglich Versand. Verbraucher haben ein 14-tägiges Widerrufsrecht. Die Widerrufsbelehrung wird mit jedem Angebot mitgeschickt.",
+                ],
+            },
+        ],
+    },
     privacy: {
         en: [
             {
                 headline: "Privacy Policy",
                 paragraphs: [
+                    germanVersionHint,
                     "This is an English translation of the German privacy policy further down this page. In case of any discrepancy, the German version prevails.",
                 ],
             },
