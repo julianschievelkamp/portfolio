@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData } from "data/artworkData/artworkFixtures";
 import { pages } from "data/siteData";
 import type { RequestFormStatus } from "hooks/useRequestForm/useRequestForm";
 

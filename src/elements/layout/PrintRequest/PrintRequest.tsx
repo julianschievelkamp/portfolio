@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-import { type ArtworkData, artworkData } from "data/artworkData";
+import { type ArtworkData, artworkData } from "data/artworkData/artworkData";
 import Icon from "elements/components/Icon/Icon";
 import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";

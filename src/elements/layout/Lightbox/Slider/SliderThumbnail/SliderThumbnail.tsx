@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import Image from "elements/components/Image/Image";
 import { thumbnailSize } from "styles/variables";
 

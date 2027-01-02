@@ -37,13 +37,28 @@ describe("Image", () => {
         expect(screen.getByRole("img")).toHaveAttribute("loading", "lazy");
     });
 
-    it("marks the image as loaded and calls onLoad after the load event", () => {
-        const onLoad = vi.fn();
-        render(<Image alt="Art" src="/a.jpg" onLoad={onLoad} />);
+    it("marks the image as loaded after the load event", () => {
+        render(<Image alt="Art" src="/a.jpg" />);
 
         fireEvent.load(screen.getByRole("img"));
 
         expect(markLoaded).toHaveBeenCalledTimes(1);
+    });
+
+    it("calls onLoad once the image is loaded, even without a load event", () => {
+        const onLoad = vi.fn();
+        const { rerender } = render(
+            <Image alt="Art" src="/a.jpg" onLoad={onLoad} />,
+        );
+        expect(onLoad).not.toHaveBeenCalled();
+
+        vi.mocked(useImageFadeIn).mockReturnValue({
+            imageRef: vi.fn(),
+            isLoaded: true,
+            markLoaded,
+        });
+        rerender(<Image alt="Art" src="/a.jpg" onLoad={onLoad} />);
+
         expect(onLoad).toHaveBeenCalledTimes(1);
     });
 

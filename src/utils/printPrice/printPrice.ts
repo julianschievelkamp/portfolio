@@ -1,4 +1,4 @@
-import type { PrintData, PrintSize } from "data/artworkData";
+import type { PrintData, PrintSize } from "data/artworkData/artworkData";
 
 const priceFormat = new Intl.NumberFormat("en-IE", {
     style: "currency",

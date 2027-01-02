@@ -1,6 +1,5 @@
 import { styled } from "styled-components";
 
-import Button from "elements/components/Button/Button";
 import { colors, transition, visuallyHidden } from "styles/variables";
 
 export const PortfolioFigure = styled.figure`
@@ -11,8 +10,8 @@ export const PortfolioFigure = styled.figure`
     --fader-color: ${colors.background};
 `;
 
-// The image is deliberately not inside the button so reader modes keep it.
-export const PortfolioButton = styled(Button)`
+// The image is deliberately not inside the link so reader modes keep it.
+export const PortfolioLink = styled.a`
     position: absolute;
     inset: 0;
     height: 100%;

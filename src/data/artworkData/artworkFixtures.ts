@@ -1,9 +1,9 @@
 import type {
     ArtworkData,
     artworkTypes as ArtworkTypesSource,
-} from "data/artworkData";
+} from "data/artworkData/artworkData";
 
-// Tests mock "data/artworkData" with this module, so it mirrors its exports
+// Tests mock "data/artworkData/artworkData" with this module, so it mirrors its exports
 export const artworkTypes: typeof ArtworkTypesSource = {
     analog: "analog photograph",
     digital: "digital photograph",
@@ -18,6 +18,7 @@ export const artworkData: ArtworkData[] = [
             src: "first.jpg",
             srcSet: "first-300.jpg 300w, first-600.jpg 600w",
         },
+        slug: "first-photo",
         title: "First Photo",
         type: "analog",
         year: "2020",
@@ -29,6 +30,7 @@ export const artworkData: ArtworkData[] = [
             src: "second.jpg",
             srcSet: "second-300.jpg 300w",
         },
+        slug: "second-artwork",
         title: "Second Artwork",
         type: "render",
         video: { src: "second.mp4", audioSrc: "second.ogg" },
@@ -49,6 +51,7 @@ export const artworkData: ArtworkData[] = [
             src: "third.jpg",
             srcSet: "third-300.jpg 300w",
         },
+        slug: "third-photo",
         title: "Third Photo",
         type: "digital",
         year: "2022",

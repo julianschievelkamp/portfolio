@@ -1,9 +1,10 @@
 import { useCallback } from "react";
 
 import { contentData } from "data/contentData";
-import { artworkData } from "data/artworkData";
+import { artworkData } from "data/artworkData/artworkData";
 import Headline from "elements/components/Headline/Headline";
 import Lightbox from "elements/layout/Lightbox/Lightbox";
+import { useArtworkRoute } from "hooks/useArtworkRoute/useArtworkRoute";
 import { useStore } from "hooks/useStore";
 import PrintRequest from "elements/layout/PrintRequest/PrintRequest";
 
@@ -11,6 +12,8 @@ import { PortfolioGrid, PortfolioSection } from "./Portfolio.styles";
 import PortfolioThumbnail from "./PortfolioThumbnail/PortfolioThumbnail";
 
 const Portfolio = () => {
+    useArtworkRoute();
+
     const setActiveIndex = useStore((state) => state.setActiveIndex);
     const setLightboxOpen = useStore((state) => state.setLightboxOpen);
 

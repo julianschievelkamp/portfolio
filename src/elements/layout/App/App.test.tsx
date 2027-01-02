@@ -45,6 +45,18 @@ describe("App", () => {
         );
     });
 
+    it("prefers the given heading over the page title", () => {
+        render(
+            <App heading="Artwork heading" page={page}>
+                <p>Content</p>
+            </App>,
+        );
+
+        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+            "Artwork heading",
+        );
+    });
+
     it.each([
         {
             name: "sidebar closed on mobile",

@@ -1,4 +1,4 @@
-import { artworkData } from "data/artworkData";
+import { artworkData } from "data/artworkData/artworkData";
 import Headline from "elements/components/Headline/Headline";
 import Text from "elements/components/Text/Text";
 import {

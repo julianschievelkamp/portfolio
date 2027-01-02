@@ -1,4 +1,4 @@
-import { PrintData, type ArtworkData } from "data/artworkData";
+import { PrintData, type ArtworkData } from "data/artworkData/artworkData";
 import Headline from "elements/components/Headline/Headline";
 import Text from "elements/components/Text/Text";
 import { colors } from "styles/variables";

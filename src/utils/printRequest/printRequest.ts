@@ -1,4 +1,4 @@
-import type { ArtworkData, PrintSize } from "data/artworkData";
+import type { ArtworkData, PrintSize } from "data/artworkData/artworkData";
 import { formatSize } from "utils/printPrice/printPrice";
 
 export const getPrintRequestSubject = (

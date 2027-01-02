@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { ArtworkData, PrintData } from "data/artworkData";
+import type { ArtworkData, PrintData } from "data/artworkData/artworkData";
 import { pages } from "data/siteData";
 import Link from "elements/components/Link/Link";
 import Text from "elements/components/Text/Text";

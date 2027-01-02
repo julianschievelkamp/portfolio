@@ -1,12 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { createEvent, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { artworkData, artworkTypes } from "data/artworkFixtures";
+import { artworkData, artworkTypes } from "data/artworkData/artworkFixtures";
 
 import PortfolioThumbnail from "./PortfolioThumbnail";
 
-vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
+vi.mock(
+    "data/artworkData/artworkData",
+    async () => await import("data/artworkData/artworkFixtures"),
+);
 
 const artwork = artworkData[0];
 
@@ -25,10 +28,10 @@ const renderThumbnail = (index = 2) => {
 };
 
 describe("PortfolioThumbnail", () => {
-    it("keeps the image and the caption outside of the button", () => {
+    it("keeps the image and the caption outside of the link", () => {
         renderThumbnail();
 
-        const button = screen.getByRole("button", {
+        const link = screen.getByRole("link", {
             name: `Show ${artwork.title}`,
         });
         const image = screen.getByRole("img", { name: artwork.alt });
@@ -36,10 +39,10 @@ describe("PortfolioThumbnail", () => {
             `${artwork.title}, ${artwork.year} – ${artworkTypes[artwork.type]}`,
         );
 
-        expect(button).not.toContainElement(image);
+        expect(link).not.toContainElement(image);
         expect(caption.tagName).toBe("FIGCAPTION");
-        expect(button.closest("figure")).toContainElement(image);
-        expect(button.closest("figure")).toContainElement(caption);
+        expect(link.closest("figure")).toContainElement(image);
+        expect(link.closest("figure")).toContainElement(caption);
     });
 
     it("loads only the first image with high fetch priority", () => {
@@ -72,8 +75,42 @@ describe("PortfolioThumbnail", () => {
     it("reports its index on click", async () => {
         const { onSelect } = renderThumbnail();
 
-        await userEvent.click(screen.getByRole("button"));
+        await userEvent.click(screen.getByRole("link"));
 
         expect(onSelect).toHaveBeenCalledWith(2);
+    });
+
+    it("links to the page of the artwork", () => {
+        renderThumbnail();
+
+        expect(screen.getByRole("link")).toHaveAttribute(
+            "href",
+            `/work/${artwork.slug}/`,
+        );
+    });
+
+    it("hides plain clicks from the router of Vike", () => {
+        const onDocumentClick = vi.fn();
+        document.addEventListener("click", onDocumentClick);
+        renderThumbnail();
+        const link = screen.getByRole("link");
+        const click = createEvent.click(link);
+
+        fireEvent(link, click);
+        document.removeEventListener("click", onDocumentClick);
+
+        expect(click.defaultPrevented).toBe(true);
+        expect(onDocumentClick).not.toHaveBeenCalled();
+    });
+
+    it("leaves clicks with a modifier key to the browser", () => {
+        const { onSelect } = renderThumbnail();
+        const link = screen.getByRole("link");
+        const click = createEvent.click(link, { metaKey: true });
+
+        fireEvent(link, click);
+
+        expect(click.defaultPrevented).toBe(false);
+        expect(onSelect).not.toHaveBeenCalled();
     });
 });

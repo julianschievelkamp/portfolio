@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { artworkData, artworkTypes } from "data/artworkFixtures";
+import { artworkData, artworkTypes } from "data/artworkData/artworkFixtures";
 import { useMediaQuery } from "hooks/useMediaQuery";
 
 import Caption from "./Caption";

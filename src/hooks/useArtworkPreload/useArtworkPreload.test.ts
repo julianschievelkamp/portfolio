@@ -1,8 +1,8 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ArtworkData } from "data/artworkData";
-import { artworkData } from "data/artworkFixtures";
+import type { ArtworkData } from "data/artworkData/artworkData";
+import { artworkData } from "data/artworkData/artworkFixtures";
 
 import { useArtworkPreload } from "./useArtworkPreload";
 

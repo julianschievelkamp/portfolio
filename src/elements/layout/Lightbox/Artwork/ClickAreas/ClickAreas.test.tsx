@@ -2,12 +2,15 @@ import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData } from "data/artworkData/artworkFixtures";
 import { useStore } from "hooks/useStore";
 
 import ClickAreas from "./ClickAreas";
 
-vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
+vi.mock(
+    "data/artworkData/artworkData",
+    async () => await import("data/artworkData/artworkFixtures"),
+);
 
 // The click areas are aria-hidden and therefore only reachable via the container
 const renderAreas = () => {

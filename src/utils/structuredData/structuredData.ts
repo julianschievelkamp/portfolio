@@ -1,5 +1,7 @@
+import { type ArtworkData, artworkTypes } from "data/artworkData/artworkData";
 import { pages } from "data/siteData";
 import { siteName, siteUrl } from "data/siteData";
+import { getArtworkPath } from "utils/artworkPath/artworkPath";
 import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
 
 const personId = `${siteUrl}/#person`;
@@ -60,7 +62,28 @@ export const getStructuredData = (pathname: string, portraitUrl?: string) => {
     return null;
 };
 
+export const getArtworkStructuredData = (artwork: ArtworkData) => {
+    const url = `${siteUrl}${getArtworkPath(artwork.slug)}`;
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "VisualArtwork",
+        "@id": `${url}#artwork`,
+        name: artwork.title,
+        url,
+        image: toAbsoluteUrl(artwork.image.src),
+        description: artwork.alt,
+        artform: artworkTypes[artwork.type],
+        // Reworked pieces list several years, the first one is the creation
+        dateCreated: artwork.year.split(" / ")[0],
+        creator: getPerson(),
+    };
+};
+
+type StructuredData =
+    | NonNullable<ReturnType<typeof getStructuredData>>
+    | ReturnType<typeof getArtworkStructuredData>;
+
 // "<" is escaped so the content cannot close the surrounding script element prematurely
-export const serializeStructuredData = (
-    data: NonNullable<ReturnType<typeof getStructuredData>>,
-) => JSON.stringify(data).replace(/</g, "\\u003c");
+export const serializeStructuredData = (data: StructuredData) =>
+    JSON.stringify(data).replace(/</g, "\\u003c");

@@ -1,4 +1,4 @@
-import type { PrintSize } from "data/artworkData";
+import type { PrintSize } from "data/artworkData/artworkData";
 import { formatPrice, formatSize } from "utils/printPrice/printPrice";
 import { colors } from "styles/variables";
 

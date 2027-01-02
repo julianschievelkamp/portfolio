@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { artworkData } from "data/artworkData";
+import { artworkData } from "data/artworkData/artworkData";
 
 // Preloads the images of the previous and next artwork so switching reacts instantly.
 // Only starts once the current artwork is done, so its loading is not slowed down.

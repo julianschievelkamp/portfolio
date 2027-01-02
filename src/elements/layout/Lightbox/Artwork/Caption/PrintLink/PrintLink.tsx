@@ -1,4 +1,4 @@
-import type { PrintData } from "data/artworkData";
+import type { PrintData } from "data/artworkData/artworkData";
 import Icon from "elements/components/Icon/Icon";
 import Text from "elements/components/Text/Text";
 import { useStore } from "hooks/useStore";

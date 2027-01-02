@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 
 import ExportItem from "./ExportItem";
 
@@ -11,6 +11,7 @@ const artwork: ArtworkData = {
     aspectRatio: "2/3",
     image: { src: "/image.jpg", srcSet: "/image.jpg 1200w" },
     parallax: { kind: "single", depthMap: "/depth.png" },
+    slug: "maya-2",
     title: "MAYA II",
     type: "analog",
     year: "2020",

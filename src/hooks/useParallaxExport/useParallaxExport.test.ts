@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import { downloadBlob } from "utils/exportFile/exportFile";
 import { recordVideo, renderStill } from "utils/parallaxExport/parallaxExport";
 
@@ -20,8 +20,9 @@ vi.mock("utils/exportFile/exportFile", async (importOriginal) => ({
 const artwork: ArtworkData = {
     alt: "Test artwork",
     aspectRatio: "1/1",
-    image: { src: "/image.jpg", srcSet: "/image.jpg 1200w" },
+    image: { src: "/dna_xy_1.jpg", srcSet: "/dna_xy_1.jpg 1200w" },
     parallax: { kind: "single", depthMap: "/depth.png" },
+    slug: "dna-xy-1",
     title: "DNA (XY) I",
     type: "analog",
     year: "2020",
@@ -64,12 +65,12 @@ describe("useParallaxExport", () => {
             finish(video);
             await done;
         });
-        expect(downloadBlob).toHaveBeenCalledWith(video, "dna-xy-i.mp4");
+        expect(downloadBlob).toHaveBeenCalledWith(video, "dna_xy_1.mp4");
         expect(result.current.status).toEqual({
             state: "done",
             title: "DNA (XY) I",
             task: "video",
-            fileName: "dna-xy-i.mp4",
+            fileName: "dna_xy_1.mp4",
         });
     });
 
@@ -80,7 +81,7 @@ describe("useParallaxExport", () => {
 
         await act(() => result.current.startExport(artwork, "still"));
 
-        expect(downloadBlob).toHaveBeenCalledWith(still, "dna-xy-i.jpg");
+        expect(downloadBlob).toHaveBeenCalledWith(still, "dna_xy_1.jpg");
         expect(result.current.status).toMatchObject({ state: "done" });
     });
 

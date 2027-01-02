@@ -5,12 +5,10 @@ const VIDEO_MIME_TYPES = [
     "video/mp4",
 ];
 
-// File name from an artwork title, e.g. "DNA (XY) I" becomes "dna-xy-i"
-export const toFileName = (title: string, extension: string) => {
-    const name = title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+// Named like the image file of the artwork, e.g. "/assets/dna_xy_1.jpg" becomes "dna_xy_1.mp4".
+// Everything after the first dot is dropped, which includes the hash of a build
+export const toFileName = (imageSrc: string, extension: string) => {
+    const name = imageSrc.split("/").pop()?.split(".")[0];
 
     return `${name || "artwork"}.${extension}`;
 };

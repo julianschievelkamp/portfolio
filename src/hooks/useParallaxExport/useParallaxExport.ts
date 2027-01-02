@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import { downloadBlob, toFileName } from "utils/exportFile/exportFile";
 import { recordVideo, renderStill } from "utils/parallaxExport/parallaxExport";
 
@@ -40,7 +40,10 @@ export const useParallaxExport = () => {
                               }),
                           )
                         : await renderStill(artwork);
-                const fileName = toFileName(title, EXTENSIONS[task]);
+                const fileName = toFileName(
+                    artwork.image.src,
+                    EXTENSIONS[task],
+                );
 
                 downloadBlob(blob, fileName);
                 setStatus({ state: "done", title, task, fileName });

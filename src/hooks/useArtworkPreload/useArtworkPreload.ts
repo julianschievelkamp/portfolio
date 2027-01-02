@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 
 // Returns the most recently fully loaded artwork; new images are preloaded in advance.
 export const useArtworkPreload = (activeArtwork?: ArtworkData) => {

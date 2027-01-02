@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import type { PrintSize } from "data/artworkData";
+import type { PrintSize } from "data/artworkData/artworkData";
 
 import SizeOptions from "./SizeOptions";
 

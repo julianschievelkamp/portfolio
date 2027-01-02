@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type { ArtworkData } from "data/artworkData";
-import { artworkData as artworkFixtures } from "data/artworkFixtures";
+import type { ArtworkData } from "data/artworkData/artworkData";
+import { artworkData as artworkFixtures } from "data/artworkData/artworkFixtures";
 
 import { getActiveMode, isModeSupported } from "./artworkMode";
 

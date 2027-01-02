@@ -19,10 +19,12 @@ import { Main } from "./App.styles";
 
 interface AppProps {
     children: ReactNode;
+    // Replaces the page title as the h1, e.g. for a single artwork
+    heading?: string;
     page: Page;
 }
 
-const App = ({ children, page }: AppProps) => {
+const App = ({ children, heading, page }: AppProps) => {
     const isMd = useMediaQuery(queries.md);
     const sidebarOpen = useStore((state) => state.sidebarOpen);
     const lightboxOpen = useStore((state) => state.lightboxOpen);
@@ -44,7 +46,7 @@ const App = ({ children, page }: AppProps) => {
             <Sidebar page={page} />
 
             <Main inert={isPageLocked}>
-                <Headline visuallyHidden>{page.title}</Headline>
+                <Headline visuallyHidden>{heading ?? page.title}</Headline>
 
                 {children}
             </Main>

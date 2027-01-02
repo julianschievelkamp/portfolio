@@ -1,9 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import { artworkData } from "data/artworkData/artworkFixtures";
 import { pages } from "data/siteData";
 import { siteName, siteUrl } from "data/siteData";
 
-import { getStructuredData, serializeStructuredData } from "./structuredData";
+import {
+    getArtworkStructuredData,
+    getStructuredData,
+    serializeStructuredData,
+} from "./structuredData";
+
+vi.mock(
+    "data/artworkData/artworkData",
+    async () => await import("data/artworkData/artworkFixtures"),
+);
 
 describe("getStructuredData", () => {
     it("returns a graph with website and person for the portfolio page", () => {
@@ -70,6 +80,21 @@ describe("getStructuredData", () => {
     it("returns null for pages without structured data", () => {
         expect(getStructuredData(pages.impressum.path)).toBeNull();
         expect(getStructuredData("/unknown/")).toBeNull();
+    });
+});
+
+describe("getArtworkStructuredData", () => {
+    it("describes the artwork and its creator", () => {
+        const artwork = { ...artworkData[0], year: "2018 / 2022" };
+
+        expect(getArtworkStructuredData(artwork)).toMatchObject({
+            "@type": "VisualArtwork",
+            name: artwork.title,
+            url: `${siteUrl}/work/${artwork.slug}/`,
+            description: artwork.alt,
+            dateCreated: "2018",
+            creator: { "@type": "Person", name: siteName },
+        });
     });
 });
 

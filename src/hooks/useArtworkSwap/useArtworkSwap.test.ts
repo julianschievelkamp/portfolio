@@ -7,7 +7,10 @@ import { isViewportZoomed } from "utils/isViewportZoomed";
 
 import { useArtworkSwap } from "./useArtworkSwap";
 
-vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
+vi.mock(
+    "data/artworkData/artworkData",
+    async () => await import("data/artworkData/artworkFixtures"),
+);
 vi.mock("hooks/useMediaQuery", () => ({ useMediaQuery: vi.fn() }));
 vi.mock("utils/isViewportZoomed", () => ({ isViewportZoomed: vi.fn() }));
 

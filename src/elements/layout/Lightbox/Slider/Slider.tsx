@@ -1,4 +1,4 @@
-import { artworkData } from "data/artworkData";
+import { artworkData } from "data/artworkData/artworkData";
 import { useStore } from "hooks/useStore";
 
 import { InnerSliderContainer, SliderContainer } from "./Slider.styles";

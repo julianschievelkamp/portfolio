@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import { loadImage, loadLayers } from "utils/parallaxLayers/parallaxLayers";
 import { createParallaxRenderer } from "utils/parallaxRenderer/parallaxRenderer";
 
@@ -34,6 +34,7 @@ const artwork: ArtworkData = {
         focus: 0.8,
         strength: 0.02,
     },
+    slug: "test",
     title: "TEST",
     type: "analog",
     year: "2020",

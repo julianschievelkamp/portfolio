@@ -1,4 +1,4 @@
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import type { ArtworkMode } from "hooks/useStore";
 
 // Depth needs parallax data and motion needs a video, still always works

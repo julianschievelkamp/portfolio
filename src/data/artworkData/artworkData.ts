@@ -13,7 +13,7 @@ import AndromedaThumbnail from "assets/artworks/andromeda/andromeda_thumbnail.jp
 import AndromedaVideo from "assets/artworks/andromeda/andromeda.mp4";
 import AndromedaAudio from "assets/artworks/andromeda/andromeda.ogg";
 
-import Apophenia from "assets/artworks/Apophenia/apophenia.jpg";
+import Apophenia from "assets/artworks/apophenia/apophenia.jpg";
 import ApopheniaFront from "assets/artworks/apophenia/apophenia_front.png";
 import ApopheniaFrontDepth from "assets/artworks/apophenia/apophenia_front_depth.png";
 import ApopheniaBack from "assets/artworks/apophenia/apophenia_back.jpg";
@@ -57,31 +57,31 @@ import DanielaDepth from "assets/artworks/daniela/daniela_depth.png";
 import DanielaPreview from "assets/artworks/daniela/daniela_preview.jpg";
 import DanielaThumbnail from "assets/artworks/daniela/daniela_thumbnail.jpg";
 
-import DNA1 from "assets/artworks/dna_1/dna_1.jpg";
-import DNA1Front from "assets/artworks/dna_1/dna_1_front.png";
-import DNA1FrontDepth from "assets/artworks/dna_1/dna_1_front_depth.png";
-import DNA1Back from "assets/artworks/dna_1/dna_1_back.jpg";
-import DNA1BackDepth from "assets/artworks/dna_1/dna_1_back_depth.png";
-import DNA1Preview from "assets/artworks/dna_1/dna_1_preview.jpg";
-import DNA1Thumbnail from "assets/artworks/dna_1/dna_1_thumbnail.jpg";
+import DNA1 from "assets/artworks/dna_xy_1/dna_xy_1.jpg";
+import DNA1Front from "assets/artworks/dna_xy_1/dna_xy_1_front.png";
+import DNA1FrontDepth from "assets/artworks/dna_xy_1/dna_xy_1_front_depth.png";
+import DNA1Back from "assets/artworks/dna_xy_1/dna_xy_1_back.jpg";
+import DNA1BackDepth from "assets/artworks/dna_xy_1/dna_xy_1_back_depth.png";
+import DNA1Preview from "assets/artworks/dna_xy_1/dna_xy_1_preview.jpg";
+import DNA1Thumbnail from "assets/artworks/dna_xy_1/dna_xy_1_thumbnail.jpg";
 
-import DNA2 from "assets/artworks/dna_2/dna_2.jpg";
-import DNA2Front from "assets/artworks/dna_2/dna_2_front.png";
-import DNA2FrontDepth from "assets/artworks/dna_2/dna_2_front_depth.png";
-import DNA2Back from "assets/artworks/dna_2/dna_2_back.jpg";
-import DNA2BackDepth from "assets/artworks/dna_2/dna_2_back_depth.png";
-import DNA2Preview from "assets/artworks/dna_2/dna_2_preview.jpg";
-import DNA2Thumbnail from "assets/artworks/dna_2/dna_2_thumbnail.jpg";
+import DNA2 from "assets/artworks/dna_xy_2/dna_xy_2.jpg";
+import DNA2Front from "assets/artworks/dna_xy_2/dna_xy_2_front.png";
+import DNA2FrontDepth from "assets/artworks/dna_xy_2/dna_xy_2_front_depth.png";
+import DNA2Back from "assets/artworks/dna_xy_2/dna_xy_2_back.jpg";
+import DNA2BackDepth from "assets/artworks/dna_xy_2/dna_xy_2_back_depth.png";
+import DNA2Preview from "assets/artworks/dna_xy_2/dna_xy_2_preview.jpg";
+import DNA2Thumbnail from "assets/artworks/dna_xy_2/dna_xy_2_thumbnail.jpg";
 
-import Doppler from "assets/artworks/doppler/doppler.jpg";
-import DopplerFront from "assets/artworks/doppler/doppler_front.png";
-import DopplerFrontDepth from "assets/artworks/doppler/doppler_front_depth.png";
-import DopplerBack from "assets/artworks/doppler/doppler_back.jpg";
-import DopplerBackDepth from "assets/artworks/doppler/doppler_back_depth.png";
-import DopplerPreview from "assets/artworks/doppler/doppler_preview.jpg";
-import DopplerThumbnail from "assets/artworks/doppler/doppler_thumbnail.jpg";
-import DopplerVideo from "assets/artworks/doppler/doppler.mp4";
-import DopplerAudio from "assets/artworks/doppler/doppler.ogg";
+import Doppler1 from "assets/artworks/doppler_1/doppler_1.jpg";
+import Doppler1Front from "assets/artworks/doppler_1/doppler_1_front.png";
+import Doppler1FrontDepth from "assets/artworks/doppler_1/doppler_1_front_depth.png";
+import Doppler1Back from "assets/artworks/doppler_1/doppler_1_back.jpg";
+import Doppler1BackDepth from "assets/artworks/doppler_1/doppler_1_back_depth.png";
+import Doppler1Preview from "assets/artworks/doppler_1/doppler_1_preview.jpg";
+import Doppler1Thumbnail from "assets/artworks/doppler_1/doppler_1_thumbnail.jpg";
+import Doppler1Video from "assets/artworks/doppler_1/doppler_1.mp4";
+import Doppler1Audio from "assets/artworks/doppler_1/doppler_1.ogg";
 
 import Maya1 from "assets/artworks/maya_1/maya_1.jpg";
 import Maya1Front from "assets/artworks/maya_1/maya_1_front.png";
@@ -197,6 +197,7 @@ export type ArtworkData = {
     parallax?: ParallaxData;
     image: ImageData;
     print?: PrintData;
+    slug: string;
     title: string;
     type: keyof typeof artworkTypes;
     video?: VideoData;
@@ -225,6 +226,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "dada-yaga",
         title: "DADA YAGA",
         type: "analog",
         year: "2018",
@@ -248,6 +250,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "andromeda",
         title: "ANDROMEDA",
         type: "analog",
         video: { src: AndromedaVideo, audioSrc: AndromedaAudio },
@@ -275,6 +278,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "versus-1",
         title: "VERSUS I",
         type: "analog",
         video: { src: Versus1Video, audioSrc: Versus1Audio },
@@ -300,6 +304,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "versus-2",
         title: "VERSUS II",
         type: "analog",
         year: "2018",
@@ -325,6 +330,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "viscosity",
         title: "VISCOSITY",
         type: "render",
         video: { src: ViscosityVideo, audioSrc: ViscosityAudio },
@@ -334,29 +340,30 @@ export const artworkData: ArtworkData[] = [
         alt: "Glowing rainbow-colored holographic figure floating above rocks against a deep blue twilight sky.",
         aspectRatio: "1/1",
         image: {
-            src: Doppler,
-            srcSet: `${DopplerThumbnail} 600w, ${Doppler} 1200w`,
+            src: Doppler1,
+            srcSet: `${Doppler1Thumbnail} 600w, ${Doppler1} 1200w`,
         },
         parallax: {
             focus: 0.9,
             strength: 0.015,
             kind: "layers",
-            background: DopplerBack,
-            backgroundDepthMap: DopplerBackDepth,
-            foreground: DopplerFront,
-            foregroundDepthMap: DopplerFrontDepth,
+            background: Doppler1Back,
+            backgroundDepthMap: Doppler1BackDepth,
+            foreground: Doppler1Front,
+            foregroundDepthMap: Doppler1FrontDepth,
         },
         print: {
-            preview: DopplerPreview,
+            preview: Doppler1Preview,
             sizes: [
                 { width: 30, height: 30, price: 180, edition: 15 },
                 { width: 50, height: 50, price: 300, edition: 10 },
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "doppler-1",
         title: "DOPPLER I",
         type: "render",
-        video: { src: DopplerVideo, audioSrc: DopplerAudio },
+        video: { src: Doppler1Video, audioSrc: Doppler1Audio },
         year: "2022",
     },
     {
@@ -380,6 +387,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "aura",
         title: "AURA",
         type: "analog",
         video: { src: AuraVideo, audioSrc: AuraAudio },
@@ -409,6 +417,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "a-curious-thing",
         title: "A CURIOUS THING",
         type: "digital",
         year: "2017",
@@ -435,6 +444,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 70, height: 70, price: 500, edition: 5 },
             ],
         },
+        slug: "mimikry",
         title: "MIMIKRY",
         type: "analog",
         year: "2027",
@@ -462,6 +472,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "maya-1",
         title: "MAYA I",
         type: "digital",
         year: "2017",
@@ -481,6 +492,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 84, price: 500, edition: 5 },
             ],
         },
+        slug: "maya-2",
         title: "MAYA II",
         type: "digital",
         video: { src: Maya2Video, audioSrc: Maya2Audio },
@@ -501,6 +513,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "consciousness",
         title: "CONSCIOUSNESS",
         type: "digital",
         video: { src: ConsciousnessVideo, audioSrc: ConsciousnessAudio },
@@ -531,6 +544,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "transcending-ego",
         title: "TRANSCENDING EGO",
         type: "digital",
         year: "2017",
@@ -560,6 +574,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "apophenia",
         title: "APOPHENIA",
         type: "digital",
         year: "2016",
@@ -583,6 +598,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 80, price: 500, edition: 5 },
             ],
         },
+        slug: "xvii",
         title: "XVII",
         type: "render",
         year: "2022",
@@ -610,6 +626,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "bianca",
         title: "BIANCA",
         type: "digital",
         year: "2016",
@@ -637,6 +654,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "dna-xy-1",
         title: "DNA (XY) I",
         type: "digital",
         year: "2017",
@@ -665,6 +683,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "dna-xy-2",
         title: "DNA (XY) II",
         type: "digital",
         year: "2017",
@@ -690,6 +709,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "coriolis",
         title: "CORIOLIS",
         type: "digital",
         year: "2017",
@@ -714,6 +734,7 @@ export const artworkData: ArtworkData[] = [
                 { width: 60, height: 90, price: 500, edition: 5 },
             ],
         },
+        slug: "daniela",
         title: "DANIELA",
         type: "analog",
         year: "2016",

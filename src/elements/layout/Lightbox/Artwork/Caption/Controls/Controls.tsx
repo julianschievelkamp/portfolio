@@ -4,7 +4,7 @@ import { type ArtworkMode, artworkModes, useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { colors } from "styles/variables";
 import { isModeSupported } from "utils/artworkMode/artworkMode";
-import { ArtworkData } from "data/artworkData";
+import { ArtworkData } from "data/artworkData/artworkData";
 import Icon from "elements/components/Icon/Icon";
 
 import {

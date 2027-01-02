@@ -1,3 +1,5 @@
+import { useEffect, useEffectEvent } from "react";
+
 import { useImageFadeIn } from "hooks/useImageFadeIn/useImageFadeIn";
 
 import { Fader, StyledImage } from "./Image.styles";
@@ -37,6 +39,13 @@ const Image = ({
 }: ImageProps) => {
     const { imageRef, isLoaded, markLoaded } = useImageFadeIn(src);
 
+    const reportLoaded = useEffectEvent(() => onLoad?.());
+
+    // Instead of the load event, which is missed if the image loads before hydration
+    useEffect(() => {
+        if (isLoaded) reportLoaded();
+    }, [isLoaded, src]);
+
     return (
         <>
             <StyledImage
@@ -53,10 +62,7 @@ const Image = ({
                 srcSet={srcSet}
                 $width={width}
                 onError={onError}
-                onLoad={() => {
-                    markLoaded();
-                    onLoad?.();
-                }}
+                onLoad={markLoaded}
             />
             {fadeInOnLoad && <Fader aria-hidden $isLoaded={isLoaded} />}
         </>

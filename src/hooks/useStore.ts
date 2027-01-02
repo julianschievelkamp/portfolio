@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { artworkData } from "data/artworkData";
+import { artworkData } from "data/artworkData/artworkData";
 import { wrapIndex } from "utils/wrapIndex";
 
 export const artworkModes = ["still", "depth", "motion"] as const;

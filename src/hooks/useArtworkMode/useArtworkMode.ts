@@ -1,4 +1,4 @@
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import { useStore } from "hooks/useStore";
 import { useTiltPermission } from "hooks/useTiltPermission";
 import { getActiveMode } from "utils/artworkMode/artworkMode";

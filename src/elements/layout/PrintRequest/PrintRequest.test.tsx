@@ -2,12 +2,15 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData } from "data/artworkData/artworkFixtures";
 import { useStore } from "hooks/useStore";
 
 import PrintRequest from "./PrintRequest";
 
-vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
+vi.mock(
+    "data/artworkData/artworkData",
+    async () => await import("data/artworkData/artworkFixtures"),
+);
 // Opening and closing the dialog element is tested in the hook
 vi.mock("hooks/useDialogOverlay/useDialogOverlay", () => ({
     useDialogOverlay: vi.fn(),

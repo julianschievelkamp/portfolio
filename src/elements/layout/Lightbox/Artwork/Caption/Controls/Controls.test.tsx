@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ArtworkData } from "data/artworkData";
-import { artworkData as artworkFixtures } from "data/artworkFixtures";
+import type { ArtworkData } from "data/artworkData/artworkData";
+import { artworkData as artworkFixtures } from "data/artworkData/artworkFixtures";
 import { useArtworkMode } from "hooks/useArtworkMode/useArtworkMode";
 import { unlockAudio } from "hooks/useGaplessAudio/useGaplessAudio";
 import { type ArtworkMode, useStore } from "hooks/useStore";

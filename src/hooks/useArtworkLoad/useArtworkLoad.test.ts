@@ -1,20 +1,31 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData } from "data/artworkData/artworkFixtures";
 import { useArtworkNeighbors } from "hooks/useArtworkNeighbors/useArtworkNeighbors";
 import { useArtworkPreload } from "hooks/useArtworkPreload/useArtworkPreload";
 import { useStore } from "hooks/useStore";
 
 import { useArtworkLoad } from "./useArtworkLoad";
 
-vi.mock("data/artworkData", async () => await import("data/artworkFixtures"));
+vi.mock(
+    "data/artworkData/artworkData",
+    async () => await import("data/artworkData/artworkFixtures"),
+);
 // Preloading is tested in its own hooks, here only the reveal logic matters
 vi.mock("hooks/useArtworkPreload/useArtworkPreload", () => ({
     useArtworkPreload: vi.fn(),
 }));
 vi.mock("hooks/useArtworkNeighbors/useArtworkNeighbors", () => ({
     useArtworkNeighbors: vi.fn(),
+}));
+
+const { pageContext } = vi.hoisted(() => ({
+    pageContext: { urlPathname: "/" },
+}));
+
+vi.mock("vike-react/usePageContext", () => ({
+    usePageContext: () => pageContext,
 }));
 
 const [photo, video, third] = artworkData;
@@ -32,6 +43,7 @@ const renderRevealed = async () => {
 
 describe("useArtworkLoad", () => {
     beforeEach(() => {
+        pageContext.urlPathname = "/";
         useStore.setState({ activeIndex: 1, lightboxOpen: true });
         vi.mocked(useArtworkPreload).mockReturnValue(video);
     });
@@ -42,6 +54,14 @@ describe("useArtworkLoad", () => {
 
         expect(useArtworkPreload).toHaveBeenCalledWith(video);
         expect(result.current.loadedArtwork).toBe(photo);
+    });
+
+    it("falls back to the artwork of the URL while none is active", () => {
+        useStore.setState({ activeIndex: -1, lightboxOpen: false });
+        pageContext.urlPathname = `/work/${third.slug}/`;
+        renderHook(() => useArtworkLoad());
+
+        expect(useArtworkPreload).toHaveBeenLastCalledWith(third);
     });
 
     it("stays hidden until the image of the loaded artwork has loaded", async () => {

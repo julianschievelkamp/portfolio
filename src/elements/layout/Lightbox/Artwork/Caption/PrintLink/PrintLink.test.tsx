@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import type { PrintData } from "data/artworkData";
+import type { PrintData } from "data/artworkData/artworkData";
 import { useStore } from "hooks/useStore";
 
 import PrintLink from "./PrintLink";

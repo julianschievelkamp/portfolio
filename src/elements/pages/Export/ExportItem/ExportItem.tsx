@@ -1,4 +1,4 @@
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import Button from "elements/components/Button/Button";
 import Text from "elements/components/Text/Text";
 import type { ExportTask } from "hooks/useParallaxExport/useParallaxExport";

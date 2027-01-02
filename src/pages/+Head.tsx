@@ -3,7 +3,9 @@ import { usePageContext } from "vike-react/usePageContext";
 import { contentData } from "data/contentData";
 import { siteName, siteUrl } from "data/siteData";
 import { ensureTrailingSlash } from "utils/ensureTrailingSlash";
+import { getRouteArtwork } from "utils/routeArtwork/routeArtwork";
 import {
+    getArtworkStructuredData,
     getStructuredData,
     serializeStructuredData,
 } from "utils/structuredData/structuredData";
@@ -11,10 +13,10 @@ import {
 export const Head = () => {
     const { urlPathname } = usePageContext();
     const canonicalUrl = `${siteUrl}${ensureTrailingSlash(urlPathname)}`;
-    const structuredData = getStructuredData(
-        urlPathname,
-        contentData.about.artist.image.src,
-    );
+    const artwork = getRouteArtwork(urlPathname);
+    const structuredData = artwork
+        ? getArtworkStructuredData(artwork)
+        : getStructuredData(urlPathname, contentData.about.artist.image.src);
 
     return (
         <>
@@ -33,10 +35,15 @@ export const Head = () => {
             <meta content={canonicalUrl} property="og:url" />
             <meta content={siteName} property="og:site_name" />
             <meta content="en_US" property="og:locale" />
-            <meta content="1200" property="og:image:width" />
-            <meta content="628" property="og:image:height" />
+            {/* Dimensions of the default image, those of the artworks vary */}
+            {!artwork && (
+                <>
+                    <meta content="1200" property="og:image:width" />
+                    <meta content="628" property="og:image:height" />
+                </>
+            )}
             <meta
-                content="Artwork by Julian Schievelkamp"
+                content={artwork?.alt ?? "Artwork by Julian Schievelkamp"}
                 property="og:image:alt"
             />
             {structuredData && (

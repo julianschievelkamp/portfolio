@@ -1,4 +1,4 @@
-import type { ParallaxData } from "data/artworkData";
+import type { ParallaxData } from "data/artworkData/artworkData";
 import type { ParallaxLayer } from "utils/parallaxRenderer/parallaxRenderer";
 
 // Used where an artwork does not set its own focus or strength

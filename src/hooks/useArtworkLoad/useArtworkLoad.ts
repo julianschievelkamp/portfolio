@@ -1,16 +1,22 @@
 import { useEffect, useState } from "react";
+import { usePageContext } from "vike-react/usePageContext";
 
-import { artworkData } from "data/artworkData";
+import { artworkData } from "data/artworkData/artworkData";
 import { useArtworkNeighbors } from "hooks/useArtworkNeighbors/useArtworkNeighbors";
 import { useArtworkPreload } from "hooks/useArtworkPreload/useArtworkPreload";
 import { useStore } from "hooks/useStore";
+import { getRouteArtwork } from "utils/routeArtwork/routeArtwork";
 
 export const useArtworkLoad = () => {
     const lightboxOpen = useStore((state) => state.lightboxOpen);
     const activeIndex = useStore((state) => state.activeIndex);
 
     const activeArtwork = artworkData[activeIndex];
-    const loadedArtwork = useArtworkPreload(activeArtwork);
+    // Nothing is active during pre-rendering, so the URL brings the artwork into the static HTML
+    const { urlPathname } = usePageContext();
+    const loadedArtwork = useArtworkPreload(
+        activeArtwork ?? getRouteArtwork(urlPathname),
+    );
 
     const [loadedImage, setLoadedImage] = useState<string | null>(null);
     const [isArtworkRevealed, setIsArtworkRevealed] = useState(false);

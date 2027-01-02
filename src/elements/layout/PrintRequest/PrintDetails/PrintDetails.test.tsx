@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { artworkData } from "data/artworkFixtures";
+import { artworkData } from "data/artworkData/artworkFixtures";
 import { pages } from "data/siteData";
 import { printFacts } from "data/contentData";
 

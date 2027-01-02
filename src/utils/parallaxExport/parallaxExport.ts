@@ -1,4 +1,4 @@
-import type { ArtworkData } from "data/artworkData";
+import type { ArtworkData } from "data/artworkData/artworkData";
 import {
     type ExportLayout,
     getExportLayout,

@@ -2,7 +2,7 @@ import {
     artworkTypes,
     type ArtworkData,
     type PrintData,
-} from "data/artworkData";
+} from "data/artworkData/artworkData";
 import Text from "elements/components/Text/Text";
 import Image from "elements/components/Image/Image";
 import { colors } from "styles/variables";

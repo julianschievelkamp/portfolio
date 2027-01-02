@@ -1,4 +1,4 @@
-import type { ParallaxData } from "data/artworkData";
+import type { ParallaxData } from "data/artworkData/artworkData";
 import { useParallaxEffect } from "hooks/useParallaxEffect/useParallaxEffect";
 
 import { Canvas } from "./Parallax.styles";

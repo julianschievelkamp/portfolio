@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { ParallaxData } from "data/artworkData";
+import type { ParallaxData } from "data/artworkData/artworkData";
 import { DRIFT_AMPLITUDE } from "utils/loopMotion/loopMotion";
 import {
     DEFAULT_FOCUS,

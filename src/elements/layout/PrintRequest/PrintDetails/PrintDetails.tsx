@@ -1,4 +1,4 @@
-import { type ArtworkData, type PrintData } from "data/artworkData";
+import { type ArtworkData, type PrintData } from "data/artworkData/artworkData";
 import { pages } from "data/siteData";
 import { printFacts } from "data/contentData";
 import Link from "elements/components/Link/Link";

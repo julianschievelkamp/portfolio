@@ -3,15 +3,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { downloadBlob, pickVideoMimeType, toFileName } from "./exportFile";
 
 describe("toFileName", () => {
-    it("turns the title into a lowercase file name", () => {
-        expect(toFileName("DNA (XY) I", "mp4")).toBe("dna-xy-i.mp4");
-        expect(toFileName("A CURIOUS THING", "jpg")).toBe(
-            "a-curious-thing.jpg",
+    it("uses the name of the image file", () => {
+        expect(
+            toFileName("/src/assets/artworks/dna_xy_1/dna_xy_1.jpg", "mp4"),
+        ).toBe("dna_xy_1.mp4");
+    });
+
+    it("drops the hash of a build", () => {
+        expect(toFileName("/assets/static/maya_2.OAm56g6B.jpg", "jpg")).toBe(
+            "maya_2.jpg",
         );
     });
 
-    it("falls back to a generic name without usable characters", () => {
-        expect(toFileName("???", "jpg")).toBe("artwork.jpg");
+    it("falls back to a generic name without a file name", () => {
+        expect(toFileName("", "jpg")).toBe("artwork.jpg");
     });
 });
 
