@@ -23,6 +23,8 @@ export const queries = {
     lg: "screen and (min-width: 992px)",
     xl: "screen and (min-width: 1200px)",
     hover: "(hover: hover)",
+    motionAllowed: "(prefers-reduced-motion: no-preference)",
+    motionReduced: "(prefers-reduced-motion: reduce)",
     portrait: "(orientation: portrait)",
     landscape: "(orientation: landscape)",
     mobileLandscape:

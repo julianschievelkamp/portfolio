@@ -1,7 +1,7 @@
 import { createGlobalStyle } from "styled-components";
 
 import fonts from "./fonts";
-import { transition } from "./variables";
+import { queries, transition } from "./variables";
 
 export const PAGE_LOCKED_ATTRIBUTE = "data-page-locked";
 export const ZOOMED_ATTRIBUTE = "data-zoomed";
@@ -62,7 +62,7 @@ export default createGlobalStyle`
 
     /* Reduced motion: transitions finish almost immediately.
        0.01ms instead of none so transitionend and animationend events still fire */
-    @media (prefers-reduced-motion: reduce) {
+    @media ${queries.motionReduced} {
         *,
         *::before,
         *::after {

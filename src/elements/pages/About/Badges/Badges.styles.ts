@@ -21,9 +21,13 @@ export const StyledLink = styled(Link)`
         transition: transform ${transition.default};
     }
 
-    &:hover,
-    &:focus-visible {
-        img {
+    /* Stays with reduced motion, as it is the only focus indicator */
+    &:focus-visible img {
+        transform: scale(1.05);
+    }
+
+    @media ${queries.motionAllowed} {
+        &:hover img {
             transform: scale(1.05);
         }
     }

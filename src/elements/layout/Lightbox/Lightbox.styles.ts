@@ -8,7 +8,11 @@ import {
 } from "styles/global";
 import { transition } from "styles/variables";
 
-export const StyledLightbox = styled.dialog`
+interface DirectLinkProps {
+    $isDirectLink: boolean;
+}
+
+export const StyledLightbox = styled.dialog<DirectLinkProps>`
     position: fixed;
     top: 0;
     left: 0;
@@ -32,7 +36,7 @@ export const StyledLightbox = styled.dialog`
         touch-action: pinch-zoom;
     }
 
-    opacity: 0;
+    opacity: ${({ $isDirectLink }) => ($isDirectLink ? 1 : 0)};
     transition: opacity ${transition.defaultExit};
 
     &[${LIGHTBOX_VISIBLE_ATTRIBUTE}="true"] {
@@ -46,14 +50,14 @@ export const StyledLightbox = styled.dialog`
 `;
 
 // Separate background, since Safari otherwise colors the address bars
-export const Background = styled.div`
+export const Background = styled.div<DirectLinkProps>`
     position: absolute;
     inset: 0;
     z-index: 99;
     pointer-events: none;
-
     background-color: white;
-    opacity: 0;
+
+    opacity: ${({ $isDirectLink }) => ($isDirectLink ? 1 : 0)};
     transition:
         opacity ${transition.defaultExit},
         background-color ${transition.defaultExit};
@@ -63,6 +67,11 @@ export const Background = styled.div`
         transition:
             opacity ${transition.default},
             background-color ${transition.default};
+    }
+
+    /* Without JavaScript the lightbox never opens, so the portfolio stays visible */
+    @media (scripting: none) {
+        opacity: 0;
     }
 
     html[${PINCHING_ATTRIBUTE}] & {

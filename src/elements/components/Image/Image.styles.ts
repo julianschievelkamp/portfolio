@@ -34,4 +34,9 @@ export const Fader = styled.span<{ $isLoaded: boolean }>`
     pointer-events: none;
     position: absolute;
     inset: 0;
+
+    /* Without JavaScript the image is never marked as loaded, so it stays uncovered */
+    @media (scripting: none) {
+        display: none;
+    }
 `;

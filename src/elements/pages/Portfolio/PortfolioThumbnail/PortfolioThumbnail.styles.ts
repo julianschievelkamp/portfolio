@@ -1,7 +1,7 @@
 import { styled } from "styled-components";
 
 import Link from "elements/components/Link/Link";
-import { colors, transition, visuallyHidden } from "styles/variables";
+import { colors, queries, transition, visuallyHidden } from "styles/variables";
 
 export const PortfolioFigure = styled.figure`
     overflow: clip;
@@ -22,9 +22,20 @@ export const PortfolioLink = styled(Link)`
         transition: transform ${transition.default};
     }
 
-    &:hover + img,
+    /* Stays with reduced motion, as it is the only focus indicator */
     &:focus-visible + img {
         transform: scale(1.05);
+    }
+
+    @media ${queries.motionAllowed} {
+        &:hover + img {
+            transform: scale(1.05);
+        }
+    }
+
+    /* Without JavaScript the Lightbox never opens */
+    @media (scripting: none) {
+        display: none;
     }
 `;
 

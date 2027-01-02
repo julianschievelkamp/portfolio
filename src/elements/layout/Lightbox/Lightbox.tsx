@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
+import { usePageContext } from "vike-react/usePageContext";
 
 import Icon from "elements/components/Icon/Icon";
 import { useArtworkSwap } from "hooks/useArtworkSwap/useArtworkSwap";
 import { useDialogOverlay } from "hooks/useDialogOverlay/useDialogOverlay";
 import { useStore } from "hooks/useStore";
 import { LIGHTBOX_VISIBLE_ATTRIBUTE } from "styles/global";
+import { getRouteArtwork } from "utils/routeArtwork/routeArtwork";
 
 import Artwork from "./Artwork/Artwork";
 import {
@@ -25,6 +27,17 @@ const Lightbox = () => {
         setHasBeenOpened(true);
     }
 
+    // A direct link covers the portfolio already in the static HTML and shows the
+    // lightbox without a transition. From the first closing on, it fades as usual.
+    const { urlPathname } = usePageContext();
+    const [isDirectLink, setIsDirectLink] = useState(
+        () => !!getRouteArtwork(urlPathname),
+    );
+
+    if (isDirectLink && hasBeenOpened && !lightboxOpen) {
+        setIsDirectLink(false);
+    }
+
     const lightboxRef = useRef<HTMLDialogElement>(null);
 
     useDialogOverlay(lightboxRef, lightboxOpen, LIGHTBOX_VISIBLE_ATTRIBUTE);
@@ -34,10 +47,11 @@ const Lightbox = () => {
 
     return (
         <>
-            <Background />
+            <Background $isDirectLink={isDirectLink} />
 
             <StyledLightbox
                 ref={lightboxRef}
+                $isDirectLink={isDirectLink}
                 aria-label="View artwork"
                 tabIndex={-1}
                 // Keeps the store in sync in case the dialog closes otherwise
