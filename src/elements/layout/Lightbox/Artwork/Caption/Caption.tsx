@@ -1,4 +1,4 @@
-import { artworkTypes, type ArtworkData } from "data/artworkData";
+import { artworkTypes, type ArtworkData } from "data/artworkData/artworkData";
 import Text from "elements/components/Text/Text";
 import { useMediaQuery } from "hooks/useMediaQuery";
 import { colors, queries } from "styles/variables";
