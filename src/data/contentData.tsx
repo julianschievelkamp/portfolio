@@ -319,13 +319,13 @@ export const contentData = {
             headline: "Framing",
             paragraphs: [
                 "Prints are shipped unframed by default. On request, I frame them by hand in a black, white or oak-effect frame, with or without a mat. Framed prints are glazed with acrylic glass, which is light and shatterproof and therefore safe to ship.",
-                "Framing is available for the small and medium sizes and for delivery within the EU. The largest size is shipped unframed only. Just mention your preferred frame in the message of your request, and I'll include it in my offer.",
+                "Framing is available for the small and medium sizes. The largest size is shipped unframed only. Just mention your preferred frame in the message of your request, and I'll include it in my offer.",
             ],
         },
         {
             headline: "Shipping",
             paragraphs: [
-                "I ship within the EU as standard. Delivery to other countries is possible on request. Shipping costs depend on the size and the destination and are part of my offer.",
+                "I ship within Germany as standard. Delivery to other countries, within the EU and beyond, is available on request. Just mention your country in the message of your request, and I'll check whether I can ship there. Shipping costs depend on the size and the destination and are part of my offer.",
                 "Unframed prints are carefully rolled and shipped in a sturdy tube, framed prints are packed flat and well protected. Every shipment is insured and comes with tracking.",
                 "For deliveries outside the EU, import duties and taxes may apply. They are not included in my offer and are paid by the recipient.",
             ],
