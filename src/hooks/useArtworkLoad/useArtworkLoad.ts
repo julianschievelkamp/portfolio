@@ -22,6 +22,11 @@ export const useArtworkLoad = () => {
     const isArtworkReady =
         lightboxOpen && isImageLoaded && loadedArtwork === activeArtwork;
 
+    // After reopening with another artwork, the previous one stays mounted but hidden until
+    // the new one is preloaded. While navigating it stays revealed and thus keeps playing.
+    const isArtworkShown =
+        lightboxOpen && (loadedArtwork === activeArtwork || isArtworkRevealed);
+
     useArtworkNeighbors(activeIndex, isArtworkReady);
 
     // Reset on closing so the Artwork fades in again the next time it opens
@@ -41,6 +46,7 @@ export const useArtworkLoad = () => {
     return {
         loadedArtwork,
         isArtworkRevealed,
+        isArtworkShown,
         setLoadedImage,
     };
 };

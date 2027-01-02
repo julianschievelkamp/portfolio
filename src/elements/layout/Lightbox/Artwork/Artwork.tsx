@@ -11,18 +11,17 @@ import Caption from "./Caption/Caption";
 import ClickAreas from "./ClickAreas/ClickAreas";
 
 const Artwork = () => {
-    const lightboxOpen = useStore((state) => state.lightboxOpen);
     const isMuted = useStore((state) => state.isMuted);
     const printRequestOpen = useStore((state) => state.printRequestOpen);
 
     const pinchZoomRef = usePinchZoom<HTMLDivElement>();
 
-    const { isArtworkRevealed, loadedArtwork, setLoadedImage } =
+    const { isArtworkRevealed, isArtworkShown, loadedArtwork, setLoadedImage } =
         useArtworkLoad();
     const activeMode = useArtworkMode(loadedArtwork);
 
     // The print request covers the artwork, so its effects rest meanwhile
-    const isPlaying = lightboxOpen && !printRequestOpen;
+    const isPlaying = isArtworkShown && !printRequestOpen;
 
     if (!loadedArtwork) return null;
 

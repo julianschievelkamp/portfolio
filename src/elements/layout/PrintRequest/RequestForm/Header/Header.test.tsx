@@ -23,9 +23,9 @@ describe("Header", () => {
     it("names title, year and type", () => {
         render(<Header artwork={artwork} print={print} showIntro />);
 
-        expect(
-            screen.getByText(`${artwork.title}, ${artwork.year}`),
-        ).toBeInTheDocument();
+        expect(screen.getByText(artwork.title)).toHaveTextContent(
+            `${artwork.title} ${artwork.year}`,
+        );
         expect(
             screen.getByText(artworkTypes[artwork.type]),
         ).toBeInTheDocument();

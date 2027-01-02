@@ -22,9 +22,9 @@ describe("Caption", () => {
     it("renders title and year", () => {
         renderCaption();
 
-        expect(
-            screen.getByText(`${photo.title}, ${photo.year}`),
-        ).toBeInTheDocument();
+        expect(screen.getByText(photo.title)).toHaveTextContent(
+            `${photo.title} ${photo.year}`,
+        );
     });
 
     it("renders the long type of the artwork in landscape", () => {

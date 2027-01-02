@@ -31,9 +31,9 @@ describe("PrintPreview", () => {
     it("names title, year and type of the artwork", () => {
         render(<PrintPreview artwork={artwork} print={print} />);
 
-        expect(
-            screen.getByText(`${artwork.title}, ${artwork.year}`),
-        ).toBeInTheDocument();
+        expect(screen.getByText(artwork.title)).toHaveTextContent(
+            `${artwork.title} ${artwork.year}`,
+        );
         expect(
             screen.getByText(artworkTypes[artwork.type]),
         ).toBeInTheDocument();

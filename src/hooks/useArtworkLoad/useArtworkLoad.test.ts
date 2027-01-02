@@ -105,8 +105,33 @@ describe("useArtworkLoad", () => {
         act(() => useStore.setState({ activeIndex: 2 }));
 
         expect(result.current.isArtworkRevealed).toBe(true);
+        expect(result.current.isArtworkShown).toBe(true);
         expect(result.current.loadedArtwork).toBe(video);
         expect(useArtworkPreload).toHaveBeenLastCalledWith(third);
+    });
+
+    it("does not show the previous artwork when reopening with another one", async () => {
+        const { result, rerender } = await renderRevealed();
+        act(() => useStore.setState({ lightboxOpen: false }));
+        expect(result.current.isArtworkShown).toBe(false);
+
+        // The new artwork is still being preloaded, so the previous one is still loaded
+        act(() => useStore.setState({ activeIndex: 2, lightboxOpen: true }));
+        expect(result.current.loadedArtwork).toBe(video);
+        expect(result.current.isArtworkShown).toBe(false);
+
+        vi.mocked(useArtworkPreload).mockReturnValue(third);
+        rerender();
+        expect(result.current.isArtworkShown).toBe(true);
+    });
+
+    it("shows the same artwork again when reopening", async () => {
+        const { result } = await renderRevealed();
+
+        act(() => useStore.setState({ lightboxOpen: false }));
+        act(() => useStore.setState({ lightboxOpen: true }));
+
+        expect(result.current.isArtworkShown).toBe(true);
     });
 
     it("preloads the neighbors only once the artwork is ready", async () => {
