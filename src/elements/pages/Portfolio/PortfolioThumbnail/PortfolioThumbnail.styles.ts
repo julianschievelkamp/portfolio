@@ -1,5 +1,6 @@
 import { styled } from "styled-components";
 
+import Link from "elements/components/Link/Link";
 import { colors, transition, visuallyHidden } from "styles/variables";
 
 export const PortfolioFigure = styled.figure`
@@ -11,7 +12,7 @@ export const PortfolioFigure = styled.figure`
 `;
 
 // The image is deliberately not inside the link so reader modes keep it.
-export const PortfolioLink = styled.a`
+export const PortfolioLink = styled(Link)`
     position: absolute;
     inset: 0;
     height: 100%;

@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { StyledLink } from "./Link.styles";
 
 interface LinkProps extends ComponentProps<"a"> {
-    children: ReactNode;
+    children?: ReactNode;
     href: string;
     underline?: boolean;
 }

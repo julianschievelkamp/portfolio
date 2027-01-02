@@ -32,8 +32,6 @@ const PortfolioThumbnail = memo(
             <PortfolioLink
                 aria-label={`Show ${artwork.title}`}
                 href={getArtworkPath(artwork.slug)}
-                // Otherwise Safari skips links when navigating with tab
-                tabIndex={0}
                 onClick={(event) => {
                     if (!isPlainClick(event)) return;
 
